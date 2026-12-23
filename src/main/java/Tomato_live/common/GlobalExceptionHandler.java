@@ -6,10 +6,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.dao.DataIntegrityViolationException;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
 import org.springframework.http.converter.HttpMessageNotReadableException;
 
 import org.springframework.security.access.AccessDeniedException;
@@ -17,12 +15,11 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
-
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.stream.Collectors;
@@ -35,12 +32,12 @@ public class GlobalExceptionHandler {
                     GlobalExceptionHandler.class
             );
 
-    // DTO Validation Errors
+    // DTO validation errors
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(
             MethodArgumentNotValidException exception
     ) {
-
         String message = exception.getBindingResult()
                 .getFieldErrors()
                 .stream()
@@ -50,6 +47,10 @@ public class GlobalExceptionHandler {
                 )
                 .collect(Collectors.joining(", "));
 
+        if (message.isBlank()) {
+            message = "Request validation failed";
+        }
+
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "INVALID_INPUT",
@@ -57,15 +58,16 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Service and Business Logic Exceptions
+    // Business logic exceptions
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ErrorResponse> handleStatusException(
             ResponseStatusException exception
     ) {
-
-        HttpStatus status = HttpStatus.resolve(
-                exception.getStatusCode().value()
-        );
+        HttpStatus status =
+                HttpStatus.resolve(
+                        exception.getStatusCode().value()
+                );
 
         String code = status != null
                 ? status.name()
@@ -77,15 +79,16 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(exception.getStatusCode())
+                .headers(exception.getHeaders())
                 .body(ErrorResponse.of(code, message));
     }
 
-    // Invalid JSON
+    // Invalid JSON body
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleInvalidJson(
             HttpMessageNotReadableException exception
     ) {
-
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "INVALID_JSON",
@@ -93,7 +96,8 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Missing Headers and Request Parameters
+    // Missing headers and request parameters
+
     @ExceptionHandler({
             MissingRequestHeaderException.class,
             MissingServletRequestParameterException.class
@@ -101,7 +105,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleMissingInput(
             Exception exception
     ) {
-
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "MISSING_INPUT",
@@ -109,12 +112,12 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Invalid Path Variables and Parameter Types
+    // Invalid path variable or request parameter
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleTypeMismatch(
             MethodArgumentTypeMismatchException exception
     ) {
-
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "INVALID_INPUT",
@@ -122,12 +125,12 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Constraint Validation
+    // Jakarta constraint validation
+
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ErrorResponse> handleConstraintViolation(
             ConstraintViolationException exception
     ) {
-
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "INVALID_INPUT",
@@ -135,12 +138,31 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Database Constraint Violations
+    // Spring MVC method validation
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<ErrorResponse> handleMethodValidation(
+            HandlerMethodValidationException exception
+    ) {
+        String code = exception.getStatusCode().is5xxServerError()
+                ? "INTERNAL_SERVER_ERROR"
+                : "INVALID_INPUT";
+
+        String message = exception.getStatusCode().is5xxServerError()
+                ? "Response validation failed"
+                : "Request validation failed";
+
+        return ResponseEntity
+                .status(exception.getStatusCode())
+                .body(ErrorResponse.of(code, message));
+    }
+
+    // Database constraints
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDatabaseConflict(
             DataIntegrityViolationException exception
     ) {
-
         return buildResponse(
                 HttpStatus.CONFLICT,
                 "DATA_CONFLICT",
@@ -148,12 +170,12 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Authorization Failure
+    // Authorization errors
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(
             AccessDeniedException exception
     ) {
-
         return buildResponse(
                 HttpStatus.FORBIDDEN,
                 "FORBIDDEN",
@@ -161,31 +183,39 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // Remaining Exceptions
+    // Fallback exception handler
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(
             Exception exception
     ) {
-
+        // Preserve HTTP errors supplied by Spring MVC.
         if (exception instanceof
                 org.springframework.web.ErrorResponse frameworkError) {
 
-            HttpStatus status = HttpStatus.resolve(
-                    frameworkError.getStatusCode().value()
-            );
+            HttpStatus status =
+                    HttpStatus.resolve(
+                            frameworkError.getStatusCode().value()
+                    );
 
             return ResponseEntity
                     .status(frameworkError.getStatusCode())
                     .headers(frameworkError.getHeaders())
-                    .body(ErrorResponse.of(
-                            status != null
-                                    ? status.name()
-                                    : "REQUEST_FAILED",
-                            "Request could not be processed"
-                    ));
+                    .body(
+                            ErrorResponse.of(
+                                    status != null
+                                            ? status.name()
+                                            : "REQUEST_FAILED",
+                                    "Request could not be processed"
+                            )
+                    );
         }
 
-        log.error("Unexpected application error", exception);
+        // Do not expose stack traces or database details.
+        log.error(
+                "Unexpected application error",
+                exception
+        );
 
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
@@ -194,13 +224,15 @@ public class GlobalExceptionHandler {
         );
     }
 
+    // Common error response builder
+
     private ResponseEntity<ErrorResponse> buildResponse(
             HttpStatus status,
             String code,
             String message
     ) {
-
-        return ResponseEntity.status(status)
+        return ResponseEntity
+                .status(status)
                 .body(ErrorResponse.of(code, message));
     }
 }

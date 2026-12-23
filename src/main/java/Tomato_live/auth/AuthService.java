@@ -3,7 +3,9 @@ package Tomato_live.auth;
 import Tomato_live.auth.dto.AuthResponse;
 import Tomato_live.auth.dto.LoginRequest;
 import Tomato_live.auth.dto.RegisterRequest;
+
 import Tomato_live.security.JwtService;
+
 import Tomato_live.user.Role;
 import Tomato_live.user.User;
 import Tomato_live.user.UserRepository;
@@ -21,6 +23,9 @@ import java.util.Locale;
 @Service
 public class AuthService {
 
+    private static final String RESERVED_EMAIL_DOMAIN =
+            "@tomato.invalid";
+
     private final UserRepository userRepository;
 
     private final PasswordEncoder passwordEncoder;
@@ -37,11 +42,14 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    // Register Customer
+    // Register a normal customer.
+
     @Transactional
     public AuthResponse register(RegisterRequest request) {
 
         String email = normalizeEmail(request.email());
+
+        validateRegistrationEmail(email);
 
         validatePasswordLength(request.password());
 
@@ -55,19 +63,26 @@ public class AuthService {
 
         User user = new User();
 
-        user.setName(request.name().strip());
+        user.setName(
+                request.name().strip()
+        );
+
         user.setEmail(email);
 
         user.setPassword(
                 passwordEncoder.encode(request.password())
         );
 
+        // Public registration never accepts a privileged role.
+
         user.setRole(Role.CUSTOMER);
+
         user.setEnabled(true);
 
         try {
 
-            User savedUser = userRepository.saveAndFlush(user);
+            User savedUser =
+                    userRepository.saveAndFlush(user);
 
             return buildAuthResponse(savedUser);
 
@@ -81,6 +96,7 @@ public class AuthService {
     }
 
     // Login
+
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
 
@@ -119,29 +135,69 @@ public class AuthService {
         return buildAuthResponse(user);
     }
 
-    // Build authentication response
+    // Prevent ordinary registrations from using internal
+    // simulation and evaluation account namespaces.
+
+    private void validateRegistrationEmail(String email) {
+
+        if (email.endsWith(RESERVED_EMAIL_DOMAIN)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "This email domain is reserved"
+            );
+        }
+    }
+
+    // Generate signed JWT and authentication response.
+
     private AuthResponse buildAuthResponse(User user) {
 
         String token = jwtService.generateToken(user);
 
         return new AuthResponse(
+
                 user.getId(),
+
                 user.getName(),
+
                 user.getEmail(),
+
                 user.getRole(),
+
                 token
         );
     }
 
     private String normalizeEmail(String email) {
 
+        if (email == null || email.isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Email is required"
+            );
+        }
+
         return email.strip()
                 .toLowerCase(Locale.ROOT);
     }
 
+    // BCrypt has a maximum password input size of 72 bytes.
+
     private void validatePasswordLength(String password) {
 
-        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+        if (password == null || password.isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Password is required"
+            );
+        }
+
+        if (password.getBytes(
+                StandardCharsets.UTF_8
+        ).length > 72) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,

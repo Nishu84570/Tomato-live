@@ -1,53 +1,40 @@
+
 package Tomato_live.security;
 
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.springframework.beans.factory.annotation.Value;
+import Tomato_live.ratelimit.RateLimitFilter;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 
-import org.springframework.security.config.annotation.method
-        .configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 
-import org.springframework.security.config.annotation.web
-        .builders.HttpSecurity;
-
-import org.springframework.security.config.annotation.web
-        .configuration.EnableWebSecurity;
-
-import org.springframework.security.config.http
-        .SessionCreationPolicy;
-
-import org.springframework.security.oauth2.server.resource
-        .authentication.JwtAuthenticationConverter;
-
-import org.springframework.security.oauth2.server.resource
-        .authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 
 import org.springframework.security.web.SecurityFilterChain;
-
 import org.springframework.security.web.AuthenticationEntryPoint;
-
 import org.springframework.security.web.access.AccessDeniedHandler;
 
 import org.springframework.web.cors.CorsConfiguration;
-
 import org.springframework.web.cors.CorsConfigurationSource;
-
-import org.springframework.web.cors
-        .UrlBasedCorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.io.IOException;
-
 import java.nio.charset.StandardCharsets;
-
 import java.util.Arrays;
 import java.util.List;
+
 
 @Configuration
 @EnableWebSecurity
@@ -60,28 +47,25 @@ public class SecurityConfig {
     @Value("${tomato.cors.allowed-origins:http://localhost:5173,http://localhost:3000}")
     private String allowedOrigins;
 
+
     @Bean
     public SecurityFilterChain securityFilterChain(
 
-            HttpSecurity http
+            HttpSecurity http,
+            RateLimitFilter rateLimitFilter
 
     ) throws Exception {
 
         http
 
-                // REST APIs use JWT instead of sessions.
                 .csrf(csrf -> csrf.disable())
 
-                .cors(cors ->
-                        cors.configurationSource(
-                                corsConfigurationSource()
-                        )
-                )
+                .cors(cors -> cors.configurationSource(
+                        corsConfigurationSource()
+                ))
 
                 .sessionManagement(session ->
-
                         session.sessionCreationPolicy(
-
                                 SessionCreationPolicy.STATELESS
                         )
                 )
@@ -94,7 +78,6 @@ public class SecurityConfig {
 
                 .requestCache(cache -> cache.disable())
 
-                // Consistent authentication errors.
                 .exceptionHandling(exception -> exception
 
                         .authenticationEntryPoint(
@@ -108,69 +91,73 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> {
 
-                    // Allow internal asynchronous SSE dispatch.
+                    // =====================================
+                    // ASYNCHRONOUS REQUESTS
+                    // =====================================
+
                     auth.dispatcherTypeMatchers(
 
                             DispatcherType.ASYNC,
-
                             DispatcherType.ERROR
 
                     ).permitAll();
 
 
-                    // CORS preflight requests.
+                    // =====================================
+                    // CORS PREFLIGHT
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.OPTIONS,
-
                             "/**"
 
                     ).permitAll();
 
 
-                    // Swagger and OpenAPI documentation.
+                    // =====================================
+                    // SWAGGER AND OPENAPI
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.GET,
 
                             "/docs",
-
                             "/docs/**",
-
                             "/swagger-ui.html",
-
                             "/swagger-ui/**",
-
                             "/v3/api-docs",
-
                             "/v3/api-docs/**"
 
                     ).permitAll();
 
 
-                    // Health monitoring endpoints.
+                    // =====================================
+                    // HEALTH MONITORING
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.GET,
 
                             "/health",
-
                             "/api/health",
-
                             "/actuator/health",
-
                             "/actuator/health/**"
 
                     ).permitAll();
 
 
-                    // Public authentication endpoints.
+                    // =====================================
+                    // AUTHENTICATION
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
 
                             "/api/auth/register",
-
                             "/api/auth/login"
 
                     ).permitAll();
@@ -185,7 +172,10 @@ public class SecurityConfig {
                     ).authenticated();
 
 
-                    // Evaluation actors endpoint.
+                    // =====================================
+                    // EVALUATION ENDPOINTS
+                    // =====================================
+
                     if (evaluationEnabled) {
 
                         auth.requestMatchers(
@@ -195,19 +185,22 @@ public class SecurityConfig {
                                 "/api/eval/actors"
 
                         ).permitAll();
-
-                    } else {
-
-                        auth.requestMatchers(
-
-                                "/api/eval/**"
-
-                        ).denyAll();
                     }
 
+                    auth.requestMatchers(
 
-                    // Provider authentication happens using
-                    // the webhook HMAC signature.
+                            "/api/eval/**"
+
+                    ).denyAll();
+
+
+                    // =====================================
+                    // PAYMENT WEBHOOK
+                    // =====================================
+
+                    // Authentication is performed through
+                    // webhook HMAC signature verification.
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
@@ -217,23 +210,26 @@ public class SecurityConfig {
                     ).permitAll();
 
 
-                    // Public food catalogue.
+                    // =====================================
+                    // PUBLIC FOOD CATALOGUE
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.GET,
 
                             "/api/catalog/food",
-
                             "/api/catalog/categories",
-
                             "/api/catalog/restaurants",
-
                             "/api/catalog/restaurants/*/menu"
 
                     ).permitAll();
 
 
-                    // Customer checkout quote.
+                    // =====================================
+                    // CUSTOMER CHECKOUT
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
@@ -243,7 +239,10 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // Customer order creation.
+                    // =====================================
+                    // ORDER CREATION
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
@@ -253,7 +252,10 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // Customer order history.
+                    // =====================================
+                    // CUSTOMER ORDER HISTORY
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.GET,
@@ -263,7 +265,6 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // Soft deletion of order history.
                     auth.requestMatchers(
 
                             HttpMethod.DELETE,
@@ -273,9 +274,10 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // Order status transitions.
-                    // Resource-level authorization is
-                    // additionally checked by OrderService.
+                    // =====================================
+                    // ORDER STATUS TRANSITIONS
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
@@ -285,39 +287,37 @@ public class SecurityConfig {
                     ).hasAnyRole(
 
                             "CUSTOMER",
-
                             "RESTAURANT",
-
                             "RIDER",
-
                             "ADMIN"
                     );
 
 
-                    // Read order information and live tracking.
+                    // =====================================
+                    // ORDER DETAILS AND TRACKING
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.GET,
 
                             "/api/orders/*",
-
                             "/api/orders/*/track",
-
                             "/api/orders/*/tracking"
 
                     ).hasAnyRole(
 
                             "CUSTOMER",
-
                             "RESTAURANT",
-
                             "RIDER",
-
                             "ADMIN"
                     );
 
 
-                    // Rider GPS location ingestion.
+                    // =====================================
+                    // RIDER GPS LOCATION
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
@@ -327,31 +327,34 @@ public class SecurityConfig {
                     ).hasRole("RIDER");
 
 
-                    // Rider offers and offer details.
+                    // =====================================
+                    // RIDER OFFERS
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.GET,
 
                             "/api/riders/*/offers",
-
                             "/api/riders/*/offers/*"
 
                     ).hasRole("RIDER");
 
 
-                    // Rider accepts or rejects an offer.
                     auth.requestMatchers(
 
                             HttpMethod.POST,
 
                             "/api/riders/*/offers/*/accept",
-
                             "/api/riders/*/offers/*/reject"
 
                     ).hasRole("RIDER");
 
 
-                    // Upcoming customer wallet APIs.
+                    // =====================================
+                    // CUSTOMER WALLET
+                    // =====================================
+
                     auth.requestMatchers(
 
                             "/api/wallet/**"
@@ -359,19 +362,22 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // Upcoming virtual payment API.
+                    // =====================================
+                    // WALLET PAYMENTS
+                    // =====================================
+
                     auth.requestMatchers(
 
-                            HttpMethod.POST,
-
                             "/api/payments/wallet",
-
                             "/api/payments/wallet/**"
 
                     ).hasRole("CUSTOMER");
 
 
-                    // Upcoming rewards and quiz APIs.
+                    // =====================================
+                    // AI QUIZ AND REWARDS
+                    // =====================================
+
                     auth.requestMatchers(
 
                             "/api/rewards/**"
@@ -379,7 +385,22 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // AI customer assistance.
+                    // =====================================
+                    // CUSTOMER NOTIFICATIONS
+                    // =====================================
+
+                    auth.requestMatchers(
+
+                            "/api/notifications",
+                            "/api/notifications/**"
+
+                    ).hasRole("CUSTOMER");
+
+
+                    // =====================================
+                    // AI CUSTOMER SUPPORT
+                    // =====================================
+
                     auth.requestMatchers(
 
                             HttpMethod.POST,
@@ -389,7 +410,10 @@ public class SecurityConfig {
                     ).hasRole("CUSTOMER");
 
 
-                    // Restaurant management APIs.
+                    // =====================================
+                    // RESTAURANT DASHBOARD
+                    // =====================================
+
                     auth.requestMatchers(
 
                             "/api/restaurants/**"
@@ -397,12 +421,14 @@ public class SecurityConfig {
                     ).hasAnyRole(
 
                             "RESTAURANT",
-
                             "ADMIN"
                     );
 
 
-                    // Rider dashboard APIs.
+                    // =====================================
+                    // RIDER DASHBOARD
+                    // =====================================
+
                     auth.requestMatchers(
 
                             "/api/rider-dashboard/**"
@@ -410,47 +436,68 @@ public class SecurityConfig {
                     ).hasRole("RIDER");
 
 
-                    // Admin and operations dashboard.
+                    // =====================================
+                    // ADMIN OPERATIONS
+                    // =====================================
+
                     auth.requestMatchers(
 
                             "/api/admin/**",
-
                             "/api/ops/**"
 
                     ).hasRole("ADMIN");
 
 
-                    // Everything else is explicitly denied.
+                    // =====================================
+                    // DENY UNKNOWN ENDPOINTS
+                    // =====================================
+
                     auth.anyRequest().denyAll();
                 })
 
-                // Validate JWT for protected endpoints.
+
+                // =========================================
+                // JWT RESOURCE SERVER
+                // =========================================
+
                 .oauth2ResourceServer(oauth -> oauth
 
                         .jwt(jwt -> jwt
 
                                 .jwtAuthenticationConverter(
-
                                         jwtAuthenticationConverter()
                                 )
                         )
 
                         .authenticationEntryPoint(
-
                                 authenticationEntryPoint()
                         )
 
                         .accessDeniedHandler(
-
                                 accessDeniedHandler()
                         )
                 );
+
+
+        // =============================================
+        // DISTRIBUTED RATE LIMITING
+        // =============================================
+
+        http.addFilterAfter(
+
+                rateLimitFilter,
+
+                BearerTokenAuthenticationFilter.class
+        );
+
 
         return http.build();
     }
 
 
-    // Convert JWT role into Spring Security authority.
+    // =================================================
+    // JWT ROLE CONVERTER
+    // =================================================
 
     @Bean
     public JwtAuthenticationConverter
@@ -460,30 +507,34 @@ public class SecurityConfig {
 
                 new JwtGrantedAuthoritiesConverter();
 
-        authoritiesConverter.setAuthoritiesClaimName(
 
+        authoritiesConverter.setAuthoritiesClaimName(
                 "role"
         );
 
-        authoritiesConverter.setAuthorityPrefix(
 
+        authoritiesConverter.setAuthorityPrefix(
                 "ROLE_"
         );
+
 
         JwtAuthenticationConverter converter =
 
                 new JwtAuthenticationConverter();
 
-        converter.setJwtGrantedAuthoritiesConverter(
 
+        converter.setJwtGrantedAuthoritiesConverter(
                 authoritiesConverter
         );
+
 
         return converter;
     }
 
 
-    // Handle missing or invalid JWT.
+    // =================================================
+    // UNAUTHORIZED RESPONSE — HTTP 401
+    // =================================================
 
     @Bean
     public AuthenticationEntryPoint
@@ -497,6 +548,7 @@ public class SecurityConfig {
 
                     "Bearer"
             );
+
 
             writeError(
 
@@ -512,7 +564,9 @@ public class SecurityConfig {
     }
 
 
-    // Handle insufficient role permissions.
+    // =================================================
+    // ACCESS DENIED RESPONSE — HTTP 403
+    // =================================================
 
     @Bean
     public AccessDeniedHandler accessDeniedHandler() {
@@ -532,7 +586,9 @@ public class SecurityConfig {
     }
 
 
-    // Standard JSON error response.
+    // =================================================
+    // STANDARD JSON ERROR RESPONSE
+    // =================================================
 
     private void writeError(
 
@@ -547,35 +603,45 @@ public class SecurityConfig {
     ) throws IOException {
 
         if (response.isCommitted()) {
+
             return;
         }
 
+
         response.setStatus(status);
+
 
         response.setContentType(
 
                 MediaType.APPLICATION_JSON_VALUE
         );
 
+
         response.setCharacterEncoding(
 
                 StandardCharsets.UTF_8.name()
         );
 
+
         String body = """
+
                 {
                     "error": {
                         "code": "%s",
                         "message": "%s"
                     }
                 }
+
                 """.formatted(code, message);
+
 
         response.getWriter().write(body);
     }
 
 
-    // Configure frontend and backend communication.
+    // =================================================
+    // CORS CONFIGURATION
+    // =================================================
 
     @Bean
     public CorsConfigurationSource
@@ -585,73 +651,75 @@ public class SecurityConfig {
 
                 new CorsConfiguration();
 
+
         List<String> origins =
 
                 Arrays.stream(
-                                allowedOrigins.split(",")
-                        )
+                        allowedOrigins.split(",")
+                )
 
-                        .map(String::trim)
+                .map(String::trim)
 
-                        .filter(origin -> !origin.isBlank())
+                .filter(origin -> !origin.isBlank())
 
-                        .toList();
+                .toList();
+
 
         config.setAllowedOrigins(origins);
+
 
         config.setAllowedMethods(
 
                 List.of(
 
                         "GET",
-
                         "POST",
-
                         "PUT",
-
                         "PATCH",
-
                         "DELETE",
-
                         "OPTIONS"
                 )
         );
+
 
         config.setAllowedHeaders(
 
                 List.of(
 
                         "Authorization",
-
                         "Content-Type",
-
                         "Accept",
-
                         "Idempotency-Key",
-
                         "X-Signature",
-
                         "Last-Event-ID"
                 )
         );
+
 
         config.setExposedHeaders(
 
                 List.of(
 
                         "Location",
-
-                        "WWW-Authenticate"
+                        "WWW-Authenticate",
+                        "Retry-After",
+                        "X-RateLimit-Limit",
+                        "X-RateLimit-Remaining",
+                        "X-RateLimit-Reset-After"
                 )
         );
 
+
         config.setAllowCredentials(false);
 
+
         config.setMaxAge(3600L);
+
 
         UrlBasedCorsConfigurationSource source =
 
                 new UrlBasedCorsConfigurationSource();
+
 
         source.registerCorsConfiguration(
 
@@ -659,6 +727,7 @@ public class SecurityConfig {
 
                 config
         );
+
 
         return source;
     }
