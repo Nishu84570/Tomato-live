@@ -1,0 +1,177 @@
+package Tomato_live.simulation;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.scheduling.annotation.Scheduled;
+
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.UUID;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+
+@Component
+public class DeliverySimulationScheduler {
+
+    private static final Logger log =
+
+            LoggerFactory.getLogger(
+
+                    DeliverySimulationScheduler.class
+            );
+
+
+    private final SimulationProperties properties;
+
+    private final SimulatedRiderRepository repository;
+
+    private final AutonomousRiderService riderService;
+
+
+    private final AtomicBoolean running =
+
+            new AtomicBoolean(false);
+
+
+    private final AtomicBoolean integrationWarningLogged =
+
+            new AtomicBoolean(false);
+
+
+    public DeliverySimulationScheduler(
+
+            SimulationProperties properties,
+
+            SimulatedRiderRepository repository,
+
+            AutonomousRiderService riderService
+
+    ) {
+
+        this.properties = properties;
+
+        this.repository = repository;
+
+        this.riderService = riderService;
+    }
+
+
+    // =====================================================
+    // PERIODIC SIMULATION TICK
+    // =====================================================
+
+    @Scheduled(
+
+            fixedDelayString =
+
+                    "${tomato.simulation.tick-millis:5000}"
+    )
+    public void runSimulation() {
+
+        if (!properties.isEnabled()) {
+
+            return;
+        }
+
+
+        if (!riderService.isIntegrationReady()) {
+
+            if (integrationWarningLogged.compareAndSet(
+
+                    false,
+
+                    true
+            )) {
+
+                log.warn(
+
+                        "Simulation enabled but gateway integration is unavailable"
+                );
+            }
+
+            return;
+        }
+
+
+        // Prevent overlapping scheduler executions
+        // inside the same application instance.
+
+        if (!running.compareAndSet(false, true)) {
+
+            return;
+        }
+
+
+        try {
+
+            processRiders();
+
+        } catch (Exception exception) {
+
+            log.error(
+
+                    "Delivery simulation scheduler failed",
+
+                    exception
+            );
+
+        } finally {
+
+            running.set(false);
+        }
+    }
+
+
+    // =====================================================
+    // PROCESS SIMULATED RIDERS
+    // =====================================================
+
+    private void processRiders() {
+
+        int batchSize = Math.max(
+
+                1,
+
+                Math.min(
+
+                        500,
+
+                        properties.getBatchSize()
+                )
+        );
+
+
+        List<UUID> riderIds =
+
+                repository.findEnabledRiderIds(
+
+                        batchSize
+                );
+
+
+        for (UUID riderId : riderIds) {
+
+            try {
+
+                riderService.processTick(riderId);
+
+            } catch (Exception exception) {
+
+                // One rider failure must not stop
+                // processing other simulated riders.
+
+                log.error(
+
+                        "Simulation failed for rider {}",
+
+                        riderId,
+
+                        exception
+                );
+            }
+        }
+    }
+}
