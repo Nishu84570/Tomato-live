@@ -54,7 +54,7 @@ multi-restaurant fulfillment, and data-grounded customer support.
 ![Stress Test](https://img.shields.io/badge/Stress_Test-300%2F300_Orders-22C55E?style=flat-square)
 ![Concurrency](https://img.shields.io/badge/Observed_Duplicate_Assignments-0-22C55E?style=flat-square)
 
-### AI Open Round 2 — Software Engineer (Backend)
+### Backend Engineering Portfolio Project
 
 </div>
 
@@ -596,8 +596,7 @@ stateDiagram-v2
 Rider assignment is maintained separately from the main order state.
 
 For the autonomous customer demonstration, arrival can trigger OTP
-confirmation before final delivery completion. The standard contest
-evaluation lifecycle remains separately accessible.
+confirmation before final delivery completion. The standard API lifecycle remains separately accessible.
 
 ---
 
@@ -747,7 +746,7 @@ When a rider does not accept an offer within the permitted interval:
 
 ---
 
-## Contest Requirements
+## Implemented Capabilities
 
 | Requirement | Implementation |
 |:---|:---|
@@ -775,8 +774,7 @@ When a rider does not accept an offer within the permitted interval:
 | Surge-aware dispatch | Optional feature flag |
 
 > [!IMPORTANT]
-> The table describes implemented application capabilities. Contest scoring
-> depends on successful evaluation against the deployed live environment.
+> The table describes implemented application capabilities. Live verification depends on the deployed environment and its configuration.
 > Optional dispatch optimizations require separate configuration and verification.
 
 ---
@@ -818,10 +816,10 @@ $rng.Dispose()
 $env:JWT_SECRET = [Convert]::ToBase64String($bytes)
 ```
 
-Configure the contest sandbox and demo environment:
+Configure the local test sandbox and demo environment:
 
 ```powershell
-$env:PAYMENT_WEBHOOK_SECRET = "whsec_aiopen_r2_test"
+$env:PAYMENT_WEBHOOK_SECRET = "YOUR_LOCAL_TEST_WEBHOOK_SECRET"
 $env:EVAL_ENABLED = "true"
 $env:DEMO_ENABLED = "true"
 $env:SIMULATION_ENABLED = "true"
@@ -830,8 +828,7 @@ $env:DEMO_RIDER_COUNT = "12"
 ```
 
 > [!WARNING]
-> The evaluation webhook secret is intentionally public and provided by the
-> contest. Do not reuse it for real payment processing.
+> The example webhook secret is intended for local testing only. Do not reuse it for real payment processing.
 >
 > Store production credentials securely. Changing the JWT signing secret
 > invalidates existing tokens.
@@ -1220,10 +1217,10 @@ HMAC-SHA256(secret, timestamp + "." + raw_request_body)
 
 The signature is encoded as hexadecimal.
 
-The contest-specific webhook secret is:
+Example local test webhook secret (use the configured secret when running integration tests):
 
 ```text
-whsec_aiopen_r2_test
+YOUR_LOCAL_TEST_WEBHOOK_SECRET
 ```
 
 ### Payment Protection
@@ -1641,7 +1638,7 @@ Never commit:
 - Production database credentials.
 - Sensitive application logs.
 
-The repository contains public development and contest-only test
+The repository contains public development and automated test
 configuration.
 
 The evaluation actor provisioning endpoint must remain disabled in
@@ -1811,7 +1808,7 @@ Detailed implementation mechanisms are documented in ARCHITECTURE.md.
 
 ## Limitations
 
-- The contest payment provider is a mock implementation.
+- The demo payment provider is a mock implementation.
 - Autonomous rider motion is simulated.
 - ETA estimates are not backed by a complete commercial road-routing and
   live-traffic engine.
@@ -1864,7 +1861,7 @@ Java Backend Development · Full-Stack Engineering · System Design
 
 <div align="center">
 
-### Built for AI Open Round 2
+### Tomato Live
 
 **Software Engineer (Backend)**
 
