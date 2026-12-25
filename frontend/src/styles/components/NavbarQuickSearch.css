@@ -1,0 +1,1100 @@
+/* =====================================================
+   TOMATO LIVE — PREMIUM NAVBAR SEARCH
+===================================================== */
+
+.tn-quick-search {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 0 24px;
+}
+
+
+/* =====================================================
+   PREMIUM SEARCH BAR
+===================================================== */
+
+.tn-quick-search .tqs-trigger {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    max-width: 620px;
+
+    min-height: 47px;
+
+    padding: 5px 17px 5px 6px;
+
+    box-sizing: border-box;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--tn-accent) 17%,
+        var(--tn-border)
+    );
+
+    border-radius: 15px;
+
+    background:
+
+        linear-gradient(
+            110deg,
+
+            color-mix(
+                in srgb,
+                var(--tn-accent) 5%,
+                var(--tn-input)
+            ),
+
+            var(--tn-input)
+        );
+
+    color: var(--tn-muted);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    transition:
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease,
+
+        background 0.25s ease,
+
+        transform 0.25s ease;
+}
+
+
+.tn-quick-search .tqs-trigger:hover {
+
+    transform: translateY(-1px);
+
+    border-color: color-mix(
+        in srgb,
+        var(--tn-accent) 65%,
+        var(--tn-border)
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--tn-accent) 7%,
+        var(--tn-input)
+    );
+
+    box-shadow:
+
+        0 5px 20px color-mix(
+            in srgb,
+            var(--tn-accent) 9%,
+            transparent
+        );
+}
+
+
+/* =====================================================
+   PREMIUM SEARCH ICON
+===================================================== */
+
+.tn-quick-search .tqs-trigger > svg {
+
+    width: 34px;
+
+    height: 34px;
+
+    padding: 7px;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    color: var(--tn-accent);
+
+    background: color-mix(
+        in srgb,
+        var(--tn-accent) 12%,
+        var(--tn-surface)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--tn-accent) 16%,
+        transparent
+    );
+
+    transition:
+
+        transform 0.25s ease,
+
+        background 0.25s ease;
+}
+
+
+.tn-quick-search .tqs-trigger:hover > svg {
+
+    transform: scale(1.05);
+
+    background: color-mix(
+        in srgb,
+        var(--tn-accent) 20%,
+        var(--tn-surface)
+    );
+}
+
+
+/* =====================================================
+   SEARCH PLACEHOLDER
+===================================================== */
+
+.tqs-placeholder {
+
+    flex: 1;
+
+    min-width: 0;
+
+    color: var(--tn-muted);
+
+    font-family: inherit;
+
+    font-size: 0.84rem;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =====================================================
+   REMOVE OLD SHORTCUT LABEL
+===================================================== */
+
+.tqs-shortcut {
+
+    display: none !important;
+}
+
+
+/* =====================================================
+   PREMIUM SEARCH POPUP
+===================================================== */
+
+dialog.tqs-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    padding: 0;
+
+    width: min(
+        600px,
+        calc(100vw - 28px)
+    );
+
+    max-width: calc(100vw - 28px);
+
+    max-height: calc(100dvh - 50px);
+
+    overflow: hidden;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--tn-accent) 22%,
+        var(--tn-border)
+    );
+
+    border-radius: 25px;
+
+    color: var(--tn-text);
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 0%,
+
+            color-mix(
+                in srgb,
+                var(--tn-accent) 7%,
+                transparent
+            ),
+
+            transparent 60%
+        ),
+
+        var(--tn-surface);
+
+    box-shadow:
+
+        0 25px 90px rgba(0, 0, 0, 0.3),
+
+        0 0 25px color-mix(
+            in srgb,
+            var(--tn-accent) 7%,
+            transparent
+        );
+}
+
+
+dialog.tqs-dialog[open] {
+
+    animation:
+        tqs-premium-enter 0.28s ease both;
+}
+
+
+dialog.tqs-dialog::backdrop {
+
+    background: rgba(5, 7, 15, 0.58);
+
+    backdrop-filter: blur(7px);
+}
+
+
+/* =====================================================
+   POPUP CONTENT
+===================================================== */
+
+.tqs-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    max-height: calc(100dvh - 50px);
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   POPUP HEADING
+===================================================== */
+
+.tqs-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 23px 23px 18px;
+}
+
+
+.tqs-heading h2 {
+
+    margin: 0;
+
+    color: var(--tn-text);
+
+    font-size: 1.45rem;
+
+    font-weight: 850;
+
+    letter-spacing: -0.6px;
+
+    background: linear-gradient(
+        110deg,
+        var(--tn-accent),
+        #8b5cf6,
+        #ec4899,
+        var(--tn-accent)
+    );
+
+    background-size: 250% 100%;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        tqs-heading-gradient 7s ease infinite;
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.tqs-close {
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+
+    height: 36px;
+
+    padding: 0;
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 11px;
+
+    background: var(--tn-input);
+
+    color: var(--tn-muted);
+
+    cursor: pointer;
+
+    transition:
+
+        color 0.2s ease,
+
+        background 0.2s ease,
+
+        border-color 0.2s ease;
+}
+
+
+.tqs-close:hover {
+
+    color: var(--tn-danger);
+
+    border-color: color-mix(
+        in srgb,
+        var(--tn-danger) 35%,
+        var(--tn-border)
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--tn-danger) 8%,
+        var(--tn-input)
+    );
+}
+
+
+/* =====================================================
+   SEARCH INPUT WRAPPER
+===================================================== */
+
+.tqs-input-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0 22px 18px;
+
+    padding: 13px 14px;
+
+    min-height: 52px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 14px;
+
+    color: var(--tn-accent);
+
+    background: var(--tn-input);
+
+    transition:
+
+        border-color 0.2s ease,
+
+        box-shadow 0.2s ease;
+}
+
+
+.tqs-input-wrapper > svg {
+
+    flex-shrink: 0;
+
+    color: var(--tn-accent);
+}
+
+
+.tqs-input-wrapper:focus-within {
+
+    border-color: var(--tn-accent);
+
+    box-shadow:
+
+        0 0 0 3px color-mix(
+            in srgb,
+            var(--tn-accent) 9%,
+            transparent
+        );
+}
+
+
+/* =====================================================
+   SEARCH INPUT
+===================================================== */
+
+.tqs-input-wrapper input {
+
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 0;
+
+    border: 0 !important;
+
+    outline: none !important;
+
+    box-shadow: none !important;
+
+    background: transparent !important;
+
+    color: var(--tn-text);
+
+    font-family: inherit;
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+}
+
+
+.tqs-input-wrapper input::placeholder {
+
+    color: var(--tn-muted);
+
+    font-weight: 450;
+}
+
+
+.tqs-input-wrapper input::-webkit-search-cancel-button {
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   KEYBOARD LABEL
+===================================================== */
+
+.tqs-dialog kbd {
+
+    flex-shrink: 0;
+
+    padding: 4px 7px;
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 6px;
+
+    background: var(--tn-surface);
+
+    color: var(--tn-muted);
+
+    font-family: inherit;
+
+    font-size: 0.65rem;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   SEARCH RESULTS
+===================================================== */
+
+.tqs-results {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-height: 140px;
+
+    max-height: 430px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: 0 16px 18px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--tn-border)
+        transparent;
+}
+
+
+/* =====================================================
+   PREMIUM SEARCH ACTIONS
+===================================================== */
+
+.tqs-dialog .tqs-action {
+
+    --tqs-action-color: var(--tn-accent);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    width: 100%;
+
+    min-height: 53px;
+
+    padding: 8px 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid transparent;
+
+    border-radius: 13px;
+
+    background: transparent;
+
+    color: var(--tn-text);
+
+    font-family: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.2s ease,
+
+        border-color 0.2s ease,
+
+        color 0.2s ease;
+}
+
+
+/* =====================================================
+   COLORFUL SEARCH ACTIONS
+===================================================== */
+
+.tqs-action:nth-child(1) {
+
+    --tqs-action-color: #e88945;
+}
+
+
+.tqs-action:nth-child(2) {
+
+    --tqs-action-color: var(--tn-accent);
+}
+
+
+.tqs-action:nth-child(3) {
+
+    --tqs-action-color: #649af1;
+}
+
+
+.tqs-action:nth-child(4) {
+
+    --tqs-action-color: var(--tn-green);
+}
+
+
+.tqs-action:nth-child(5) {
+
+    --tqs-action-color: #db72b6;
+}
+
+
+.tqs-action:nth-child(6) {
+
+    --tqs-action-color: #649af1;
+}
+
+
+.tqs-action:nth-child(7) {
+
+    --tqs-action-color: var(--tn-accent);
+}
+
+
+/* =====================================================
+   ACTIVE SEARCH RESULT
+===================================================== */
+
+.tqs-dialog .tqs-action-active,
+
+.tqs-dialog .tqs-action:hover {
+
+    color: var(--tn-text);
+
+    border-color: color-mix(
+        in srgb,
+        var(--tn-accent) 23%,
+        var(--tn-border)
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--tn-accent) 8%,
+        var(--tn-input)
+    );
+}
+
+
+/* =====================================================
+   SEARCH RESULT ICON
+===================================================== */
+
+.tqs-action-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    flex: 0 0 38px;
+
+    border-radius: 11px;
+
+    color: var(--tqs-action-color);
+
+    background: color-mix(
+        in srgb,
+        var(--tqs-action-color) 12%,
+        var(--tn-surface)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--tqs-action-color) 17%,
+        transparent
+    );
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.tqs-action:hover .tqs-action-icon {
+
+    transform: scale(1.06);
+}
+
+
+/* =====================================================
+   SEARCH RESULT LABEL
+===================================================== */
+
+.tqs-action-label {
+
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   ENTER ICON
+===================================================== */
+
+.tqs-enter-icon {
+
+    flex-shrink: 0;
+
+    color: var(--tn-accent);
+
+    opacity: 0;
+
+    transform: translateX(-4px);
+
+    transition:
+
+        opacity 0.2s ease,
+
+        transform 0.2s ease;
+}
+
+
+.tqs-action-active .tqs-enter-icon,
+
+.tqs-action:hover .tqs-enter-icon {
+
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* =====================================================
+   NO SEARCH RESULTS
+===================================================== */
+
+.tqs-empty {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 190px;
+
+    padding: 20px;
+
+    color: var(--tn-muted);
+
+    text-align: center;
+}
+
+
+.tqs-empty > svg {
+
+    color: var(--tn-accent);
+
+    width: 52px;
+
+    height: 52px;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 16px;
+
+    background: color-mix(
+        in srgb,
+        var(--tn-accent) 10%,
+        var(--tn-input)
+    );
+}
+
+
+.tqs-empty h3 {
+
+    margin: 0;
+
+    color: var(--tn-text);
+
+    font-size: 1rem;
+
+    font-weight: 750;
+}
+
+
+.tqs-empty p {
+
+    margin: 0;
+
+    color: var(--tn-muted);
+
+    font-size: 0.8rem;
+}
+
+
+/* =====================================================
+   SEARCH POPUP FOOTER
+===================================================== */
+
+.tqs-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 21px;
+
+    padding: 14px;
+
+    border-top: 1px solid var(--tn-border);
+
+    background: var(--tn-input);
+
+    color: var(--tn-muted);
+}
+
+
+.tqs-footer > span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 0.7rem;
+
+    font-weight: 550;
+}
+
+
+.tqs-footer svg {
+
+    color: var(--tn-accent);
+}
+
+
+/* =====================================================
+   KEYBOARD FOCUS
+===================================================== */
+
+.tqs-trigger:focus-visible,
+
+.tqs-dialog button:focus-visible {
+
+    outline: 2px solid var(--tn-accent);
+
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes tqs-premium-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(-14px)
+            scale(0.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes tqs-heading-gradient {
+
+    0%,
+    100% {
+
+        background-position: 0% 50%;
+    }
+
+    50% {
+
+        background-position: 100% 50%;
+    }
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .tn-quick-search {
+
+        padding: 0 10px;
+    }
+
+    .tn-quick-search .tqs-trigger {
+
+        gap: 9px;
+    }
+
+    .tqs-placeholder {
+
+        font-size: 0.78rem;
+    }
+}
+
+
+/* =====================================================
+   MOBILE NAVBAR
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .tn-quick-search {
+
+        flex: 1;
+
+        justify-content: flex-end;
+
+        padding: 0;
+    }
+
+    .tn-quick-search .tqs-trigger {
+
+        display: grid;
+
+        place-items: center;
+
+        width: 40px;
+
+        height: 40px;
+
+        min-height: 40px;
+
+        padding: 0;
+
+        border-radius: 12px;
+    }
+
+    .tn-quick-search .tqs-trigger > svg {
+
+        width: 23px;
+
+        height: 23px;
+
+        padding: 0;
+
+        border: 0;
+
+        background: transparent;
+    }
+
+    .tqs-placeholder {
+
+        display: none;
+    }
+
+    dialog.tqs-dialog {
+
+        border-radius: 20px;
+    }
+
+    .tqs-heading {
+
+        padding: 18px 17px 15px;
+    }
+
+    .tqs-heading h2 {
+
+        font-size: 1.25rem;
+    }
+
+    .tqs-input-wrapper {
+
+        margin: 0 15px 14px;
+
+        padding: 12px;
+    }
+
+    .tqs-results {
+
+        max-height: 340px;
+
+        padding: 0 11px 14px;
+    }
+
+    .tqs-footer {
+
+        gap: 12px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE SCREEN
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .tn-quick-search .tqs-trigger {
+
+        width: 35px;
+
+        height: 35px;
+
+        min-height: 35px;
+    }
+
+    .tn-quick-search .tqs-trigger > svg {
+
+        width: 20px;
+
+        height: 20px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tqs-trigger,
+
+    .tqs-trigger > svg,
+
+    .tqs-action,
+
+    .tqs-action-icon,
+
+    .tqs-enter-icon,
+
+    .tqs-heading h2,
+
+    dialog.tqs-dialog[open] {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

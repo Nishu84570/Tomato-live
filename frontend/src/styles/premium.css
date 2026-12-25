@@ -1,0 +1,66 @@
+/* ==========================================
+   TOMATO LIVE — SHARED DESIGN SYSTEM
+========================================== */
+
+:root {
+    --tl-primary: #e53935;
+    --tl-primary-dark: #c62828;
+    --tl-green: #16854c;
+    --tl-text: #242424;
+    --tl-muted: #737373;
+    --tl-border: #eae7e2;
+    --tl-background: #faf9f7;
+    --tl-surface: #ffffff;
+    --tl-radius: 14px;
+    --tl-shadow: 0 4px 18px #24242406;
+}
+
+body {
+    background: var(--tl-background);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--tl-primary);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #d5d0ca transparent;
+}
+
+/* Accessible reduced-motion support */
+
+@media (prefers-reduced-motion: reduce) {
+    .tomato-site-shell *,
+    .tomato-site-shell *::before,
+    .tomato-site-shell *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

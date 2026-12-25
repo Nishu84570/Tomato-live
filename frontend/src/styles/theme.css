@@ -1,0 +1,1202 @@
+/* ==========================================
+   TOMATO AI - GLOBAL THEME SYSTEM
+========================================== */
+
+:root {
+    color-scheme: light;
+
+    --theme-background: #f8f7f5;
+    --theme-surface: #ffffff;
+    --theme-surface-secondary: #f4f4f5;
+    --theme-surface-hover: #fff3ef;
+
+    --theme-text: #202124;
+    --theme-text-secondary: #606672;
+    --theme-text-muted: #747b87;
+
+    --theme-border: #e5e7eb;
+
+    --theme-primary: #dc3d35;
+    --theme-primary-hover: #bd3029;
+    --theme-primary-soft: #fff0ed;
+
+    --theme-success: #23834e;
+    --theme-success-soft: #e9f7ee;
+
+    --theme-blue: #4779d5;
+    --theme-blue-soft: #edf3ff;
+
+    --theme-purple: #8960cc;
+    --theme-purple-soft: #f3edff;
+
+    --theme-warning: #b7791f;
+    --theme-warning-soft: #fff5e0;
+
+    --theme-shadow:
+        0 5px 24px rgba(25, 30, 40, 0.05);
+
+    --theme-shadow-hover:
+        0 12px 34px rgba(25, 30, 40, 0.09);
+}
+
+
+/* ==========================================
+   DARK THEME TOKENS
+========================================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --theme-background: #101114;
+    --theme-surface: #191b20;
+    --theme-surface-secondary: #22252c;
+    --theme-surface-hover: #292d36;
+
+    --theme-text: #f3f4f6;
+    --theme-text-secondary: #c3c8d2;
+    --theme-text-muted: #a0a7b5;
+
+    --theme-border: #30343e;
+
+    --theme-primary: #ff746b;
+    --theme-primary-hover: #ff918a;
+    --theme-primary-soft: #392326;
+
+    --theme-success: #62d99b;
+    --theme-success-soft: #19372a;
+
+    --theme-blue: #8cb4ff;
+    --theme-blue-soft: #20304b;
+
+    --theme-purple: #c4a8ff;
+    --theme-purple-soft: #302440;
+
+    --theme-warning: #f4c36b;
+    --theme-warning-soft: #3a2e20;
+
+    --theme-shadow:
+        0 5px 24px rgba(0, 0, 0, 0.16);
+
+    --theme-shadow-hover:
+        0 12px 34px rgba(0, 0, 0, 0.3);
+
+    --text: var(--theme-text);
+    --muted: var(--theme-text-muted);
+    --surface: var(--theme-surface);
+    --background: var(--theme-background);
+    --border: var(--theme-border);
+    --primary: #dc3d35;
+    --primary-dark: #bd3029;
+    --primary-light: var(--theme-primary-soft);
+    --success: var(--theme-success);
+}
+
+
+/* ==========================================
+   APPLICATION BACKGROUND
+========================================== */
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root {
+    background: var(--theme-background);
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .tomato-site-shell,
+    .tomato-site-content,
+    .site-shell,
+    .site-content,
+    .tl-home,
+    .ta-discovery-page,
+    .ta-auth-page,
+    .admin-dashboard,
+    .actor-dashboard
+) {
+    background: var(--theme-background);
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .checkout-page,
+    .orders-page,
+    .tracking-page,
+    .arena-page,
+    .support-page,
+    .workspace-page,
+    .tomato-wallet-page
+) {
+    color: var(--theme-text);
+
+    --checkout-text: var(--theme-text);
+    --checkout-muted: var(--theme-text-muted);
+    --checkout-border: var(--theme-border);
+
+    --orders-muted: var(--theme-text-muted);
+    --orders-border: var(--theme-border);
+
+    --tracking-muted: var(--theme-text-muted);
+    --tracking-border: var(--theme-border);
+
+    --arena-muted: var(--theme-text-muted);
+    --arena-border: var(--theme-border);
+
+    --support-muted: var(--theme-text-muted);
+    --support-border: var(--theme-border);
+
+    --wallet-muted: var(--theme-text-muted);
+    --wallet-border: var(--theme-border);
+}
+
+
+/* ==========================================
+   THEME TOGGLE
+========================================== */
+
+.tomato-theme-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+
+    padding: 0;
+
+    color: var(--theme-text-secondary);
+    background: var(--theme-surface-secondary);
+
+    border: 1px solid var(--theme-border);
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.tomato-theme-toggle:hover {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+    transform: translateY(-2px);
+}
+
+.tomato-theme-toggle:active {
+    transform: scale(0.94);
+}
+
+.tomato-theme-toggle:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 4px;
+}
+
+.tomato-theme-toggle.theme-dark {
+    color: var(--theme-warning);
+}
+
+.tomato-theme-toggle-icon {
+    display: grid;
+    place-items: center;
+
+    animation:
+        tomato-theme-icon-enter 280ms ease-out;
+}
+
+@keyframes tomato-theme-icon-enter {
+    from {
+        opacity: 0;
+        transform: rotate(-30deg) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+.tomato-auth-theme {
+    display: none;
+}
+
+#root:has(.ta-auth-page) .tomato-auth-theme {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+
+    display: block;
+}
+
+
+/* ==========================================
+   HEADER & FOOTER
+========================================== */
+
+html[data-theme="dark"] :is(
+    .tomato-site-header,
+    .tomato-site-footer,
+    .site-header,
+    .site-footer
+) {
+    background: var(--theme-surface);
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .tomato-brand,
+    .tomato-brand-name,
+    .tomato-user-name,
+    .tomato-user-link,
+    .tomato-header-outline
+) {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .tomato-brand-name > span {
+    color: var(--theme-primary);
+}
+
+html[data-theme="dark"] :is(
+    .tomato-navigation-link,
+    .tomato-footer-links a,
+    .tomato-footer-brand > span,
+    .tomato-footer-copyright
+) {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="dark"] .tomato-navigation-link.active,
+html[data-theme="dark"] .tomato-navigation-link:hover {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary);
+}
+
+html[data-theme="dark"] :is(
+    .tomato-cart-button,
+    .tomato-mobile-menu-button,
+    .tomato-logout-button,
+    .tomato-header-outline,
+    .notification-trigger
+) {
+    background: var(--theme-surface-secondary);
+    border-color: var(--theme-border);
+    color: var(--theme-text-secondary);
+}
+
+html[data-theme="dark"] .tomato-user-avatar {
+    color: var(--theme-success);
+    background: var(--theme-success-soft);
+}
+
+html[data-theme="dark"] :is(
+    .tomato-cart-badge,
+    .notification-badge
+) {
+    border-color: var(--theme-surface);
+    background: #dc3d35;
+    color: #fff;
+}
+
+html[data-theme="dark"] .notification-has-unread {
+    color: var(--theme-primary);
+    background: var(--theme-primary-soft);
+}
+
+
+/* ==========================================
+   GLOBAL DARK THEME CARD SURFACES
+========================================== */
+
+html[data-theme="dark"] :is(
+    .tl-food-card,
+    .tl-card,
+    .tl-restaurant-card,
+    .tl-cart-panel,
+    .tl-category,
+    .tl-category-card,
+    .tl-search-box,
+    .tl-search,
+    .tl-food-search,
+    .tl-filters,
+    .tl-cart-summary,
+
+    .ta-food-card,
+    .ta-cart-panel,
+    .ta-food-search,
+    .ta-catalog-state,
+
+    .checkout-card,
+    .checkout-success-card,
+    .checkout-kpi,
+    .checkout-success-kpi,
+    .checkout-empty-state,
+
+    .customer-order-card,
+    .orders-kpi,
+    .orders-empty,
+    .orders-confirm-dialog,
+
+    .tracking-card,
+    .tracking-kpi,
+    .tracking-empty,
+    .tracking-completed-card,
+    .tomato-tracking-map-card,
+
+    .workspace-profile,
+    .workspace-kpi,
+    .workspace-module,
+
+    .arena-card,
+    .arena-kpi,
+    .arena-result-card,
+
+    .quiz-session-card,
+    .quiz-confirm-dialog,
+
+    .operations-kpi,
+    .operations-panel,
+    .operations-payment-value,
+
+    .actor-kpi,
+    .actor-profile-summary,
+    .actor-order-card,
+    .actor-location-panel,
+    .actor-empty,
+
+    .admin-inspector,
+    .admin-orders-table,
+
+    .tomato-reward-card,
+    .tomato-wallet-methods,
+    .tomato-weekly-progress,
+    .wallet-transaction-panel,
+    .wallet-transaction,
+    .wallet-transaction-kpi,
+
+    .support-sidebar,
+    .support-chat-panel,
+    .support-message-bubble,
+    .support-quick-card,
+
+    .notification-summary,
+    .notification-card,
+
+    .ta-auth-card
+) {
+    background: var(--theme-surface);
+
+    border-color: var(--theme-border);
+
+    color: var(--theme-text);
+
+    box-shadow: var(--theme-shadow);
+}
+
+
+/* ==========================================
+   SECONDARY SURFACES
+========================================== */
+
+html[data-theme="dark"] :is(
+    .tl-cart-item,
+    .tl-search-toolbar,
+    .tl-quantity-control,
+
+    .ta-cart-item,
+    .ta-quantity-control,
+
+    .checkout-restaurant,
+    .checkout-location-option,
+    .checkout-item,
+    .checkout-wallet-display,
+
+    .order-details,
+    .order-timeline,
+    .order-detail-fields,
+
+    .tracking-order-option,
+    .tracking-detail-list,
+
+    .arena-difficulty,
+    .arena-rule,
+    .arena-score-inner,
+
+    .quiz-option,
+    .quiz-question-number,
+
+    .operations-chart-empty,
+    .operations-utilization,
+    .operations-delay-kpis > div,
+    .operations-metric-row,
+
+    .actor-location-info,
+    .actor-order-facts,
+    .actor-filters,
+
+    .admin-search-box,
+    .admin-inspector-facts,
+
+    .wallet-cashback-details,
+    .tomato-method-row,
+
+    .support-order-card,
+    .support-welcome,
+    .support-fact,
+    .support-tool-item,
+    .support-input-box,
+
+    .notification-drawer,
+    .notification-drawer-content,
+    .notification-drawer-header,
+    .notification-toolbar,
+
+    .ta-auth-tabs,
+    .ta-auth-input
+) {
+    background: var(--theme-surface-secondary);
+
+    color: var(--theme-text);
+
+    border-color: var(--theme-border);
+}
+
+
+/* ==========================================
+   DARK THEME TYPOGRAPHY
+========================================== */
+
+html[data-theme="dark"] :is(
+    .tomato-site-content,
+    .ta-auth-page,
+    .notification-drawer
+) :is(h1, h2, h3, h4) {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .tomato-site-content,
+    .ta-auth-page,
+    .notification-drawer
+) :is(p, small, dt) {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="dark"] :is(
+    .ta-food-price,
+    .tl-food-price,
+    .tl-price,
+    .operations-kpi-value,
+    .workspace-kpi-value,
+    .workspace-profile-details strong,
+    .order-price-block strong,
+    .notification-summary > strong,
+    .tomato-reward-value
+) {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .tracking-kpi,
+    .orders-kpi,
+    .workspace-kpi,
+    .arena-kpi,
+    .checkout-kpi,
+    .actor-kpi,
+    .wallet-transaction-kpi,
+    .operations-payment-value
+) > strong {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .tracking-kpi,
+    .orders-kpi,
+    .workspace-kpi,
+    .arena-kpi,
+    .checkout-kpi,
+    .actor-kpi,
+    .wallet-transaction-kpi,
+    .operations-payment-value
+) > span {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="dark"] :is(
+    .workspace-profile-details span,
+    .ta-food-description,
+    .ta-food-restaurant,
+    .ta-food-preparation,
+    .tl-food-description,
+    .tl-food-restaurant,
+    .support-message-meta,
+    .notification-card-category,
+    .order-created-date,
+    .order-step-label,
+    .operations-source-label
+) {
+    color: var(--theme-text-muted);
+}
+
+
+/* ==========================================
+   FORMS, FILTERS & SEARCH INPUTS
+========================================== */
+
+html[data-theme="dark"] :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select
+) {
+    background-color: var(--theme-surface-secondary);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] :is(
+    input,
+    textarea
+)::placeholder {
+    color: var(--theme-text-muted);
+    opacity: 1;
+}
+
+html[data-theme="dark"] :is(
+    input,
+    textarea,
+    select
+):focus {
+    border-color: var(--theme-primary);
+}
+
+html[data-theme="dark"] :is(
+    .ta-quick-chip,
+    .ta-category,
+    .ta-diet-filter button,
+    .tl-chip,
+    .tl-filter-button,
+    .orders-filters button,
+    .notification-filters button,
+    .wallet-transaction-filters button,
+    .actor-filters button
+) {
+    background: var(--theme-surface-secondary);
+
+    color: var(--theme-text-secondary);
+
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] :is(
+    .ta-quick-chip,
+    .ta-category,
+    .tl-chip,
+    .tl-filter-button,
+    .orders-filters button,
+    .notification-filters button,
+    .wallet-transaction-filters button,
+    .actor-filters button
+):is(.active, .selected, [aria-pressed="true"]) {
+    color: var(--theme-primary);
+
+    background: var(--theme-primary-soft);
+
+    border-color: var(--theme-primary);
+}
+
+
+/* ==========================================
+   SECONDARY BUTTONS
+========================================== */
+
+html[data-theme="dark"] :is(
+    .outline-button,
+    .orders-secondary-button,
+    .tracking-secondary,
+    .arena-secondary-button,
+    .quiz-secondary-button,
+    .tomato-wallet-outline,
+    .actor-secondary-button,
+    .actor-refresh-button,
+    .workspace-refresh,
+    .notification-read-all,
+    .notification-refresh,
+    .admin-refresh-button,
+    .admin-icon-button,
+    .support-icon-button,
+    .tomato-map-fit
+) {
+    background: var(--theme-surface-secondary);
+
+    border-color: var(--theme-border);
+
+    color: var(--theme-text-secondary);
+}
+
+html[data-theme="dark"] :is(
+    .outline-button,
+    .orders-secondary-button,
+    .tracking-secondary,
+    .arena-secondary-button,
+    .quiz-secondary-button,
+    .tomato-wallet-outline,
+    .workspace-refresh
+):hover {
+    background: var(--theme-surface-hover);
+
+    color: var(--theme-primary);
+}
+
+
+/* ==========================================
+   KPI COLOURS
+========================================== */
+
+html[data-theme="dark"] :is(
+    .operations-tone-green,
+    .workspace-color-green
+) {
+    --ops-tone: var(--theme-success);
+    --ops-tone-bg: var(--theme-success-soft);
+    --workspace-accent: var(--theme-success);
+    --workspace-tint: var(--theme-success-soft);
+}
+
+html[data-theme="dark"] :is(
+    .operations-tone-orange,
+    .operations-tone-red,
+    .workspace-color-orange,
+    .workspace-color-red
+) {
+    --ops-tone: var(--theme-primary);
+    --ops-tone-bg: var(--theme-primary-soft);
+    --workspace-accent: var(--theme-primary);
+    --workspace-tint: var(--theme-primary-soft);
+}
+
+html[data-theme="dark"] :is(
+    .operations-tone-blue,
+    .workspace-color-blue
+) {
+    --ops-tone: var(--theme-blue);
+    --ops-tone-bg: var(--theme-blue-soft);
+    --workspace-accent: var(--theme-blue);
+    --workspace-tint: var(--theme-blue-soft);
+}
+
+html[data-theme="dark"] :is(
+    .operations-tone-purple,
+    .workspace-color-purple
+) {
+    --ops-tone: var(--theme-purple);
+    --ops-tone-bg: var(--theme-purple-soft);
+    --workspace-accent: var(--theme-purple);
+    --workspace-tint: var(--theme-purple-soft);
+}
+
+html[data-theme="dark"] :is(
+    .operations-tone-gold,
+    .workspace-color-gold
+) {
+    --ops-tone: var(--theme-warning);
+    --ops-tone-bg: var(--theme-warning-soft);
+    --workspace-accent: var(--theme-warning);
+    --workspace-tint: var(--theme-warning-soft);
+}
+
+html[data-theme="dark"] :is(
+    .tracking-kpi,
+    .orders-kpi
+).green :is(
+    .tracking-kpi-icon,
+    .orders-kpi-icon
+) {
+    color: var(--theme-success);
+    background: var(--theme-success-soft);
+}
+
+html[data-theme="dark"] :is(
+    .tracking-kpi,
+    .orders-kpi
+).blue :is(
+    .tracking-kpi-icon,
+    .orders-kpi-icon
+) {
+    color: var(--theme-blue);
+    background: var(--theme-blue-soft);
+}
+
+html[data-theme="dark"] :is(
+    .tracking-kpi,
+    .orders-kpi
+).orange :is(
+    .tracking-kpi-icon,
+    .orders-kpi-icon
+) {
+    color: var(--theme-primary);
+    background: var(--theme-primary-soft);
+}
+
+
+/* ==========================================
+   GLOBAL KPI CARD ALIGNMENT
+========================================== */
+
+:is(
+    .operations-kpi,
+    .workspace-kpi,
+    .tracking-kpi,
+    .orders-kpi,
+    .actor-kpi,
+    .arena-kpi,
+    .checkout-kpi,
+    .checkout-success-kpi,
+    .wallet-transaction-kpi,
+    .notification-summary,
+    .tomato-reward-card
+) {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    min-width: 0;
+
+    border-radius: 20px;
+
+    background: var(--theme-surface);
+
+    border-color: var(--theme-border);
+
+    box-shadow: var(--theme-shadow);
+
+    animation:
+        tomato-kpi-enter 480ms
+        cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+    transition:
+        background 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        transform 200ms ease;
+}
+
+:is(
+    .operations-kpi,
+    .workspace-kpi,
+    .tracking-kpi,
+    .orders-kpi,
+    .actor-kpi,
+    .arena-kpi,
+    .checkout-kpi,
+    .wallet-transaction-kpi,
+    .tomato-reward-card
+):hover {
+    transform: translateY(-4px);
+
+    border-color: var(--theme-primary);
+
+    box-shadow: var(--theme-shadow-hover);
+}
+
+:is(
+    .operations-kpi-grid,
+    .operations-actors-grid,
+    .workspace-kpi-grid,
+    .tracking-kpi-grid,
+    .orders-kpi-grid,
+    .actor-kpi-grid,
+    .arena-overview-grid,
+    .checkout-kpi-grid,
+    .wallet-transaction-kpis
+) {
+    justify-content: center;
+
+    align-items: stretch;
+}
+
+
+/* Staggered animations */
+
+:is(
+    .operations-kpi,
+    .workspace-kpi,
+    .tracking-kpi,
+    .orders-kpi,
+    .actor-kpi,
+    .arena-kpi
+):nth-child(2) {
+    animation-delay: 60ms;
+}
+
+:is(
+    .operations-kpi,
+    .workspace-kpi,
+    .tracking-kpi,
+    .orders-kpi,
+    .actor-kpi,
+    .arena-kpi
+):nth-child(3) {
+    animation-delay: 120ms;
+}
+
+.operations-kpi:nth-child(4) {
+    animation-delay: 180ms;
+}
+
+.operations-kpi:nth-child(5) {
+    animation-delay: 100ms;
+}
+
+.operations-kpi:nth-child(6) {
+    animation-delay: 160ms;
+}
+
+.operations-kpi:nth-child(7) {
+    animation-delay: 220ms;
+}
+
+.operations-kpi:nth-child(8) {
+    animation-delay: 280ms;
+}
+
+@keyframes tomato-kpi-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   KPI VALUES & ICONS
+========================================== */
+
+:is(
+    .operations-kpi-value,
+    .workspace-kpi-value,
+    .tracking-kpi > strong,
+    .orders-kpi > strong,
+    .arena-kpi > strong,
+    .actor-kpi > strong,
+    .wallet-transaction-kpi > strong,
+    .checkout-kpi > strong,
+    .notification-summary > strong
+) {
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+:is(
+    .operations-kpi-icon,
+    .workspace-kpi-icon,
+    .tracking-kpi-icon,
+    .orders-kpi-icon,
+    .arena-kpi-icon,
+    .notification-kpi-icon,
+    .wallet-tx-kpi-icon
+) {
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    transition:
+        transform 220ms ease,
+        background 220ms ease,
+        color 220ms ease;
+}
+
+:is(
+    .operations-kpi,
+    .workspace-kpi,
+    .tracking-kpi,
+    .orders-kpi,
+    .arena-kpi
+):hover > :is(
+    .operations-kpi-icon,
+    .workspace-kpi-icon,
+    .tracking-kpi-icon,
+    .orders-kpi-icon,
+    .arena-kpi-icon
+) {
+    transform: scale(1.08);
+}
+
+
+/* ==========================================
+   LIVE STATUS & NOTIFICATIONS
+========================================== */
+
+html[data-theme="dark"] .tracking-connection.live,
+html[data-theme="dark"] .tracking-connection.finished {
+    color: var(--theme-success);
+
+    background: var(--theme-success-soft);
+
+    border-color: var(--theme-success-soft);
+}
+
+html[data-theme="dark"] .tracking-connection.reconnecting {
+    color: var(--theme-warning);
+
+    background: var(--theme-warning-soft);
+
+    border-color: var(--theme-warning-soft);
+}
+
+html[data-theme="dark"] .tracking-connection.error {
+    color: var(--theme-primary);
+
+    background: var(--theme-primary-soft);
+
+    border-color: var(--theme-primary-soft);
+}
+
+html[data-theme="dark"] .notification-card-unread {
+    border-left: 3px solid var(--theme-primary);
+
+    background: var(--theme-primary-soft);
+}
+
+html[data-theme="dark"] .notification-unread-dot {
+    background: var(--theme-primary);
+}
+
+
+/* ==========================================
+   AUTHENTICATION
+========================================== */
+
+html[data-theme="dark"] .ta-auth-page {
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            #302125 0%,
+            var(--theme-background) 65%
+        );
+}
+
+html[data-theme="dark"] .ta-auth-tabs .active {
+    color: var(--theme-primary);
+
+    background: var(--theme-surface);
+}
+
+html[data-theme="dark"] .ta-auth-error {
+    color: var(--theme-primary);
+
+    background: var(--theme-primary-soft);
+}
+
+html[data-theme="dark"] .ta-auth-notice {
+    color: var(--theme-warning);
+
+    background: var(--theme-warning-soft);
+}
+
+
+/* ==========================================
+   AI CHAT
+========================================== */
+
+html[data-theme="dark"] .support-chat-feed {
+    background: var(--theme-background);
+}
+
+html[data-theme="dark"]
+.support-message-user
+.support-message-bubble {
+    background: var(--theme-primary-soft);
+
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .support-message-text {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] :is(
+    .support-chat-header,
+    .support-composer
+) {
+    background: var(--theme-surface);
+
+    border-color: var(--theme-border);
+}
+
+
+/* ==========================================
+   CHARTS & TABLES
+========================================== */
+
+html[data-theme="dark"]
+.recharts-cartesian-axis-tick text {
+    fill: var(--theme-text-muted);
+}
+
+html[data-theme="dark"]
+.recharts-cartesian-grid line {
+    stroke: var(--theme-border);
+}
+
+html[data-theme="dark"]
+.recharts-default-tooltip {
+    background: var(--theme-surface-secondary) !important;
+
+    color: var(--theme-text) !important;
+
+    border-color: var(--theme-border) !important;
+}
+
+html[data-theme="dark"]
+.recharts-tooltip-label {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .admin-orders-table :is(
+    th,
+    td
+) {
+    color: var(--theme-text-secondary);
+
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .admin-orders-table th {
+    background: var(--theme-surface-secondary);
+}
+
+html[data-theme="dark"]
+.admin-orders-table tbody tr:hover {
+    background: var(--theme-surface-hover);
+}
+
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+html[data-theme="dark"] {
+    scrollbar-color: #494e59 #191b20;
+}
+
+html[data-theme="dark"] ::selection {
+    color: #fff;
+    background: #a63e38;
+}
+
+
+/* ==========================================
+   RESPONSIVE HEADER
+========================================== */
+
+@media (max-width: 1250px) {
+    .tomato-header-inner {
+        gap: 12px;
+    }
+
+    .tomato-header-actions {
+        gap: 7px;
+    }
+
+    .tomato-user-name {
+        display: none;
+    }
+}
+
+@media (max-width: 1050px) {
+    html[data-theme="dark"] .tomato-navigation-open {
+        background: var(--theme-surface);
+
+        border-color: var(--theme-border);
+
+        box-shadow: var(--theme-shadow-hover);
+    }
+}
+
+@media (max-width: 480px) {
+    .tomato-theme-toggle {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+
+        border-radius: 11px;
+    }
+
+    .tomato-theme-toggle svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .tomato-header-actions {
+        gap: 5px;
+    }
+
+    .tomato-brand-name {
+        font-size: 20px;
+    }
+
+    #root:has(.ta-auth-page) .tomato-auth-theme {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .tomato-theme-toggle,
+    .tomato-theme-toggle-icon,
+    .operations-kpi,
+    .workspace-kpi,
+    .tracking-kpi,
+    .orders-kpi,
+    .actor-kpi,
+    .arena-kpi,
+    .checkout-kpi,
+    .wallet-transaction-kpi {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .tomato-theme-toggle:hover,
+    .operations-kpi:hover,
+    .workspace-kpi:hover,
+    .tracking-kpi:hover,
+    .orders-kpi:hover,
+    .arena-kpi:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,378 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200"
+     height="340"
+     viewBox="0 0 1200 340"
+     role="img"
+     aria-labelledby="title description">
+
+    <title id="title">Tomato Live</title>
+
+    <desc id="description">
+        Intelligent food delivery platform with concurrent dispatch,
+        real-time tracking and AI assistance.
+    </desc>
+
+    <defs>
+
+        <linearGradient id="background"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+
+            <stop offset="0%" stop-color="#090B12"/>
+            <stop offset="50%" stop-color="#16111F"/>
+            <stop offset="100%" stop-color="#210F19"/>
+
+        </linearGradient>
+
+        <linearGradient id="titleGradient"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+
+            <stop offset="0%" stop-color="#FF365E">
+
+                <animate attributeName="stop-color"
+                         values="#FF365E;#FF762A;#FF365E"
+                         dur="5s"
+                         repeatCount="indefinite"/>
+
+            </stop>
+
+            <stop offset="50%" stop-color="#FF6550"/>
+
+            <stop offset="100%" stop-color="#FFB347">
+
+                <animate attributeName="stop-color"
+                         values="#FFB347;#FF365E;#FFB347"
+                         dur="5s"
+                         repeatCount="indefinite"/>
+
+            </stop>
+
+        </linearGradient>
+
+        <linearGradient id="borderGradient">
+
+            <stop offset="0%" stop-color="#FF365E"/>
+            <stop offset="50%" stop-color="#B86CFF"/>
+            <stop offset="100%" stop-color="#FF9E42"/>
+
+        </linearGradient>
+
+        <radialGradient id="redGlow">
+
+            <stop offset="0%"
+                  stop-color="#FF365E"
+                  stop-opacity="0.20"/>
+
+            <stop offset="100%"
+                  stop-color="#FF365E"
+                  stop-opacity="0"/>
+
+        </radialGradient>
+
+        <radialGradient id="purpleGlow">
+
+            <stop offset="0%"
+                  stop-color="#9A68FF"
+                  stop-opacity="0.18"/>
+
+            <stop offset="100%"
+                  stop-color="#9A68FF"
+                  stop-opacity="0"/>
+
+        </radialGradient>
+
+        <pattern id="grid"
+                 width="40"
+                 height="40"
+                 patternUnits="userSpaceOnUse">
+
+            <path d="M 40 0 L 0 0 0 40"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-width="0.5"
+                  opacity="0.08"/>
+
+        </pattern>
+
+        <clipPath id="bannerClip">
+
+            <rect x="2"
+                  y="2"
+                  width="1196"
+                  height="336"
+                  rx="28"/>
+
+        </clipPath>
+
+    </defs>
+
+    <!-- PREMIUM BACKGROUND -->
+
+    <rect x="2"
+          y="2"
+          width="1196"
+          height="336"
+          rx="28"
+          fill="url(#background)"
+          stroke="url(#borderGradient)"
+          stroke-width="2"/>
+
+    <g clip-path="url(#bannerClip)">
+
+        <rect width="1200"
+              height="340"
+              fill="url(#grid)"/>
+
+        <!-- ANIMATED AMBIENT LIGHT -->
+
+        <circle cx="160"
+                cy="70"
+                r="250"
+                fill="url(#redGlow)">
+
+            <animate attributeName="opacity"
+                     values="0.5;1;0.5"
+                     dur="5s"
+                     repeatCount="indefinite"/>
+
+        </circle>
+
+        <circle cx="1060"
+                cy="290"
+                r="280"
+                fill="url(#purpleGlow)">
+
+            <animate attributeName="opacity"
+                     values="1;0.4;1"
+                     dur="6s"
+                     repeatCount="indefinite"/>
+
+        </circle>
+
+        <!-- DECORATIVE PARTICLES -->
+
+        <circle cx="80" cy="60" r="3" fill="#FF5470">
+
+            <animate attributeName="opacity"
+                     values="0.2;1;0.2"
+                     dur="2s"
+                     repeatCount="indefinite"/>
+
+        </circle>
+
+        <circle cx="1100" cy="65" r="4" fill="#AC8AFF">
+
+            <animate attributeName="opacity"
+                     values="1;0.2;1"
+                     dur="3s"
+                     repeatCount="indefinite"/>
+
+        </circle>
+
+        <circle cx="1010" cy="165" r="3" fill="#FFAD61">
+
+            <animate attributeName="r"
+                     values="2;5;2"
+                     dur="4s"
+                     repeatCount="indefinite"/>
+
+        </circle>
+
+        <circle cx="175" cy="200" r="3" fill="#9B85FF">
+
+            <animate attributeName="opacity"
+                     values="0.2;1;0.2"
+                     dur="3s"
+                     repeatCount="indefinite"/>
+
+        </circle>
+
+        <!-- TOP LABEL -->
+
+        <text x="600"
+              y="49"
+              text-anchor="middle"
+              font-family="Arial, sans-serif"
+              font-size="13"
+              font-weight="bold"
+              letter-spacing="5"
+              fill="#C4A9FD">
+
+            AI OPEN ROUND 2
+
+        </text>
+
+        <!-- ORIGINAL TOMATO ICON -->
+
+        <g transform="translate(570, 65)">
+
+            <path d="M30 14
+                     C10 3 -4 23 5 40
+                     C12 55 45 55 55 39
+                     C65 20 48 4 30 14Z"
+                  fill="#FF4964"/>
+
+            <path d="M30 16
+                     L13 3
+                     L27 8
+                     L31 -2
+                     L35 8
+                     L49 3
+                     L37 17Z"
+                  fill="#45D996"/>
+
+        </g>
+
+        <!-- MAIN TITLE -->
+
+        <text x="600"
+              y="180"
+              text-anchor="middle"
+              font-family="Arial, Helvetica, sans-serif"
+              font-size="76"
+              font-weight="900"
+              letter-spacing="-2"
+              fill="url(#titleGradient)">
+
+            Tomato Live
+
+        </text>
+
+        <!-- SUBTITLE -->
+
+        <text x="600"
+              y="217"
+              text-anchor="middle"
+              font-family="Arial, sans-serif"
+              font-size="20"
+              font-weight="500"
+              fill="#E3DCEB">
+
+            Intelligent Food Delivery Platform
+
+        </text>
+
+        <!-- CORE ENGINEERING FEATURES -->
+
+        <g font-family="Arial, sans-serif"
+           font-size="13"
+           font-weight="bold">
+
+            <rect x="195"
+                  y="238"
+                  width="250"
+                  height="35"
+                  rx="17"
+                  fill="#FF365E"
+                  fill-opacity="0.09"
+                  stroke="#FF365E"
+                  stroke-opacity="0.35"/>
+
+            <text x="320"
+                  y="260"
+                  text-anchor="middle"
+                  fill="#FF8A9F">
+
+                CONCURRENT DISPATCH
+
+            </text>
+
+            <rect x="465"
+                  y="238"
+                  width="270"
+                  height="35"
+                  rx="17"
+                  fill="#A174FF"
+                  fill-opacity="0.09"
+                  stroke="#A174FF"
+                  stroke-opacity="0.35"/>
+
+            <text x="600"
+                  y="260"
+                  text-anchor="middle"
+                  fill="#C3A8FF">
+
+                REAL-TIME TRACKING
+
+            </text>
+
+            <rect x="755"
+                  y="238"
+                  width="250"
+                  height="35"
+                  rx="17"
+                  fill="#27D99A"
+                  fill-opacity="0.09"
+                  stroke="#27D99A"
+                  stroke-opacity="0.35"/>
+
+            <text x="880"
+                  y="260"
+                  text-anchor="middle"
+                  fill="#75E6B5">
+
+                GROUNDED AI SUPPORT
+
+            </text>
+
+        </g>
+
+        <!-- ANIMATED DELIVERY ROUTE -->
+
+        <path id="deliveryRoute"
+              d="M175 298
+                 C300 272 410 322 540 298
+                 S790 274 900 298
+                 S995 310 1025 298"
+              fill="none"
+              stroke="#9B85FF"
+              stroke-width="2"
+              stroke-dasharray="7 8"
+              opacity="0.45"/>
+
+        <circle cx="175"
+                cy="298"
+                r="6"
+                fill="#FF5470"
+                stroke="#FFD0D8"
+                stroke-width="2"/>
+
+        <circle cx="1025"
+                cy="298"
+                r="6"
+                fill="#32D99B"
+                stroke="#BAFFE5"
+                stroke-width="2"/>
+
+        <circle r="5"
+                fill="#FFFFFF">
+
+            <animateMotion
+                path="M175 298
+                      C300 272 410 322 540 298
+                      S790 274 900 298
+                      S995 310 1025 298"
+                dur="6s"
+                repeatCount="indefinite"/>
+
+        </circle>
+
+        <!-- TECHNOLOGY FOOTER -->
+
+        <text x="600"
+              y="326"
+              text-anchor="middle"
+              font-family="Arial, sans-serif"
+              font-size="11"
+              font-weight="bold"
+              letter-spacing="2"
+              fill="#A8A2B5">
+
+            JAVA 21  ·  SPRING BOOT  ·  POSTGRESQL  ·  REDIS  ·  REACT
+
+        </text>
+
+    </g>
+
+</svg>

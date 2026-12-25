@@ -83,7 +83,9 @@ public class OrderService {
         this.evaluationEnabled = evaluationEnabled;
     }
 
-    // Create idempotent order
+    // =====================================================
+    // CREATE IDEMPOTENT ORDER
+    // =====================================================
 
     @Transactional
     public CreatedOrder createOrder(
@@ -91,35 +93,42 @@ public class OrderService {
             String idempotencyKey,
             Jwt jwt
     ) {
-        UUID customerId = authorizationService.requireCustomer(jwt);
+        UUID customerId =
+                authorizationService.requireCustomer(jwt);
 
         if (idempotencyKey == null
                 || idempotencyKey.isBlank()
                 || idempotencyKey.length() > 180) {
+
             throw badRequest("Invalid Idempotency-Key");
         }
 
         String key = idempotencyKey.strip();
 
-        // Serialize concurrent order creation for this customer.
         lockCustomer(customerId);
 
         Coordinates requestedLocation =
                 extractRequestedLocation(request);
 
         String fingerprint =
-                generateRequestHash(request, requestedLocation);
-
-        var existingOrder =
-                orderRepository.findByCustomerIdAndIdempotencyKey(
-                        customerId,
-                        key
+                generateRequestHash(
+                        request,
+                        requestedLocation
                 );
 
+        var existingOrder =
+                orderRepository
+                        .findByCustomerIdAndIdempotencyKey(
+                                customerId,
+                                key
+                        );
+
         if (existingOrder.isPresent()) {
+
             Order existing = existingOrder.get();
 
             if (!existing.getRequestHash().equals(fingerprint)) {
+
                 throw conflict(
                         "Idempotency-Key already used with different order details"
                 );
@@ -132,7 +141,9 @@ public class OrderService {
         }
 
         User customer = userRepository.findById(customerId)
-                .orElseThrow(() -> notFound("Customer not found"));
+                .orElseThrow(() ->
+                        notFound("Customer not found")
+                );
 
         CustomerProfile customerProfile =
                 customerRepository.findById(customerId)
@@ -146,8 +157,8 @@ public class OrderService {
 
         Order order;
 
-        // Normal customer catalogue checkout.
-        if (request.items() != null && !request.items().isEmpty()) {
+        if (request.items() != null
+                && !request.items().isEmpty()) {
 
             order = createCatalogOrder(
                     customerId,
@@ -159,9 +170,14 @@ public class OrderService {
 
         } else {
 
-            // Preserve competition evaluation checkout.
-            if (!isEvaluationCustomer(customer, customerProfile)) {
-                throw badRequest("At least one food item is required");
+            if (!isEvaluationCustomer(
+                    customer,
+                    customerProfile
+            )) {
+
+                throw badRequest(
+                        "At least one food item is required"
+                );
             }
 
             order = createEvaluationOrder(
@@ -173,7 +189,10 @@ public class OrderService {
             );
         }
 
-        notifyOrder(order, NotificationType.ORDER_PLACED);
+        notifyOrder(
+                order,
+                NotificationType.ORDER_PLACED
+        );
 
         return new CreatedOrder(
                 OrderResponse.from(order),
@@ -181,7 +200,9 @@ public class OrderService {
         );
     }
 
-    // Catalogue checkout
+    // =====================================================
+    // CATALOGUE CHECKOUT
+    // =====================================================
 
     private Order createCatalogOrder(
             UUID customerId,
@@ -193,7 +214,10 @@ public class OrderService {
         if (request.items() == null
                 || request.items().isEmpty()
                 || request.items().size() > 50) {
-            throw badRequest("Provide between 1 and 50 food items");
+
+            throw badRequest(
+                    "Provide between 1 and 50 food items"
+            );
         }
 
         List<RestaurantSelectionService.RequestedItem> requestedItems =
@@ -207,7 +231,9 @@ public class OrderService {
                                     || item.quantity() < 1
                                     || item.quantity() > 50) {
 
-                                throw badRequest("Invalid food item");
+                                throw badRequest(
+                                        "Invalid food item"
+                                );
                             }
 
                             return new RestaurantSelectionService.RequestedItem(
@@ -217,7 +243,6 @@ public class OrderService {
                         })
                         .toList();
 
-        // Prices are calculated by the server.
         RestaurantSelectionService.RestaurantQuote quote =
                 catalogCheckoutService.confirmQuote(
                         request.restaurantId(),
@@ -228,7 +253,8 @@ public class OrderService {
                 );
 
         String description =
-                catalogCheckoutService.buildOrderDescription(quote);
+                catalogCheckoutService
+                        .buildOrderDescription(quote);
 
         Order order = new Order(
                 customerId,
@@ -244,7 +270,8 @@ public class OrderService {
                 quote.autoManaged()
         );
 
-        Order savedOrder = orderRepository.saveAndFlush(order);
+        Order savedOrder =
+                orderRepository.saveAndFlush(order);
 
         catalogCheckoutService.saveOrderSnapshots(
                 savedOrder.getId(),
@@ -254,7 +281,9 @@ public class OrderService {
         return savedOrder;
     }
 
-    // Competition evaluation checkout
+    // =====================================================
+    // COMPETITION EVALUATION CHECKOUT
+    // =====================================================
 
     private Order createEvaluationOrder(
             UUID customerId,
@@ -264,47 +293,65 @@ public class OrderService {
             Coordinates delivery
     ) {
         if (request.restaurantId() == null) {
-            throw badRequest("Restaurant ID is required");
+
+            throw badRequest(
+                    "Restaurant ID is required"
+            );
         }
 
         RestaurantProfile restaurant =
-                restaurantRepository.findById(request.restaurantId())
+                restaurantRepository
+                        .findById(request.restaurantId())
                         .orElseThrow(() ->
                                 notFound("Restaurant not found")
                         );
 
         if (!restaurant.isAcceptingOrders()) {
-            throw conflict("Restaurant is not accepting orders");
+
+            throw conflict(
+                    "Restaurant is not accepting orders"
+            );
         }
 
-        Boolean activeRestaurant = jdbcTemplate.queryForObject(
-                """
-                SELECT EXISTS (
-                    SELECT 1
-                    FROM users
-                    WHERE id = ?
-                      AND role = 'RESTAURANT'
-                      AND enabled = TRUE
-                )
-                """,
-                Boolean.class,
-                request.restaurantId()
-        );
+        Boolean activeRestaurant =
+                jdbcTemplate.queryForObject(
+                        """
+                        SELECT EXISTS (
+                            SELECT 1
+                            FROM users
+                            WHERE id = ?
+                              AND role = 'RESTAURANT'
+                              AND enabled = TRUE
+                        )
+                        """,
+                        Boolean.class,
+                        request.restaurantId()
+                );
 
         if (!Boolean.TRUE.equals(activeRestaurant)) {
-            throw conflict("Restaurant account is unavailable");
+
+            throw conflict(
+                    "Restaurant account is unavailable"
+            );
         }
 
-        BigDecimal total = validateOrderTotal(request.total());
+        BigDecimal total =
+                validateOrderTotal(request.total());
 
-        String description = request.description();
+        String description =
+                request.description();
 
-        if (description == null || description.isBlank()) {
+        if (description == null
+                || description.isBlank()) {
+
             description = "Evaluation order";
         }
 
         if (description.length() > 500) {
-            throw badRequest("Order description is too long");
+
+            throw badRequest(
+                    "Order description is too long"
+            );
         }
 
         Order order = new Order(
@@ -324,22 +371,32 @@ public class OrderService {
         return orderRepository.saveAndFlush(order);
     }
 
-    // Get order details
+    // =====================================================
+    // GET ORDER DETAILS
+    // =====================================================
 
     @Transactional(readOnly = true)
     public OrderResponse getOrder(
             UUID orderId,
             Jwt jwt
     ) {
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> notFound("Order not found"));
+        Order order =
+                orderRepository.findById(orderId)
+                        .orElseThrow(() ->
+                                notFound("Order not found")
+                        );
 
-        authorizationService.validateReadAccess(order, jwt);
+        authorizationService.validateReadAccess(
+                order,
+                jwt
+        );
 
         return OrderResponse.from(order);
     }
 
-    // Update order status
+    // =====================================================
+    // UPDATE ORDER STATUS
+    // =====================================================
 
     @Transactional
     public OrderResponse updateStatus(
@@ -348,11 +405,18 @@ public class OrderService {
             Jwt jwt
     ) {
         if (nextStatus == null) {
-            throw badRequest("Order status is required");
+
+            throw badRequest(
+                    "Order status is required"
+            );
         }
 
-        Order order = orderRepository.findByIdForUpdate(orderId)
-                .orElseThrow(() -> notFound("Order not found"));
+        Order order =
+                orderRepository
+                        .findByIdForUpdate(orderId)
+                        .orElseThrow(() ->
+                                notFound("Order not found")
+                        );
 
         authorizationService.validateStatusUpdate(
                 order,
@@ -361,58 +425,160 @@ public class OrderService {
         );
 
         if (order.getStatus() == nextStatus) {
-            throw conflict("Order is already in the requested state");
+
+            throw conflict(
+                    "Order is already in the requested state"
+            );
+        }
+
+        // Require customer confirmation for simulated
+        // demo deliveries. Ordinary evaluation deliveries
+        // retain the existing API lifecycle.
+
+        if (nextStatus == OrderStatus.DELIVERED
+                && order.getStatus() == OrderStatus.PICKED_UP) {
+
+            validateDeliveryConfirmation(order);
         }
 
         try {
 
-            // Entity enforces the order state machine.
             order.transitionTo(nextStatus);
 
             if (nextStatus == OrderStatus.CANCELLED) {
-                walletPaymentService.refundCancelledOrder(order);
+
+                walletPaymentService
+                        .refundCancelledOrder(order);
             }
 
             if (nextStatus == OrderStatus.ACCEPTED) {
+
                 scheduleKitchenPreparation(order);
             }
 
             if (nextStatus == OrderStatus.READY) {
 
-                // Queue insertion only.
-                // Dispatch executes asynchronously.
-                dispatchQueueService.enqueue(order.getId());
+                // Dispatch remains asynchronous.
+
+                dispatchQueueService.enqueue(
+                        order.getId()
+                );
             }
 
             if (nextStatus == OrderStatus.DELIVERED) {
+
                 releaseRiderCapacity(order);
             }
 
         } catch (IllegalStateException exception) {
+
             throw conflict(exception.getMessage());
         }
 
-        Order savedOrder = orderRepository.saveAndFlush(order);
+        Order savedOrder =
+                orderRepository.saveAndFlush(order);
 
-        NotificationType notificationType = switch (nextStatus) {
+        NotificationType notificationType =
+                switch (nextStatus) {
 
-            case ACCEPTED -> NotificationType.RESTAURANT_ACCEPTED;
-            case READY -> NotificationType.FOOD_READY;
-            case PICKED_UP -> NotificationType.ORDER_PICKED_UP;
-            case DELIVERED -> NotificationType.ORDER_DELIVERED;
-            case CANCELLED -> NotificationType.ORDER_CANCELLED;
+                    case ACCEPTED ->
+                            NotificationType.RESTAURANT_ACCEPTED;
 
-            default -> throw new IllegalStateException(
-                    "Unexpected order status"
-            );
-        };
+                    case READY ->
+                            NotificationType.FOOD_READY;
 
-        notifyOrder(savedOrder, notificationType);
+                    case PICKED_UP ->
+                            NotificationType.ORDER_PICKED_UP;
+
+                    case DELIVERED ->
+                            NotificationType.ORDER_DELIVERED;
+
+                    case CANCELLED ->
+                            NotificationType.ORDER_CANCELLED;
+
+                    default -> throw new IllegalStateException(
+                            "Unexpected order status"
+                    );
+                };
+
+        notifyOrder(
+                savedOrder,
+                notificationType
+        );
 
         return OrderResponse.from(savedOrder);
     }
 
-    // Customer notifications
+    // =====================================================
+    // DEMO DELIVERY OTP GUARD
+    // =====================================================
+
+    private void validateDeliveryConfirmation(
+            Order order
+    ) {
+
+        if (!order.isAutoManaged()
+                || order.getRiderId() == null) {
+
+            return;
+        }
+
+        Boolean confirmationRequired =
+                jdbcTemplate.queryForObject(
+                        """
+                        SELECT EXISTS (
+                            SELECT 1
+                            FROM orders o
+                            JOIN users rider
+                                ON rider.id = o.rider_id
+                            JOIN users restaurant
+                                ON restaurant.id = o.restaurant_id
+                            WHERE o.id = ?
+                              AND o.auto_managed = TRUE
+                              AND rider.role = 'RIDER'
+                              AND rider.email LIKE
+                                  'demo-rider-%@tomato.invalid'
+                              AND restaurant.role = 'RESTAURANT'
+                              AND restaurant.email LIKE
+                                  'demo-restaurant-%@tomato.invalid'
+                        )
+                        """,
+                        Boolean.class,
+                        order.getId()
+                );
+
+        if (!Boolean.TRUE.equals(confirmationRequired)) {
+
+            return;
+        }
+
+        Boolean verified =
+                jdbcTemplate.queryForObject(
+                        """
+                        SELECT EXISTS (
+                            SELECT 1
+                            FROM delivery_confirmations
+                            WHERE order_id = ?
+                              AND rider_id = ?
+                              AND verified_at IS NOT NULL
+                        )
+                        """,
+                        Boolean.class,
+                        order.getId(),
+                        order.getRiderId()
+                );
+
+        if (!Boolean.TRUE.equals(verified)) {
+
+            throw conflict(
+                    "Delivery OTP verification is required"
+            );
+        }
+    }
+
+    // =====================================================
+    // CUSTOMER NOTIFICATION
+    // =====================================================
 
     private void notifyOrder(
             Order order,
@@ -428,12 +594,16 @@ public class OrderService {
         );
     }
 
-    // Kitchen preparation scheduling
+    // =====================================================
+    // KITCHEN PREPARATION
+    // =====================================================
 
-    private void scheduleKitchenPreparation(Order order) {
-
+    private void scheduleKitchenPreparation(
+            Order order
+    ) {
         RestaurantProfile restaurant =
-                restaurantRepository.findById(order.getRestaurantId())
+                restaurantRepository
+                        .findById(order.getRestaurantId())
                         .orElseThrow(() ->
                                 notFound("Restaurant not found")
                         );
@@ -451,24 +621,41 @@ public class OrderService {
 
         int preparationSeconds =
                 plannedPreparationSeconds != null
-                        ? Math.max(5, plannedPreparationSeconds)
-                        : Math.max(5, restaurant.getDefaultPrepSeconds());
+
+                        ? Math.max(
+                                5,
+                                plannedPreparationSeconds
+                        )
+
+                        : Math.max(
+                                5,
+                                restaurant.getDefaultPrepSeconds()
+                        );
 
         order.schedulePreparation(
-                Instant.now().plusSeconds(preparationSeconds)
+                Instant.now().plusSeconds(
+                        preparationSeconds
+                )
         );
     }
 
-    // Release rider capacity after successful delivery
+    // =====================================================
+    // RELEASE RIDER CAPACITY
+    // =====================================================
 
-    private void releaseRiderCapacity(Order order) {
-
+    private void releaseRiderCapacity(
+            Order order
+    ) {
         if (order.getRiderId() == null) {
-            throw conflict("Order does not have an assigned rider");
+
+            throw conflict(
+                    "Order does not have an assigned rider"
+            );
         }
 
         RiderProfile rider =
-                riderRepository.findByIdForUpdate(order.getRiderId())
+                riderRepository
+                        .findByIdForUpdate(order.getRiderId())
                         .orElseThrow(() ->
                                 notFound("Assigned rider not found")
                         );
@@ -476,7 +663,9 @@ public class OrderService {
         rider.releaseSlot();
     }
 
-    // Order history
+    // =====================================================
+    // ORDER HISTORY
+    // =====================================================
 
     @Transactional(readOnly = true)
     public Page<OrderResponse> getOrderHistory(
@@ -484,10 +673,14 @@ public class OrderService {
             int page,
             int size
     ) {
-        UUID customerId = authorizationService.requireCustomer(jwt);
+        UUID customerId =
+                authorizationService.requireCustomer(jwt);
 
         if (page < 0 || size < 1 || size > 100) {
-            throw badRequest("Invalid pagination parameters");
+
+            throw badRequest(
+                    "Invalid pagination parameters"
+            );
         }
 
         return orderRepository
@@ -498,49 +691,74 @@ public class OrderService {
                 .map(OrderResponse::from);
     }
 
-    // Soft-delete completed order from customer history
+    // =====================================================
+    // HIDE COMPLETED ORDER
+    // =====================================================
 
     @Transactional
     public void hideOrder(
             UUID orderId,
             Jwt jwt
     ) {
-        Order order = orderRepository.findByIdForUpdate(orderId)
-                .orElseThrow(() -> notFound("Order not found"));
+        Order order =
+                orderRepository
+                        .findByIdForUpdate(orderId)
+                        .orElseThrow(() ->
+                                notFound("Order not found")
+                        );
 
-        authorizationService.validateHistoryAccess(order, jwt);
+        authorizationService.validateHistoryAccess(
+                order,
+                jwt
+        );
 
         try {
+
             order.hideFromHistory();
 
         } catch (IllegalStateException exception) {
+
             throw conflict(exception.getMessage());
         }
     }
 
-    // Database-level customer lock
+    // =====================================================
+    // CUSTOMER DATABASE LOCK
+    // =====================================================
 
-    private void lockCustomer(UUID customerId) {
+    private void lockCustomer(
+            UUID customerId
+    ) {
 
-        List<UUID> lockedCustomers = jdbcTemplate.query(
-                """
-                SELECT id
-                FROM users
-                WHERE id = ?
-                  AND role = 'CUSTOMER'
-                  AND enabled = TRUE
-                FOR UPDATE
-                """,
-                (rs, rowNum) -> rs.getObject("id", UUID.class),
-                customerId
-        );
+        List<UUID> lockedCustomers =
+                jdbcTemplate.query(
+                        """
+                        SELECT id
+                        FROM users
+                        WHERE id = ?
+                          AND role = 'CUSTOMER'
+                          AND enabled = TRUE
+                        FOR UPDATE
+                        """,
+                        (rs, rowNum) ->
+                                rs.getObject(
+                                        "id",
+                                        UUID.class
+                                ),
+                        customerId
+                );
 
         if (lockedCustomers.isEmpty()) {
-            throw forbidden("Customer account is unavailable");
+
+            throw forbidden(
+                    "Customer account is unavailable"
+            );
         }
     }
 
-    // Evaluation account verification
+    // =====================================================
+    // EVALUATION CUSTOMER VERIFICATION
+    // =====================================================
 
     private boolean isEvaluationCustomer(
             User customer,
@@ -554,37 +772,58 @@ public class OrderService {
                 && profile.getDefaultLng() != null;
     }
 
-    // Validate monetary amount
+    // =====================================================
+    // ORDER TOTAL VALIDATION
+    // =====================================================
 
-    private BigDecimal validateOrderTotal(BigDecimal total) {
+    private BigDecimal validateOrderTotal(
+            BigDecimal total
+    ) {
 
-        if (total == null || total.signum() <= 0) {
-            throw badRequest("A positive order total is required");
+        if (total == null
+                || total.signum() <= 0) {
+
+            throw badRequest(
+                    "A positive order total is required"
+            );
         }
 
         try {
-            total = total.setScale(2, RoundingMode.UNNECESSARY);
+
+            total = total.setScale(
+                    2,
+                    RoundingMode.UNNECESSARY
+            );
 
         } catch (ArithmeticException exception) {
+
             throw badRequest(
                     "Order total can have at most two decimal places"
             );
         }
 
-        if (total.compareTo(new BigDecimal("9999999999.99")) > 0) {
-            throw badRequest("Order total exceeds supported limit");
+        if (total.compareTo(
+                new BigDecimal("9999999999.99")
+        ) > 0) {
+
+            throw badRequest(
+                    "Order total exceeds supported limit"
+            );
         }
 
         return total;
     }
 
-    // Resolve delivery coordinates
+    // =====================================================
+    // RESOLVE DELIVERY LOCATION
+    // =====================================================
 
     private Coordinates resolveDeliveryLocation(
             Coordinates requestedLocation,
             CustomerProfile profile
     ) {
-        Coordinates delivery = requestedLocation;
+        Coordinates delivery =
+                requestedLocation;
 
         if (delivery.lat() == null) {
 
@@ -592,7 +831,9 @@ public class OrderService {
                     || profile.getDefaultLat() == null
                     || profile.getDefaultLng() == null) {
 
-                throw badRequest("Delivery coordinates are required");
+                throw badRequest(
+                        "Delivery coordinates are required"
+                );
             }
 
             delivery = new Coordinates(
@@ -606,48 +847,62 @@ public class OrderService {
         return delivery;
     }
 
-    // Extract coordinates from supported request formats
-
     private Coordinates extractRequestedLocation(
             CreateOrderRequest request
     ) {
+
         Double lat = request.deliveryLat();
         Double lng = request.deliveryLng();
 
         if ((lat == null) != (lng == null)) {
-            throw badRequest("Both latitude and longitude are required");
+
+            throw badRequest(
+                    "Both latitude and longitude are required"
+            );
         }
 
         if (request.delivery() != null) {
 
-            Double nestedLat = request.delivery().lat();
-            Double nestedLng = request.delivery().lng();
+            Double nestedLat =
+                    request.delivery().lat();
+
+            Double nestedLng =
+                    request.delivery().lng();
 
             validateCoordinates(
-                    new Coordinates(nestedLat, nestedLng)
+                    new Coordinates(
+                            nestedLat,
+                            nestedLng
+                    )
             );
 
             if (lat != null
                     && (!Objects.equals(lat, nestedLat)
                     || !Objects.equals(lng, nestedLng))) {
 
-                throw badRequest("Conflicting delivery coordinates");
+                throw badRequest(
+                        "Conflicting delivery coordinates"
+                );
             }
 
             lat = nestedLat;
             lng = nestedLng;
         }
 
-        Coordinates result = new Coordinates(lat, lng);
+        Coordinates result =
+                new Coordinates(lat, lng);
 
         if (lat != null || lng != null) {
+
             validateCoordinates(result);
         }
 
         return result;
     }
 
-    private void validateCoordinates(Coordinates coordinates) {
+    private void validateCoordinates(
+            Coordinates coordinates
+    ) {
 
         if (coordinates.lat() == null
                 || coordinates.lng() == null
@@ -656,60 +911,104 @@ public class OrderService {
                 || Math.abs(coordinates.lat()) > 90
                 || Math.abs(coordinates.lng()) > 180) {
 
-            throw badRequest("Invalid delivery coordinates");
+            throw badRequest(
+                    "Invalid delivery coordinates"
+            );
         }
     }
 
-    // SHA-256 request fingerprint for idempotency
+    // =====================================================
+    // IDEMPOTENCY MESSAGE FINGERPRINT
+    // =====================================================
 
     private String generateRequestHash(
             CreateOrderRequest request,
             Coordinates coordinates
     ) {
-        StringBuilder canonical = new StringBuilder();
 
-        appendField(canonical, request.restaurantId());
+        StringBuilder canonical =
+                new StringBuilder();
+
+        appendField(
+                canonical,
+                request.restaurantId()
+        );
 
         appendField(
                 canonical,
                 request.total() == null
+
                         ? null
+
                         : request.total()
                                 .stripTrailingZeros()
                                 .toPlainString()
         );
 
-        appendField(canonical, request.description());
-        appendField(canonical, coordinates.lat());
-        appendField(canonical, coordinates.lng());
+        appendField(
+                canonical,
+                request.description()
+        );
+
+        appendField(
+                canonical,
+                coordinates.lat()
+        );
+
+        appendField(
+                canonical,
+                coordinates.lng()
+        );
 
         List<CreateOrderRequest.ItemRequest> items =
                 request.items() == null
+
                         ? List.of()
+
                         : request.items();
 
-        appendField(canonical, items.size());
+        appendField(
+                canonical,
+                items.size()
+        );
 
         for (CreateOrderRequest.ItemRequest item : items) {
 
             if (item == null) {
-                throw badRequest("Invalid order item");
+
+                throw badRequest(
+                        "Invalid order item"
+                );
             }
 
-            appendField(canonical, item.menuItemId());
-            appendField(canonical, item.quantity());
+            appendField(
+                    canonical,
+                    item.menuItemId()
+            );
+
+            appendField(
+                    canonical,
+                    item.quantity()
+            );
         }
 
         try {
 
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            MessageDigest digest =
+                    MessageDigest.getInstance(
+                            "SHA-256"
+                    );
 
-            byte[] hash = digest.digest(
-                    canonical.toString()
-                            .getBytes(StandardCharsets.UTF_8)
-            );
+            byte[] hash =
+                    digest.digest(
+                            canonical.toString()
+                                    .getBytes(
+                                            StandardCharsets.UTF_8
+                                    )
+                    );
 
-            return HexFormat.of().formatHex(hash);
+            return HexFormat.of()
+                    .formatHex(hash);
 
         } catch (NoSuchAlgorithmException exception) {
 
@@ -725,7 +1024,9 @@ public class OrderService {
             Object value
     ) {
         if (value == null) {
+
             canonical.append("-1:");
+
             return;
         }
 
@@ -736,30 +1037,40 @@ public class OrderService {
                 .append(text);
     }
 
-    // Exception helpers
+    // =====================================================
+    // EXCEPTION HELPERS
+    // =====================================================
 
-    private ResponseStatusException badRequest(String message) {
+    private ResponseStatusException badRequest(
+            String message
+    ) {
         return new ResponseStatusException(
                 HttpStatus.BAD_REQUEST,
                 message
         );
     }
 
-    private ResponseStatusException notFound(String message) {
+    private ResponseStatusException notFound(
+            String message
+    ) {
         return new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
                 message
         );
     }
 
-    private ResponseStatusException forbidden(String message) {
+    private ResponseStatusException forbidden(
+            String message
+    ) {
         return new ResponseStatusException(
                 HttpStatus.FORBIDDEN,
                 message
         );
     }
 
-    private ResponseStatusException conflict(String message) {
+    private ResponseStatusException conflict(
+            String message
+    ) {
         return new ResponseStatusException(
                 HttpStatus.CONFLICT,
                 message
@@ -769,10 +1080,12 @@ public class OrderService {
     private record Coordinates(
             Double lat,
             Double lng
-    ) {}
+    ) {
+    }
 
     public record CreatedOrder(
             OrderResponse order,
             boolean created
-    ) {}
+    ) {
+    }
 }

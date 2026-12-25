@@ -1,0 +1,1830 @@
+/* =====================================================
+   TOMATO LIVE — PREMIUM WALLET
+===================================================== */
+
+.wallet-v2 {
+    --wp-radius: 24px;
+
+    --wp-red: #e54862;
+    --wp-orange: #f97316;
+
+    --wp-glow: rgba(121, 80, 206, 0.08);
+
+    max-width: 1600px;
+
+    padding: 30px 24px 55px;
+}
+
+
+/* =====================================================
+   DARK THEME
+===================================================== */
+
+[data-theme="dark"] .wallet-v2 {
+
+    --wv2-surface: #151822;
+    --wv2-soft: #1d2130;
+    --wv2-border: #2d3345;
+
+    --wv2-text: #f3f1fb;
+    --wv2-muted: #a5a9bc;
+
+    --wv2-purple: #b39aff;
+    --wv2-green: #40d98b;
+    --wv2-gold: #fbbf24;
+    --wv2-blue: #7caaff;
+
+    --wp-red: #fb7185;
+
+    --wp-glow: rgba(139, 92, 246, 0.11);
+
+    --wv2-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.wallet-v2 .wv2-header {
+
+    min-height: 90px;
+
+    margin-bottom: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.wallet-v2 .wv2-header h1 {
+
+    font-size: clamp(36px, 4.5vw, 58px);
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+
+    line-height: 1.15;
+
+    background: linear-gradient(
+        110deg,
+        #dc3545,
+        #f97316,
+        #ec4899,
+        #8b5cf6,
+        #dc3545
+    );
+
+    background-size: 300% 100%;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        wp-heading-gradient 7s ease infinite;
+}
+
+
+.wallet-v2 .wv2-header h1::after {
+    display: none;
+}
+
+
+.wallet-v2 .wv2-order-link {
+
+    padding: 13px 18px;
+
+    gap: 10px;
+
+    border-radius: 14px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-purple) 30%,
+        var(--wv2-border)
+    );
+
+    color: var(--wv2-purple);
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-purple) 7%,
+        var(--wv2-surface)
+    );
+
+    font-size: 0.85rem;
+
+    font-weight: 750;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.wallet-v2 .wv2-order-link:hover {
+
+    transform: translateY(-3px);
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-purple) 15%,
+        var(--wv2-surface)
+    );
+
+    box-shadow:
+        0 8px 25px var(--wp-glow);
+}
+
+
+/* =====================================================
+   KPI GRID
+===================================================== */
+
+.wallet-v2 .wv2-kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   PREMIUM KPI CARDS
+===================================================== */
+
+.wallet-v2 .wv2-kpi {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    min-width: 0;
+
+    min-height: 340px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    text-align: center;
+
+    gap: 14px;
+
+    padding: 28px 24px 24px;
+
+    border-radius: var(--wp-radius);
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-accent) 32%,
+        var(--wv2-border)
+    );
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            color-mix(
+                in srgb,
+                var(--wv2-accent) 8%,
+                transparent
+            ),
+            transparent 60%
+        ),
+        var(--wv2-surface);
+
+    box-shadow: var(--wv2-shadow);
+
+    animation:
+        wp-card-enter 0.55s ease both;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+.wallet-v2 .wv2-kpi:nth-child(2) {
+
+    animation-delay: 0.08s;
+}
+
+
+.wallet-v2 .wv2-kpi:nth-child(3) {
+
+    animation-delay: 0.16s;
+}
+
+
+/* TOP COLORED LIGHT STRIP */
+
+.wallet-v2 .wv2-kpi::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 20%;
+
+    right: 20%;
+
+    bottom: auto;
+
+    height: 3px;
+
+    z-index: 0;
+
+    border-radius: 0 0 8px 8px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--wv2-accent),
+        transparent
+    );
+
+    box-shadow:
+        0 0 18px var(--wv2-accent);
+
+    pointer-events: none;
+
+    animation:
+        wp-accent-glow 4s ease-in-out infinite;
+}
+
+
+/* DECORATIVE CORNER GLOW */
+
+.wallet-v2 .wv2-kpi::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -68px;
+
+    right: -68px;
+
+    width: 190px;
+
+    height: 190px;
+
+    border-radius: 50%;
+
+    z-index: -1;
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-accent) 9%,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+.wallet-v2 .wv2-kpi:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--wv2-accent);
+
+    box-shadow:
+        0 15px 35px color-mix(
+            in srgb,
+            var(--wv2-accent) 12%,
+            transparent
+        );
+}
+
+
+/* =====================================================
+   TOTAL BALANCE CARD
+===================================================== */
+
+.wallet-v2 .wv2-balance {
+
+    --wv2-accent: var(--wv2-purple);
+
+    background:
+        radial-gradient(
+            ellipse at 0% 100%,
+            color-mix(
+                in srgb,
+                var(--wv2-purple) 9%,
+                transparent
+            ),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            color-mix(
+                in srgb,
+                var(--wv2-blue) 10%,
+                transparent
+            ),
+            transparent 65%
+        ),
+        var(--wv2-surface);
+}
+
+
+/* =====================================================
+   REWARD CARD STATES
+===================================================== */
+
+.wallet-v2 .wv2-daily {
+
+    --wv2-accent: var(--wv2-green);
+}
+
+
+.wallet-v2 .wv2-weekly {
+
+    --wv2-accent: var(--wv2-gold);
+}
+
+
+/* Available reward */
+
+.wallet-v2 .wv2-daily:has(.wv2-button:not(:disabled)),
+.wallet-v2 .wv2-weekly:has(.wv2-button:not(:disabled)) {
+
+    --wv2-accent: var(--wp-red);
+}
+
+
+/* Claimed reward */
+
+.wallet-v2 .wv2-daily:has(.wv2-button.claimed),
+.wallet-v2 .wv2-weekly:has(.wv2-button.claimed) {
+
+    --wv2-accent: var(--wv2-green);
+}
+
+
+/* =====================================================
+   KPI ICONS
+===================================================== */
+
+.wallet-v2 .wv2-kpi .wv2-icon {
+
+    width: 66px;
+
+    height: 66px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    margin: 0 auto 3px;
+
+    border-radius: 20px;
+
+    color: var(--wv2-accent);
+
+    background: linear-gradient(
+        145deg,
+        color-mix(
+            in srgb,
+            var(--wv2-accent) 18%,
+            var(--wv2-surface)
+        ),
+        color-mix(
+            in srgb,
+            var(--wv2-accent) 5%,
+            var(--wv2-surface)
+        )
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-accent) 25%,
+        transparent
+    );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    animation:
+        wp-icon-float 4s ease-in-out infinite;
+}
+
+
+.wallet-v2 .wv2-kpi:nth-child(2) .wv2-icon {
+
+    animation-delay: 0.5s;
+}
+
+
+.wallet-v2 .wv2-kpi:nth-child(3) .wv2-icon {
+
+    animation-delay: 1s;
+}
+
+
+/* =====================================================
+   KPI HEADINGS
+===================================================== */
+
+.wallet-v2 .wv2-kpi h2 {
+
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    color: var(--wv2-text);
+
+    font-size: 1rem;
+
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   COIN VALUE
+===================================================== */
+
+.wallet-v2 .wv2-kpi .wv2-value {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: baseline;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    color: var(--wv2-accent);
+}
+
+
+.wallet-v2 .wv2-value strong {
+
+    font-size: clamp(32px, 3.5vw, 48px);
+
+    font-weight: 900;
+
+    letter-spacing: -1.6px;
+
+    line-height: 1.2;
+
+    color: inherit;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+.wallet-v2 .wv2-value span {
+
+    font-size: 0.95rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    color: inherit;
+}
+
+
+.wallet-v2 .wv2-kpi p {
+
+    color: var(--wv2-muted);
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   RESET COUNTDOWN
+===================================================== */
+
+.wallet-v2 .wallet-reset-note {
+
+    min-height: 38px;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin: 2px auto;
+
+    padding: 9px 15px;
+
+    border-radius: 12px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-accent) 20%,
+        var(--wv2-border)
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-accent) 6%,
+        var(--wv2-surface)
+    );
+
+    color: var(--wv2-muted);
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.wallet-v2 .wallet-reset-note strong {
+
+    color: var(--wv2-accent);
+
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   CARD BUTTON AREA
+===================================================== */
+
+.wallet-v2 .wv2-card-bottom {
+
+    width: 100%;
+
+    margin-top: auto;
+
+    padding-top: 9px;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+
+.wallet-v2 .wv2-kpi .wv2-button {
+
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    max-width: 300px;
+
+    min-height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 16px;
+
+    border-radius: 13px;
+
+    font-family: inherit;
+
+    font-size: 0.85rem;
+
+    font-weight: 750;
+
+    line-height: 1.4;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.wallet-v2 .wv2-balance .wv2-button {
+
+    color: var(--wv2-purple);
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-purple) 28%,
+        var(--wv2-border)
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-purple) 9%,
+        var(--wv2-surface)
+    );
+}
+
+
+.wallet-v2 .wv2-kpi .wv2-button:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 20px color-mix(
+            in srgb,
+            var(--wv2-accent) 15%,
+            transparent
+        );
+}
+
+
+.wallet-v2 .wv2-button.claimed:disabled {
+
+    opacity: 1;
+}
+
+
+/* =====================================================
+   WEEKLY QUIZ PROGRESS
+===================================================== */
+
+.wallet-v2 .wv2-progress {
+
+    width: 100%;
+
+    max-width: 300px;
+
+    margin: 0 auto;
+}
+
+
+.wallet-v2 .wv2-progress-label {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 9px;
+
+    font-size: 0.75rem;
+
+    font-weight: 650;
+}
+
+
+.wallet-v2 .wv2-progress-label strong {
+
+    color: var(--wv2-accent);
+
+    font-weight: 800;
+}
+
+
+.wallet-v2 .wv2-progress-track {
+
+    position: relative;
+
+    overflow: hidden;
+
+    height: 9px;
+
+    border-radius: 20px;
+
+    background: var(--wv2-soft);
+
+    border: 1px solid var(--wv2-border);
+}
+
+
+.wallet-v2 .wv2-progress-track > span {
+
+    position: relative;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--wv2-accent),
+        color-mix(
+            in srgb,
+            var(--wv2-accent) 70%,
+            #ffffff
+        )
+    );
+
+    transition: width 0.7s ease;
+}
+
+
+.wallet-v2 .wv2-progress-track > span::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 255, 255, 0.38),
+        transparent
+    );
+
+    transform: translateX(-100%);
+
+    animation:
+        wp-progress-shine 3s ease infinite;
+}
+
+
+/* =====================================================
+   HISTORY AND EARNING METHODS LAYOUT
+===================================================== */
+
+.wallet-v2 .wv2-content {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 24px;
+}
+
+
+.wallet-v2 .wv2-history,
+.wallet-v2 .wv2-sidebar {
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   COMMON PREMIUM PANELS
+===================================================== */
+
+.wallet-v2 .wallet-transaction-panel,
+.wallet-v2 .wv2-methods {
+
+    position: relative;
+
+    padding: 26px;
+
+    border: 1px solid var(--wv2-border);
+
+    border-radius: var(--wp-radius);
+
+    background: var(--wv2-surface);
+
+    box-shadow: var(--wv2-shadow);
+}
+
+
+/* =====================================================
+   TRANSACTION HISTORY HEADING
+===================================================== */
+
+.wallet-v2 .wallet-history-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 24px;
+}
+
+
+.wallet-v2 .wallet-history-heading h2 {
+
+    font-size: clamp(20px, 2.2vw, 27px);
+
+    font-weight: 850;
+
+    letter-spacing: -0.6px;
+
+    background: linear-gradient(
+        110deg,
+        var(--wv2-purple),
+        var(--wv2-blue),
+        var(--wv2-purple)
+    );
+
+    background-size: 200% 100%;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        wp-heading-gradient 6s ease infinite;
+}
+
+
+.wallet-v2 .wallet-history-heading h2::after {
+    display: none;
+}
+
+
+.wallet-v2 .wallet-history-refresh {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 13px;
+
+    color: var(--wv2-purple);
+
+    background: var(--wv2-soft);
+
+    border: 1px solid var(--wv2-border);
+
+    transition:
+        border-color 0.25s,
+        background 0.25s;
+}
+
+
+/* =====================================================
+   HISTORY FILTER TABS
+===================================================== */
+
+.wallet-v2 .wallet-transaction-filters {
+
+    display: flex;
+
+    align-items: stretch;
+
+    gap: 6px;
+
+    padding: 6px;
+
+    margin-bottom: 19px;
+
+    border-radius: 15px;
+
+    background: var(--wv2-soft);
+
+    border: 1px solid var(--wv2-border);
+}
+
+
+html body .wallet-v2
+.wallet-transaction-filters > button {
+
+    flex: 1;
+
+    min-width: 0;
+
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid transparent;
+
+    font-weight: 750;
+
+    font-size: 0.82rem;
+
+    white-space: normal;
+}
+
+
+html body .wallet-v2
+.wallet-transaction-filters > button.selected {
+
+    color: var(--wv2-purple) !important;
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-purple) 13%,
+        var(--wv2-surface)
+    ) !important;
+
+    border-color: color-mix(
+        in srgb,
+        var(--wv2-purple) 25%,
+        transparent
+    );
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =====================================================
+   TRANSACTION ROWS
+===================================================== */
+
+.wallet-v2 .wallet-transaction-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+
+.wallet-v2 .wallet-transaction {
+
+    padding: 15px;
+
+    border: 1px solid var(--wv2-border);
+
+    border-radius: 15px;
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-soft) 55%,
+        var(--wv2-surface)
+    );
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.wallet-v2 .wallet-transaction:last-child {
+
+    border-bottom: 1px solid var(--wv2-border);
+}
+
+
+.wallet-v2 .wallet-transaction:hover {
+
+    transform: translateY(-2px);
+
+    border-color: color-mix(
+        in srgb,
+        var(--wv2-purple) 30%,
+        var(--wv2-border)
+    );
+
+    background: var(--wv2-soft);
+}
+
+
+.wallet-v2 .wallet-transaction-row {
+
+    gap: 14px;
+}
+
+
+/* =====================================================
+   TRANSACTION ICONS
+===================================================== */
+
+.wallet-v2 .wallet-transaction-icon {
+
+    width: 47px;
+
+    height: 47px;
+
+    border-radius: 14px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 17%,
+        transparent
+    );
+}
+
+
+.wallet-v2 .wallet-transaction-icon.credit {
+
+    color: var(--wv2-green);
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-green) 12%,
+        var(--wv2-surface)
+    );
+}
+
+
+.wallet-v2 .wallet-transaction-icon.debit {
+
+    color: var(--wv2-gold);
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-gold) 11%,
+        var(--wv2-surface)
+    );
+}
+
+
+/* =====================================================
+   TRANSACTION TEXT
+===================================================== */
+
+.wallet-v2 .wallet-transaction-info {
+
+    gap: 5px;
+}
+
+
+.wallet-v2 .wallet-transaction-info h3 {
+
+    font-size: 0.88rem;
+
+    font-weight: 750;
+
+    color: var(--wv2-text);
+}
+
+
+.wallet-v2 .wallet-transaction-info > span {
+
+    color: var(--wv2-muted);
+
+    font-size: 0.73rem;
+}
+
+
+.wallet-v2 .wallet-transaction-info > small {
+
+    font-size: 0.69rem;
+
+    color: var(--wv2-muted);
+}
+
+
+.wallet-v2 .wallet-transaction-amount > strong {
+
+    font-size: 1rem;
+
+    font-weight: 850;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.wallet-v2 .wallet-transaction-amount > strong.credit {
+
+    color: var(--wv2-green);
+}
+
+
+.wallet-v2 .wallet-transaction-amount > strong.debit {
+
+    color: var(--wv2-gold);
+}
+
+
+/* =====================================================
+   CASHBACK DETAILS
+===================================================== */
+
+.wallet-v2 .wallet-cashback-details {
+
+    padding: 17px;
+
+    margin-top: 14px;
+
+    border-radius: 15px;
+
+    background: var(--wv2-surface);
+
+    border-color: var(--wv2-border);
+}
+
+
+.wallet-v2 .wallet-cashback-grid > div {
+
+    background: var(--wv2-soft);
+
+    border-radius: 12px;
+}
+
+
+/* =====================================================
+   TRANSACTION PAGINATION
+===================================================== */
+
+.wallet-v2 .wallet-transaction-pagination {
+
+    gap: 14px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--wv2-border);
+}
+
+
+.wallet-v2 .wallet-transaction-pagination > button {
+
+    min-height: 39px;
+
+    padding: 10px 14px;
+
+    border-radius: 11px;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    background: var(--wv2-soft);
+
+    transition:
+        border-color 0.25s,
+        color 0.25s,
+        transform 0.25s;
+}
+
+
+.wallet-v2 .wallet-page-number {
+
+    color: var(--wv2-purple);
+
+    font-size: 0.8rem;
+
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   WAYS TO EARN PANEL
+===================================================== */
+
+.wallet-v2 .wv2-methods-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 43px;
+
+    margin-bottom: 23px;
+
+    color: var(--wv2-purple);
+}
+
+
+.wallet-v2 .wv2-methods-heading h2 {
+
+    margin: 0;
+
+    font-size: clamp(20px, 2.2vw, 27px);
+
+    font-weight: 850;
+
+    letter-spacing: -0.6px;
+
+    background: linear-gradient(
+        110deg,
+        var(--wv2-purple),
+        var(--wv2-blue),
+        var(--wv2-green),
+        var(--wv2-purple)
+    );
+
+    background-size: 250% 100%;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        wp-heading-gradient 7s ease infinite;
+}
+
+
+.wallet-v2 .wv2-method-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+
+/* =====================================================
+   EARNING METHOD ROWS
+===================================================== */
+
+.wallet-v2 .wv2-method-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 15px;
+
+    border: 1px solid var(--wv2-border);
+
+    border-radius: 16px;
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-soft) 50%,
+        var(--wv2-surface)
+    );
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.wallet-v2 .wv2-method-row:last-child {
+
+    border-bottom: 1px solid var(--wv2-border);
+
+    padding-bottom: 15px;
+}
+
+
+.wallet-v2 .wv2-method-row:hover {
+
+    transform: translateY(-2px);
+
+    background: var(--wv2-soft);
+
+    border-color: color-mix(
+        in srgb,
+        var(--wv2-purple) 30%,
+        var(--wv2-border)
+    );
+}
+
+
+.wallet-v2 .wv2-method-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 15px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 20%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        currentColor 10%,
+        var(--wv2-surface)
+    );
+}
+
+
+/* =====================================================
+   EARNING METHOD INFORMATION
+===================================================== */
+
+.wallet-v2 .wv2-method-info h3 {
+
+    margin: 0 0 6px;
+
+    color: var(--wv2-text);
+
+    font-size: 0.88rem;
+
+    font-weight: 750;
+}
+
+
+.wallet-v2 .wv2-method-info p {
+
+    font-size: 0.75rem;
+
+    line-height: 1.6;
+
+    color: var(--wv2-muted);
+}
+
+
+.wallet-v2 .wv2-method-amount {
+
+    flex-shrink: 0;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    align-self: flex-start;
+
+    padding: 6px 9px;
+
+    border-radius: 9px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        currentColor 18%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        currentColor 8%,
+        var(--wv2-surface)
+    );
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    text-align: center;
+}
+
+
+.wallet-v2 .wv2-method-link {
+
+    margin-top: 10px;
+
+    gap: 8px;
+
+    font-size: 0.76rem;
+
+    font-weight: 750;
+}
+
+
+/* =====================================================
+   SUCCESS NOTIFICATION
+===================================================== */
+
+.wallet-v2 .wv2-toast {
+
+    padding: 19px;
+
+    border-radius: 18px;
+
+    background: var(--wv2-surface);
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-green) 50%,
+        var(--wv2-border)
+    );
+
+    border-left: 4px solid var(--wv2-green);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+
+.wallet-v2 .wv2-toast-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 14px;
+}
+
+
+.wallet-v2 .wv2-toast strong {
+
+    font-size: 0.95rem;
+
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   EMPTY TRANSACTION STATE
+===================================================== */
+
+.wallet-v2 .wallet-transaction-empty {
+
+    min-height: 240px;
+
+    padding: 30px 18px;
+
+    border: 1px dashed var(--wv2-border);
+
+    border-radius: 16px;
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-soft) 35%,
+        var(--wv2-surface)
+    );
+}
+
+
+/* =====================================================
+   ACCESSIBLE KEYBOARD FOCUS
+===================================================== */
+
+.wallet-v2 button:focus-visible,
+.wallet-v2 a:focus-visible {
+
+    outline: 2px solid var(--wv2-purple);
+
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes wp-heading-gradient {
+
+    0%,
+    100% {
+
+        background-position: 0% 50%;
+    }
+
+    50% {
+
+        background-position: 100% 50%;
+    }
+}
+
+
+@keyframes wp-card-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes wp-accent-glow {
+
+    0%,
+    100% {
+
+        opacity: 0.6;
+    }
+
+    50% {
+
+        opacity: 1;
+    }
+}
+
+
+@keyframes wp-icon-float {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+    }
+
+    50% {
+
+        transform: translateY(-4px);
+    }
+}
+
+
+@keyframes wp-progress-shine {
+
+    0% {
+
+        transform: translateX(-100%);
+    }
+
+    60%,
+    100% {
+
+        transform: translateX(100%);
+    }
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .wallet-v2 .wv2-content {
+
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-v2 .wv2-sidebar {
+
+        position: static;
+    }
+
+    .wallet-v2 .wv2-method-list {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 13px;
+    }
+
+    .wallet-v2 .wv2-method-row:last-child:nth-child(odd) {
+
+        grid-column: 1 / -1;
+    }
+
+    .wallet-v2 .wv2-kpi {
+
+        padding: 25px 18px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .wallet-v2 {
+
+        padding: 22px 15px 40px;
+    }
+
+    .wallet-v2 .wv2-header {
+
+        min-height: auto;
+
+        gap: 18px;
+
+        padding: 0;
+
+        margin-bottom: 25px;
+    }
+
+    .wallet-v2 .wv2-header h1 {
+
+        font-size: 38px;
+
+        letter-spacing: -1.3px;
+    }
+
+    .wallet-v2 .wv2-order-link {
+
+        position: static;
+
+        align-self: center;
+    }
+
+    .wallet-v2 .wv2-kpi-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .wallet-v2 .wv2-balance {
+
+        grid-column: 1 / -1;
+    }
+
+    .wallet-v2 .wv2-kpi {
+
+        min-height: 315px;
+
+        gap: 11px;
+
+        padding: 23px 14px 20px;
+
+        border-radius: 20px;
+    }
+
+    .wallet-v2 .wv2-kpi .wv2-icon {
+
+        width: 56px;
+
+        height: 56px;
+
+        border-radius: 16px;
+    }
+
+    .wallet-v2 .wv2-value strong {
+
+        font-size: 33px;
+    }
+
+    .wallet-v2 .wallet-reset-note {
+
+        padding: 8px 10px;
+
+        font-size: 0.72rem;
+    }
+
+    .wallet-v2 .wallet-transaction-panel,
+    .wallet-v2 .wv2-methods {
+
+        padding: 19px;
+
+        border-radius: 20px;
+    }
+
+    .wallet-v2 .wv2-method-list {
+
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-v2 .wallet-transaction {
+
+        padding: 12px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 470px) {
+
+    .wallet-v2 .wv2-kpi-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-v2 .wv2-kpi {
+
+        min-height: 290px;
+
+        padding: 24px 20px;
+    }
+
+    .wallet-v2 .wv2-value strong {
+
+        font-size: 40px;
+    }
+
+    .wallet-v2 .wv2-method-row {
+
+        gap: 10px;
+
+        padding: 12px;
+    }
+
+    .wallet-v2 .wv2-method-icon {
+
+        width: 42px;
+
+        height: 42px;
+    }
+
+    .wallet-v2 .wv2-method-amount {
+
+        max-width: 82px;
+
+        padding: 5px 7px;
+
+        font-size: 0.69rem;
+    }
+
+    .wallet-v2 .wallet-transaction-icon {
+
+        width: 39px;
+
+        height: 39px;
+    }
+
+    .wallet-v2 .wallet-transaction-row {
+
+        gap: 10px;
+    }
+}
+
+
+@media (max-width: 360px) {
+
+    .wallet-v2 .wv2-method-row {
+
+        display: grid;
+
+        grid-template-columns: 42px minmax(0, 1fr);
+    }
+
+    .wallet-v2 .wv2-method-amount {
+
+        grid-column: 2;
+
+        justify-self: start;
+
+        max-width: 100%;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION SUPPORT
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wallet-v2 *,
+    .wallet-v2 *::before,
+    .wallet-v2 *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

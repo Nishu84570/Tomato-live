@@ -1,0 +1,718 @@
+.tomato-site-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+.tomato-site-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tomato-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e9ece5;
+}
+
+.tomato-header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1550px;
+    min-height: 78px;
+    margin: 0 auto;
+    padding: 12px 32px;
+}
+
+.tomato-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: #292f27;
+    text-decoration: none;
+}
+
+.tomato-brand-symbol {
+    display: grid;
+    place-items: center;
+    height: 43px;
+    width: 43px;
+    flex: 0 0 43px;
+    background: #c63b32;
+    color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 14px #c63b3224;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.tomato-brand:hover .tomato-brand-symbol {
+    transform: rotate(-6deg) scale(1.04);
+    box-shadow: 0 7px 20px #c63b3235;
+}
+
+.tomato-brand-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1.1px;
+    line-height: 1;
+}
+
+.tomato-brand-name > span {
+    font-size: 15px;
+    letter-spacing: -0.4px;
+    margin-left: 4px;
+    color: #c63b32;
+}
+
+.tomato-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+}
+
+.tomato-navigation-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 10px;
+    color: #737b6e;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 10px;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.tomato-navigation-link:hover {
+    color: #c63b32;
+    background: #fdf2ee;
+}
+
+.tomato-navigation-link.active {
+    background: #fceee8;
+    color: #bd4137;
+}
+
+.tomato-navigation-link.active::after {
+    position: absolute;
+    content: "";
+    height: 3px;
+    width: 17px;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c63b32;
+    border-radius: 5px;
+}
+
+.tomato-navigation-link svg {
+    flex-shrink: 0;
+}
+
+.tomato-header-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.tomato-cart-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    background: #f5f6f2;
+    border: 1px solid #eaede5;
+    border-radius: 14px;
+    color: #63745d;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.tomato-cart-button:hover {
+    transform: translateY(-2px);
+    background: #fff0ea;
+    color: #c63b32;
+}
+
+.tomato-cart-button.active {
+    background: #fff0ea;
+    border-color: #f0d4cc;
+    color: #c63b32;
+}
+
+.tomato-cart-badge {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    top: -6px;
+    right: -5px;
+    height: 20px;
+    min-width: 20px;
+    padding: 0 5px;
+    background: #c63b32;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: 800;
+    animation: tomato-badge-pop 0.35s ease;
+}
+
+.tomato-header-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 6px;
+}
+
+.tomato-user-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #41513b;
+}
+
+.tomato-user-avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 13px;
+    background: #e9f1e4;
+    color: #64875c;
+    font-size: 13px;
+    font-weight: 750;
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.tomato-user-link:hover .tomato-user-avatar {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px #47643b18;
+}
+
+.tomato-user-name {
+    max-width: 94px;
+    color: #596753;
+    font-size: 12px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tomato-logout-button,
+.tomato-mobile-menu-button {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    width: 40px;
+    border-radius: 12px;
+    border: 1px solid #e5eae0;
+    background: #ffffff;
+    color: #7b8874;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.tomato-logout-button:hover,
+.tomato-mobile-menu-button:hover {
+    transform: translateY(-2px);
+    background: #fcece6;
+    color: #c63b32;
+}
+
+.tomato-desktop-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tomato-header-outline,
+.tomato-header-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 17px;
+    border-radius: 11px;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.tomato-header-outline {
+    border: 1px solid #e5e9e0;
+    background: #ffffff;
+    color: #53674d;
+}
+
+.tomato-header-primary {
+    border: 1px solid #c63b32;
+    background: #c63b32;
+    color: #ffffff;
+    box-shadow: 0 4px 15px #c63b3215;
+}
+
+.tomato-header-outline:hover {
+    background: #f6f8f2;
+}
+
+.tomato-header-primary:hover {
+    background: #ac3028;
+    transform: translateY(-2px);
+}
+
+.tomato-mobile-menu-button,
+.tomato-mobile-auth,
+.tomato-mobile-logout,
+.tomato-mobile-account-links {
+    display: none;
+}
+
+.tomato-site-footer {
+    background: #ffffff;
+    border-top: 1px solid #e5eae1;
+    margin-top: 15px;
+}
+
+.tomato-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    gap: 25px;
+}
+
+.tomato-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.tomato-footer-brand > span {
+    font-size: 11px;
+    color: #929b8a;
+}
+
+.tomato-footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.tomato-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #84947b;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.tomato-footer-links a:hover {
+    color: #c63b32;
+}
+
+.tomato-footer-copyright {
+    font-size: 11px;
+    color: #9aa493;
+}
+
+.tomato-application-loading {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 17px;
+    text-align: center;
+    color: #687d5f;
+}
+
+.tomato-loading-symbol {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    color: #c63b32;
+    background: #fceee8;
+    border-radius: 20px;
+}
+
+.tomato-loading-symbol svg {
+    animation: tomato-layout-spin 0.9s linear infinite;
+}
+
+.tomato-application-loading strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tomato-site-header button:focus-visible,
+.tomato-site-header a:focus-visible,
+.tomato-site-footer a:focus-visible {
+    outline: 2px solid #c63b32;
+    outline-offset: 3px;
+}
+
+@keyframes tomato-layout-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes tomato-badge-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes tomato-mobile-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1250px) {
+    .tomato-header-inner {
+        gap: 13px;
+        padding: 12px 22px;
+    }
+
+    .tomato-navigation-link {
+        padding: 11px 7px;
+    }
+
+    .tomato-user-name {
+        display: none;
+    }
+}
+
+@media (max-width: 1050px) {
+    .tomato-header-inner {
+        min-height: 72px;
+        padding: 11px 20px;
+    }
+
+    .tomato-mobile-menu-button {
+        display: grid;
+    }
+
+    .tomato-navigation {
+        display: none;
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 15px;
+        left: 15px;
+        padding: 15px;
+        background: #ffffff;
+        border: 1px solid #e5eae1;
+        border-radius: 19px;
+        box-shadow: 0 16px 45px #26352119;
+        max-height: calc(100dvh - 95px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .tomato-navigation-open {
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 5px;
+        animation: tomato-mobile-enter 0.25s ease both;
+    }
+
+    .tomato-navigation-link {
+        justify-content: flex-start;
+        padding: 14px;
+        gap: 11px;
+        font-size: 13px;
+    }
+
+    .tomato-navigation-link.active::after {
+        height: 20px;
+        width: 3px;
+        bottom: auto;
+        left: 1px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .tomato-mobile-account-links {
+        display: block;
+    }
+
+    .tomato-mobile-account-links > a {
+        display: flex;
+    }
+
+    .tomato-mobile-logout {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        background: #ffffff;
+        color: #b45c52;
+        padding: 14px;
+        border: 0;
+        border-top: 1px solid #edf0e9;
+        border-radius: 9px;
+        margin-top: 5px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .tomato-mobile-auth {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-top: 12px;
+    }
+
+    .tomato-desktop-auth,
+    .tomato-logout-button {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .tomato-header-inner {
+        min-height: 64px;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .tomato-brand {
+        gap: 7px;
+    }
+
+    .tomato-brand-symbol {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        border-radius: 11px;
+    }
+
+    .tomato-brand-symbol svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .tomato-brand-name {
+        font-size: 19px;
+    }
+
+    .tomato-brand-name > span {
+        font-size: 12px;
+    }
+
+    .tomato-header-actions {
+        gap: 6px;
+    }
+
+    .tomato-cart-button,
+    .tomato-mobile-menu-button,
+    .tomato-site-header .notification-trigger {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        border-radius: 10px;
+    }
+
+    .tomato-header-user {
+        display: none;
+    }
+
+    .tomato-footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px 16px;
+    }
+
+    .tomato-footer-brand {
+        align-items: center;
+    }
+
+    .tomato-footer-links {
+        gap: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tomato-brand-symbol,
+    .tomato-navigation-link,
+    .tomato-cart-button,
+    .tomato-logout-button,
+    .tomato-mobile-menu-button {
+        transition: none;
+    }
+
+    .tomato-navigation-open,
+    .tomato-cart-badge,
+    .tomato-loading-symbol svg {
+        animation: none;
+    }
+}
+
+/* SET 7D — Navigation refinement */
+
+.tomato-site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #eae7e2;
+    box-shadow: 0 3px 14px #24242405;
+}
+
+.tomato-header-inner {
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+.tomato-brand-symbol {
+    background: #e53935;
+    color: #ffffff;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.tomato-brand:hover .tomato-brand-symbol {
+    transform: none;
+}
+
+.tomato-brand-name {
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.tomato-brand-name > span {
+    color: #e53935;
+}
+
+.tomato-navigation-link {
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.tomato-navigation-link:hover,
+.tomato-navigation-link.active {
+    background: #fff0eb;
+    color: #c62828;
+}
+
+.tomato-navigation-link.active::after {
+    display: none;
+}
+
+.tomato-header-primary {
+    background: #e53935;
+    color: #ffffff;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.tomato-header-primary:hover {
+    background: #c62828;
+    color: #ffffff;
+    transform: none;
+}
+
+.tomato-header-outline {
+    border-radius: 10px;
+    border-color: #eae7e2;
+}
+
+.tomato-cart-button {
+    border-radius: 10px;
+}
+
+.tomato-cart-badge {
+    background: #16854c;
+    color: #ffffff;
+}
+
+.tomato-user-avatar {
+    background: #fff0eb;
+    color: #c62828;
+}
+
+.tomato-mobile-menu-button {
+    border-radius: 9px;
+}
+
+.tomato-site-footer {
+    background: #ffffff;
+    border-top: 1px solid #eae7e2;
+}
+
+.tomato-footer-brand > span {
+    color: #e53935;
+}
+
+.tomato-footer-links a {
+    color: #737373;
+    font-size: 12px;
+}
+
+.tomato-footer-links a:hover {
+    color: #e53935;
+}
+
+.tomato-footer-copyright {
+    color: #737373;
+    font-size: 11px;
+}

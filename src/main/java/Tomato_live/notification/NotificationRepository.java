@@ -7,7 +7,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.time.OffsetDateTime;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -17,12 +16,18 @@ public class NotificationRepository {
 
     private final JdbcTemplate jdbc;
 
+    /*
+     * Only customer-visible notification types
+     * appear in notification history.
+     */
+
     private static final String VISIBLE_TYPES = """
-            notification_type IN (
+            (
                 'ACCOUNT_SIGNED_IN',
                 'PAYMENT_SUCCEEDED',
                 'ORDER_ARRIVED',
                 'ORDER_DELIVERED',
+                'ORDER_CANCELLED',
                 'DAILY_CHECK_IN_REWARD',
                 'WEEKLY_REWARD_CREDITED',
                 'QUIZ_REWARD'
@@ -35,36 +40,20 @@ public class NotificationRepository {
         this.jdbc = jdbc;
     }
 
-
+    // ==========================================
     // CREATE NOTIFICATION
+    // ==========================================
 
     public Optional<NotificationResponse> insert(
-
             UUID recipientId,
             NotificationType type,
             String title,
             String message,
             UUID orderId,
             String eventKey
-
     ) {
 
-        if (type == null || !type.isCustomerVisible()) {
-            return Optional.empty();
-        }
-
-        if (orderId != null) {
-
-            if (type == NotificationType.PAYMENT_SUCCEEDED
-                    || type == NotificationType.ORDER_ARRIVED
-                    || type == NotificationType.ORDER_DELIVERED) {
-
-                eventKey = type.name() + ":" + orderId;
-            }
-        }
-
         return jdbc.query(
-
                 """
                 INSERT INTO notifications (
                     recipient_id,
@@ -74,12 +63,14 @@ public class NotificationRepository {
                     order_id,
                     event_key
                 )
+
                 VALUES (?, ?, ?, ?, ?, ?)
 
                 ON CONFLICT (
                     recipient_id,
                     event_key
                 )
+
                 DO NOTHING
 
                 RETURNING *
@@ -97,27 +88,25 @@ public class NotificationRepository {
         ).stream().findFirst();
     }
 
-
-    // NOTIFICATION HISTORY
+    // ==========================================
+    // GET NOTIFICATION HISTORY
+    // ==========================================
 
     public List<NotificationResponse> findByRecipient(
-
             UUID recipientId,
             int limit,
             long offset,
             boolean unreadOnly
-
     ) {
 
-        return jdbc.query(
-
-                """
+        String sql = """
                 SELECT *
+
                 FROM notifications
 
                 WHERE recipient_id = ?
 
-                  AND %s
+                  AND notification_type IN %s
 
                   AND (
                       ? = FALSE
@@ -127,8 +116,12 @@ public class NotificationRepository {
                 ORDER BY created_at DESC, id DESC
 
                 LIMIT ?
+
                 OFFSET ?
-                """.formatted(VISIBLE_TYPES),
+                """.formatted(VISIBLE_TYPES);
+
+        return jdbc.query(
+                sql,
 
                 NOTIFICATION_MAPPER,
 
@@ -139,31 +132,32 @@ public class NotificationRepository {
         );
     }
 
-
+    // ==========================================
     // COUNT NOTIFICATIONS
+    // ==========================================
 
     public long countByRecipient(
-
             UUID recipientId,
             boolean unreadOnly
-
     ) {
 
-        Long count = jdbc.queryForObject(
-
-                """
+        String sql = """
                 SELECT COUNT(*)
+
                 FROM notifications
 
                 WHERE recipient_id = ?
 
-                  AND %s
+                  AND notification_type IN %s
 
                   AND (
                       ? = FALSE
                       OR read_at IS NULL
                   )
-                """.formatted(VISIBLE_TYPES),
+                """.formatted(VISIBLE_TYPES);
+
+        Long count = jdbc.queryForObject(
+                sql,
 
                 Long.class,
 
@@ -171,31 +165,34 @@ public class NotificationRepository {
                 unreadOnly
         );
 
-        return count == null ? 0 : count;
+        return count == null
+                ? 0
+                : count;
     }
 
-
+    // ==========================================
     // FIND SINGLE NOTIFICATION
+    // ==========================================
 
     public Optional<NotificationResponse> findById(
-
             UUID notificationId,
             UUID recipientId
-
     ) {
 
-        return jdbc.query(
-
-                """
+        String sql = """
                 SELECT *
+
                 FROM notifications
 
                 WHERE id = ?
 
                   AND recipient_id = ?
 
-                  AND %s
-                """.formatted(VISIBLE_TYPES),
+                  AND notification_type IN %s
+                """.formatted(VISIBLE_TYPES);
+
+        return jdbc.query(
+                sql,
 
                 NOTIFICATION_MAPPER,
 
@@ -205,19 +202,16 @@ public class NotificationRepository {
         ).stream().findFirst();
     }
 
-
-    // MARK AS READ
+    // ==========================================
+    // MARK SINGLE NOTIFICATION AS READ
+    // ==========================================
 
     public Optional<NotificationResponse> markAsRead(
-
             UUID notificationId,
             UUID recipientId
-
     ) {
 
-        return jdbc.query(
-
-                """
+        String sql = """
                 UPDATE notifications
 
                 SET read_at = COALESCE(
@@ -229,10 +223,13 @@ public class NotificationRepository {
 
                   AND recipient_id = ?
 
-                  AND %s
+                  AND notification_type IN %s
 
                 RETURNING *
-                """.formatted(VISIBLE_TYPES),
+                """.formatted(VISIBLE_TYPES);
+
+        return jdbc.query(
+                sql,
 
                 NOTIFICATION_MAPPER,
 
@@ -242,52 +239,49 @@ public class NotificationRepository {
         ).stream().findFirst();
     }
 
-
-    // MARK ALL AS READ
+    // ==========================================
+    // MARK ALL NOTIFICATIONS AS READ
+    // ==========================================
 
     public int markAllAsRead(
             UUID recipientId
     ) {
 
-        return jdbc.update(
-
-                """
+        String sql = """
                 UPDATE notifications
 
                 SET read_at = clock_timestamp()
 
                 WHERE recipient_id = ?
 
-                  AND %s
-
                   AND read_at IS NULL
-                """.formatted(VISIBLE_TYPES),
 
+                  AND notification_type IN %s
+                """.formatted(VISIBLE_TYPES);
+
+        return jdbc.update(
+                sql,
                 recipientId
         );
     }
 
-
+    // ==========================================
     // DELETE NOTIFICATION
+    // ==========================================
 
     public boolean delete(
-
             UUID notificationId,
             UUID recipientId
-
     ) {
 
         return jdbc.update(
-
                 """
                 DELETE FROM notifications
 
                 WHERE id = ?
 
                   AND recipient_id = ?
-
-                  AND %s
-                """.formatted(VISIBLE_TYPES),
+                """,
 
                 notificationId,
                 recipientId
@@ -295,25 +289,31 @@ public class NotificationRepository {
         ) == 1;
     }
 
-
+    // ==========================================
     // ROW MAPPER
+    // ==========================================
 
     private static final RowMapper<NotificationResponse>
             NOTIFICATION_MAPPER = (rs, rowNum) -> {
 
-        OffsetDateTime readAt = rs.getObject(
-                "read_at",
-                OffsetDateTime.class
-        );
+        OffsetDateTime readAt =
+                rs.getObject(
+                        "read_at",
+                        OffsetDateTime.class
+                );
 
-        OffsetDateTime createdAt = rs.getObject(
-                "created_at",
-                OffsetDateTime.class
-        );
+        OffsetDateTime createdAt =
+                rs.getObject(
+                        "created_at",
+                        OffsetDateTime.class
+                );
 
         return new NotificationResponse(
 
-                rs.getObject("id", UUID.class),
+                rs.getObject(
+                        "id",
+                        UUID.class
+                ),
 
                 NotificationType.valueOf(
                         rs.getString("notification_type")
@@ -323,7 +323,10 @@ public class NotificationRepository {
 
                 rs.getString("message"),
 
-                rs.getObject("order_id", UUID.class),
+                rs.getObject(
+                        "order_id",
+                        UUID.class
+                ),
 
                 readAt != null,
 

@@ -1,0 +1,460 @@
+/* ========================================
+   LARGE QUIZ POPUP
+======================================== */
+
+html[data-theme] .qa-page .qa-dialog.qa-large-dialog {
+    width: min(1100px, calc(100vw - 40px));
+
+    max-width: calc(100vw - 40px);
+
+    max-height: 94dvh;
+
+    border-radius: 20px;
+
+    padding: 0;
+}
+
+.qa-large-dialog .qa-dialog-body {
+    padding: 25px;
+}
+
+.qa-large-dialog .qz-workspace {
+    grid-template-columns:
+        minmax(0, 2.1fr)
+        minmax(255px, 1fr);
+
+    gap: 22px;
+}
+
+.qa-large-dialog .qz-question-panel {
+    padding: 24px;
+}
+
+.qa-large-dialog .qz-option {
+    min-height: 65px;
+}
+
+.qa-large-dialog .qz-navigator {
+    padding: 20px;
+}
+
+.qa-large-dialog .qz-question h3 {
+    font-size: clamp(19px, 2.4vw, 25px);
+}
+
+/* ========================================
+   OUTSIDE LIVE COUNTDOWN
+======================================== */
+
+.qa-page .qa-live-countdown {
+    padding: 12px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--qa-level-accent) 25%,
+        var(--qa-border)
+    );
+
+    border-radius: 10px;
+
+    background: color-mix(
+        in srgb,
+        var(--qa-level-accent) 7%,
+        var(--qa-card)
+    );
+
+    color: var(--qa-level-accent);
+
+    animation: qa-countdown-enter 0.3s ease both;
+}
+
+.qa-countdown-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 10px;
+}
+
+.qa-countdown-heading > span {
+    color: var(--qa-muted);
+
+    font-size: 0.73rem;
+    line-height: 1.4;
+}
+
+.qa-countdown-heading > strong {
+    margin-left: auto;
+
+    color: var(--qa-level-accent);
+
+    font-size: 1.15rem;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.qa-countdown-track {
+    height: 5px;
+
+    overflow: hidden;
+
+    background: var(--qa-border);
+
+    border-radius: 20px;
+}
+
+.qa-countdown-track > span {
+    display: block;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--qa-level-accent);
+
+    transition: width 0.5s linear;
+}
+
+.qa-page .qa-live-countdown.urgent {
+    color: var(--qa-red);
+
+    border-color: var(--qa-red);
+}
+
+.qa-live-countdown.urgent strong {
+    color: var(--qa-red);
+}
+
+.qa-live-countdown.urgent .qa-countdown-track > span {
+    background: var(--qa-red);
+}
+
+/* ========================================
+   SUBMISSION CONFIRMATION POPUP
+======================================== */
+
+.qa-page .qz-confirm-dialog {
+    position: fixed;
+
+    inset: 0;
+
+    width: min(445px, calc(100vw - 30px));
+
+    max-width: calc(100vw - 30px);
+
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 26px;
+
+    overflow: auto;
+
+    color: var(--qa-text);
+
+    background: var(--qa-card);
+
+    border: 1px solid var(--qa-border);
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 70px #00000050;
+
+    animation: qa-confirm-enter 0.25s ease both;
+}
+
+.qz-confirm-dialog::backdrop {
+    background: #000000a0;
+
+    backdrop-filter: blur(5px);
+}
+
+/* ========================================
+   CONFIRMATION CLOSE BUTTON
+======================================== */
+
+.qz-confirm-dialog .qz-confirm-close {
+    position: absolute;
+
+    top: 13px;
+    right: 13px;
+
+    display: grid;
+    place-items: center;
+
+    width: 33px;
+    height: 33px;
+
+    color: var(--qa-muted);
+
+    background: var(--qa-panel);
+
+    border: 1px solid var(--qa-border);
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.qz-confirm-close:hover:not(:disabled) {
+    color: var(--qa-red);
+}
+
+/* ========================================
+   CONFIRMATION ICON AND HEADING
+======================================== */
+
+.qz-confirm-dialog .qz-confirm-icon {
+    display: grid;
+    place-items: center;
+
+    width: 67px;
+    height: 67px;
+
+    margin: 5px auto 17px;
+
+    color: var(--qa-purple);
+
+    background: color-mix(
+        in srgb,
+        var(--qa-purple) 13%,
+        var(--qa-card)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--qa-purple) 23%,
+        transparent
+    );
+
+    border-radius: 19px;
+}
+
+.qa-page .qz-confirm-dialog h2 {
+    color: var(--qa-purple);
+
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    margin: 0 0 20px;
+}
+
+/* ========================================
+   ANSWERED / UNANSWERED KPI
+======================================== */
+
+.qz-confirm-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin: 0 0 18px;
+}
+
+.qz-confirm-stats > div {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 91px;
+
+    padding: 15px 10px;
+
+    border: 1px solid var(--qa-border);
+    border-radius: 12px;
+
+    background: var(--qa-panel);
+}
+
+.qz-confirm-stats strong {
+    font-size: 1.7rem;
+
+    font-weight: 850;
+}
+
+.qz-confirm-stats .answered strong {
+    color: var(--qa-green);
+}
+
+.qz-confirm-stats .unanswered strong {
+    color: var(--qa-gold);
+}
+
+.qz-confirm-stats span {
+    color: var(--qa-muted);
+
+    font-size: 0.76rem;
+}
+
+/* ========================================
+   CONFIRMATION CONTENT
+======================================== */
+
+.qa-page .qz-confirm-dialog p {
+    margin: 12px 0;
+
+    color: var(--qa-muted);
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.qa-page .qz-confirm-dialog .qz-confirm-note {
+    color: var(--qa-gold);
+
+    font-size: 0.74rem;
+}
+
+/* ========================================
+   CONFIRMATION ACTIONS
+======================================== */
+
+.qz-confirm-dialog .qz-confirm-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 21px;
+}
+
+.qa-page .qz-confirm-dialog .qz-button {
+    padding: 12px 9px;
+
+    font-size: 0.76rem;
+}
+
+.qa-page .qz-confirm-dialog .qz-button.primary {
+    color: var(--qa-green);
+
+    background: color-mix(
+        in srgb,
+        var(--qa-green) 13%,
+        var(--qa-card)
+    );
+
+    border-color: color-mix(
+        in srgb,
+        var(--qa-green) 30%,
+        var(--qa-border)
+    );
+}
+
+/* ========================================
+   RESULT INFORMATION
+======================================== */
+
+.qa-result-unanswered {
+    margin: 8px 0 20px;
+
+    color: var(--qa-gold);
+
+    font-size: 0.82rem;
+
+    text-align: center;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes qa-confirm-enter {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+@keyframes qa-countdown-enter {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+
+    html[data-theme] .qa-page .qa-dialog.qa-large-dialog {
+
+        width: calc(100vw - 20px);
+
+        max-width: calc(100vw - 20px);
+
+        max-height: 94dvh;
+
+        border-radius: 15px;
+    }
+
+    .qa-large-dialog .qa-dialog-body {
+        padding: 13px;
+    }
+
+    .qa-large-dialog .qz-workspace {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+    }
+
+    .qa-large-dialog .qz-question-panel {
+        padding: 15px;
+    }
+
+    .qa-large-dialog .qz-navigator {
+        padding: 15px;
+    }
+
+    .qa-large-dialog .qz-option {
+        min-height: 55px;
+    }
+
+    .qa-page .qz-confirm-dialog {
+        padding: 23px 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .qa-page .qz-confirm-dialog,
+    .qa-page .qa-live-countdown {
+
+        animation: none !important;
+
+    }
+
+    .qa-countdown-track > span {
+        transition: none !important;
+    }
+}

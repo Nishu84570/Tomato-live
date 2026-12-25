@@ -1,0 +1,1086 @@
+@property --orders-ring-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* ========================================
+   THEME
+======================================== */
+
+.orders-page {
+    --op-card: #ffffff;
+    --op-panel: #f5f6f8;
+    --op-text: #20232a;
+    --op-muted: #757983;
+    --op-border: #e5e7eb;
+    --op-red: #d63c36;
+    --op-blue: #5279cf;
+    --op-green: #168951;
+    --op-orange: #d98532;
+
+    width: min(1460px, calc(100% - 48px));
+    margin: auto;
+    padding: 34px 0 70px;
+    color: var(--op-text);
+}
+
+html[data-theme="dark"] .orders-page {
+    --op-card: #191b20;
+    --op-panel: #22252c;
+    --op-text: #f2f3f5;
+    --op-muted: #a6aab4;
+    --op-border: #33363f;
+    --op-red: #ff7369;
+    --op-blue: #82aaff;
+    --op-green: #50d69b;
+    --op-orange: #ffb873;
+}
+
+.orders-page * {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   ANIMATED CENTER HEADING
+======================================== */
+
+html[data-theme] .orders-page .orders-page-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 34px;
+    min-height: 66px;
+}
+
+html[data-theme] .orders-page-header h1 {
+    position: relative;
+
+    margin: 0;
+    padding-bottom: 14px;
+
+    text-align: center;
+
+    font-size: clamp(30px, 4vw, 47px);
+    font-weight: 850;
+    letter-spacing: -1.8px;
+
+    color: var(--op-red);
+
+    background: linear-gradient(
+        100deg,
+        #ed443d,
+        #eaa43e,
+        #b377eb,
+        #679ff0,
+        #ed443d
+    );
+
+    background-size: 250% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: orders-heading-color 7s linear infinite;
+}
+
+.orders-page-header h1::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 72px;
+    height: 3px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #ec514b,
+        #e9aa49,
+        #a882e9
+    );
+
+    animation: orders-heading-line 3s ease-in-out infinite;
+
+    transform: translateX(-50%);
+}
+
+.orders-page-header > button {
+    position: absolute;
+    right: 0;
+}
+
+/* ========================================
+   WORKSPACE
+======================================== */
+
+.orders-workspace {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+.orders-workspace:has(> .cs-cart) {
+    grid-template-columns:
+        minmax(290px, 340px)
+        minmax(0, 1fr);
+}
+
+.orders-main-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    min-width: 0;
+}
+
+/* ========================================
+   CART - LEFT SIDEBAR
+======================================== */
+
+.orders-workspace > .cs-cart {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+
+    margin: 0;
+    padding: 20px;
+
+    border-radius: 19px;
+
+    background: var(--op-card);
+    border-color: var(--op-border);
+
+    animation: orders-enter 0.3s ease-out;
+
+    align-self: start;
+}
+
+.orders-workspace .cs-cart h2 {
+    font-size: 20px;
+
+    margin-bottom: 12px;
+}
+
+.orders-workspace .cs-cart h2 svg {
+    color: var(--op-red);
+}
+
+.orders-workspace .cs-cart-item {
+    display: grid;
+
+    grid-template-columns:
+        52px minmax(0, 1fr) auto;
+
+    gap: 12px 9px;
+
+    padding: 17px 0;
+}
+
+.orders-workspace .cs-cart-item img {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 52px;
+    height: 52px;
+
+    object-fit: cover;
+}
+
+.orders-workspace .cs-cart-item > .cs-cart-name {
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.orders-workspace .cs-cart-item > .cs-quantity {
+    grid-column: 1 / 3;
+    grid-row: 2;
+
+    justify-self: start;
+}
+
+.orders-workspace .cs-cart-item > strong {
+    grid-column: 3;
+    grid-row: 2;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+.orders-workspace .cs-cart-item > .cs-delete {
+    grid-column: 3;
+    grid-row: 1;
+
+    justify-self: end;
+}
+
+.orders-workspace .cs-cart-footer {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.orders-workspace .cs-cart-footer > button {
+    width: 100%;
+}
+
+/* ========================================
+   PREMIUM ANIMATED KPI CARDS
+======================================== */
+
+.orders-kpi-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0 auto;
+}
+
+html[data-theme] .orders-page .orders-kpi {
+    --kpi-color: var(--op-orange);
+    --kpi-secondary: #ed6356;
+
+    min-width: 0;
+    min-height: 255px;
+
+    padding: 24px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 15px;
+
+    border: 1.5px solid transparent !important;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            var(--op-card),
+            var(--op-card)
+        ) padding-box,
+
+        conic-gradient(
+            from var(--orders-ring-angle),
+            var(--op-border),
+            var(--kpi-color),
+            var(--kpi-secondary),
+            var(--op-border),
+            var(--op-border)
+        ) border-box !important;
+
+    animation:
+        orders-ring-rotate 6s linear infinite,
+        orders-enter 0.45s ease-out backwards;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+/* ACTIVE ORDERS KPI */
+
+html[data-theme] .orders-page .orders-kpi.blue {
+    --kpi-color: var(--op-blue);
+    --kpi-secondary: #a080ef;
+
+    animation-delay: -2s, 0.08s;
+}
+
+/* DELIVERED ORDERS KPI */
+
+html[data-theme] .orders-page .orders-kpi.green {
+    --kpi-color: var(--op-green);
+    --kpi-secondary: #75d9c6;
+
+    animation-delay: -4s, 0.16s;
+}
+
+/* KPI HOVER */
+
+.orders-kpi:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 7px 25px #00000012;
+}
+
+/* KPI ICON */
+
+html[data-theme] .orders-page .orders-kpi-icon {
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 17px;
+
+    color: var(--kpi-color);
+
+    background: color-mix(
+        in srgb,
+        var(--kpi-color) 12%,
+        var(--op-card)
+    );
+
+    transition: transform 0.25s;
+}
+
+html[data-theme] .orders-page .orders-kpi-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.orders-kpi:hover .orders-kpi-icon {
+    transform: scale(1.1);
+}
+
+/* KPI VALUE */
+
+html[data-theme] .orders-page .orders-kpi > strong {
+    color: var(--kpi-color);
+
+    font-size: 40px;
+    font-weight: 850;
+    line-height: 1.2;
+
+    letter-spacing: -1px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+    animation: orders-number-enter 0.35s ease-out;
+}
+
+/* KPI LABEL */
+
+html[data-theme] .orders-page .orders-kpi > span {
+    color: var(--op-muted);
+
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.5;
+}
+
+/* ========================================
+   FILTER & SEARCH
+======================================== */
+
+.orders-toolbar {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 14px;
+}
+
+html[data-theme] .orders-page .orders-filters {
+    display: flex;
+
+    gap: 4px;
+
+    padding: 4px;
+
+    border: 1px solid var(--op-border);
+    border-radius: 12px;
+
+    background: var(--op-card);
+}
+
+html[data-theme] .orders-page .orders-filters button {
+    padding: 10px 15px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--op-muted);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+html[data-theme] .orders-page .orders-filters button.selected {
+    color: var(--op-red);
+
+    background: color-mix(
+        in srgb,
+        var(--op-red) 12%,
+        var(--op-card)
+    );
+
+    box-shadow: none;
+}
+
+html[data-theme] .orders-page .orders-search {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: min(100%, 300px);
+    min-height: 43px;
+
+    padding: 10px 14px;
+
+    color: var(--op-muted);
+
+    background: var(--op-card);
+
+    border: 1px solid var(--op-border);
+    border-radius: 11px;
+}
+
+html[data-theme] .orders-page .orders-search input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    border: none !important;
+
+    outline: none;
+
+    box-shadow: none;
+
+    background: transparent !important;
+
+    color: var(--op-text);
+
+    font: inherit;
+    font-size: 13px;
+}
+
+.orders-search input::placeholder {
+    color: var(--op-muted);
+}
+
+.orders-search:focus-within {
+    border-color: var(--op-red) !important;
+}
+
+.orders-search button {
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--op-muted);
+
+    cursor: pointer;
+}
+
+/* ========================================
+   COMMON BUTTONS
+======================================== */
+
+html[data-theme] .orders-page .orders-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--op-border);
+    border-radius: 10px;
+
+    background: var(--op-card);
+
+    color: var(--op-text);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.orders-secondary-button:hover:not(:disabled) {
+    border-color: var(--op-red) !important;
+
+    color: var(--op-red) !important;
+}
+
+.orders-page button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+/* ========================================
+   HISTORY, ALERTS & EMPTY STATE
+======================================== */
+
+.orders-card-list,
+.orders-loading-list {
+    display: grid;
+
+    gap: 16px;
+}
+
+.orders-notice,
+.orders-error {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.orders-notice {
+    background: #16a34a12;
+
+    color: var(--op-green);
+
+    border: 1px solid #16a34a30;
+}
+
+.orders-error {
+    background: #ef444412;
+
+    color: var(--op-red);
+
+    border: 1px solid #ef444430;
+}
+
+html[data-theme] .orders-page .orders-empty {
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 30px;
+
+    border: 1px dashed var(--op-border);
+    border-radius: 18px;
+
+    background: var(--op-card);
+
+    color: var(--op-text);
+}
+
+.orders-empty > svg {
+    color: var(--op-red);
+}
+
+.orders-empty h2 {
+    margin: 0;
+
+    font-size: 20px;
+}
+
+.orders-browse-button,
+.orders-confirm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 18px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #df4037;
+
+    color: #ffffff !important;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+/* ========================================
+   LOADING SKELETON
+======================================== */
+
+.orders-loading-card {
+    min-height: 175px;
+
+    padding: 23px;
+
+    border-radius: 18px;
+    border: 1px solid var(--op-border);
+
+    background: var(--op-card);
+}
+
+.orders-loading-card > * {
+    display: block;
+
+    width: 60%;
+    height: 14px;
+
+    margin-bottom: 13px;
+
+    border-radius: 6px;
+
+    background: var(--op-panel);
+
+    animation: orders-skeleton 1.4s ease-in-out infinite;
+}
+
+.orders-loading-card > div:first-child {
+    width: 40%;
+    height: 30px;
+}
+
+.orders-loading-card > div:last-child {
+    width: 100%;
+    height: 35px;
+}
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.orders-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-top: 8px;
+}
+
+.orders-pagination > span {
+    color: var(--op-muted);
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+/* ========================================
+   CONFIRMATION MODAL
+======================================== */
+
+html[data-theme] .orders-page .orders-confirm-dialog {
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(440px, calc(100% - 28px));
+
+    padding: 23px;
+
+    border: 1px solid var(--op-border);
+    border-radius: 19px;
+
+    background: var(--op-card);
+
+    color: var(--op-text);
+
+    box-shadow: 0 20px 70px #0004;
+}
+
+.orders-confirm-dialog::backdrop {
+    background: #0009;
+
+    backdrop-filter: blur(4px);
+}
+
+.orders-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.orders-dialog-header h2 {
+    margin: 0;
+
+    font-size: 20px;
+}
+
+.orders-dialog-header button {
+    display: grid;
+    place-items: center;
+
+    padding: 7px;
+
+    border: 0;
+    border-radius: 7px;
+
+    color: var(--op-text);
+
+    background: var(--op-panel);
+
+    cursor: pointer;
+}
+
+.orders-confirm-dialog > p {
+    color: var(--op-muted);
+
+    line-height: 1.7;
+    font-size: 13px;
+
+    margin: 18px 0;
+}
+
+.orders-dialog-reference {
+    padding: 12px;
+
+    border-radius: 9px;
+
+    background: var(--op-panel);
+
+    color: var(--op-muted);
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+.orders-dialog-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 19px;
+}
+
+.orders-confirm-button.positive {
+    background: #168951;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+.orders-spin {
+    animation: orders-spin-animation 0.8s linear infinite;
+}
+
+@keyframes orders-spin-animation {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orders-heading-color {
+
+    to {
+        background-position: 250% center;
+    }
+}
+
+@keyframes orders-heading-line {
+
+    0%, 100% {
+        width: 65px;
+        opacity: 0.85;
+    }
+
+    50% {
+        width: 95px;
+        opacity: 1;
+    }
+}
+
+@keyframes orders-ring-rotate {
+
+    to {
+        --orders-ring-angle: 360deg;
+    }
+}
+
+@keyframes orders-enter {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes orders-number-enter {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+@keyframes orders-skeleton {
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - SMALL DESKTOP
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .orders-workspace:has(> .cs-cart) {
+        grid-template-columns:
+            minmax(250px, 280px)
+            minmax(0, 1fr);
+    }
+
+    .orders-workspace:has(> .cs-cart) .orders-toolbar {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .orders-workspace:has(> .cs-cart) .orders-search {
+        width: 100% !important;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .orders-workspace:has(> .cs-cart) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orders-workspace > .cs-cart {
+        position: static;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .orders-kpi-grid {
+        gap: 12px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi {
+        min-height: 190px;
+
+        padding: 18px 10px;
+
+        gap: 12px;
+
+        border-radius: 16px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi-icon {
+        width: 46px;
+        height: 46px;
+
+        border-radius: 13px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi > strong {
+        font-size: 30px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi > span {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .orders-page {
+        width: calc(100% - 24px);
+
+        padding: 22px 0 45px;
+    }
+
+    html[data-theme] .orders-page .orders-page-header {
+        flex-direction: column;
+
+        gap: 15px;
+
+        margin-bottom: 24px;
+    }
+
+    .orders-page-header > button {
+        position: static;
+    }
+
+    .orders-kpi-grid {
+        gap: 9px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi {
+        min-height: 175px;
+
+        padding: 14px 7px;
+
+        gap: 10px;
+
+        border-radius: 14px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi > strong {
+        font-size: 28px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi > span {
+        font-size: 11px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .orders-toolbar {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    html[data-theme] .orders-page .orders-filters button {
+        flex: 1;
+
+        padding: 9px 5px;
+    }
+
+    html[data-theme] .orders-page .orders-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+
+    .orders-kpi-grid {
+        gap: 7px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi {
+        min-height: 160px;
+
+        padding: 12px 5px;
+
+        gap: 9px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi > strong {
+        font-size: 25px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi > span {
+        font-size: 10px;
+    }
+
+    html[data-theme] .orders-page .orders-kpi-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .orders-page *,
+    .orders-page *::before,
+    .orders-page *::after {
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

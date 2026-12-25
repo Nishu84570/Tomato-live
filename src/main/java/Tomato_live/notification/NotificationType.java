@@ -38,16 +38,28 @@ public enum NotificationType {
 
     SYSTEM_ANNOUNCEMENT;
 
+    // ==========================================
+    // CUSTOMER VISIBLE NOTIFICATIONS
+    // ==========================================
+
     public boolean isCustomerVisible() {
 
         return switch (this) {
 
             case ACCOUNT_SIGNED_IN,
+
                  PAYMENT_SUCCEEDED,
+
                  ORDER_ARRIVED,
+
                  ORDER_DELIVERED,
+
+                 ORDER_CANCELLED,
+
                  DAILY_CHECK_IN_REWARD,
+
                  WEEKLY_REWARD_CREDITED,
+
                  QUIZ_REWARD -> true;
 
             default -> false;

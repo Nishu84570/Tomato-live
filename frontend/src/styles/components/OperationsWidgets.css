@@ -1,0 +1,1246 @@
+/* ==========================================
+   ANIMATED BORDER PROPERTY
+========================================== */
+
+@property --ops-ring-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+
+/* ==========================================
+   THEME ACCENT COLORS
+========================================== */
+
+.admin-dashboard .operations-tone-green {
+    --ops-tone: var(--ad-green);
+}
+
+.admin-dashboard .operations-tone-blue {
+    --ops-tone: var(--ad-blue);
+}
+
+.admin-dashboard .operations-tone-purple {
+    --ops-tone: var(--ad-purple);
+}
+
+.admin-dashboard .operations-tone-orange {
+    --ops-tone: var(--ad-orange);
+}
+
+.admin-dashboard .operations-tone-gold {
+    --ops-tone: var(--ad-gold);
+}
+
+.admin-dashboard .operations-tone-red {
+    --ops-tone: var(--ad-red);
+}
+
+
+/* ==========================================
+   MAIN KPI GRID
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-kpi-grid,
+.admin-dashboard .operations-kpi-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   PREMIUM KPI CARD
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-kpi,
+.admin-dashboard .operations-kpi {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 190px;
+
+    padding: 22px 14px;
+
+    text-align: center;
+
+    color: var(--ad-text);
+
+    border: 1.5px solid transparent;
+
+    border-radius: 19px;
+
+    background:
+
+        linear-gradient(
+            var(--ad-card),
+            var(--ad-card)
+        ) padding-box,
+
+        conic-gradient(
+            from var(--ops-ring-angle),
+
+            var(--ad-border) 0deg,
+
+            var(--ad-border) 225deg,
+
+            var(--ops-tone) 290deg,
+
+            color-mix(
+                in srgb,
+                var(--ops-tone) 25%,
+                var(--ad-border)
+            ) 335deg,
+
+            var(--ad-border) 360deg
+
+        ) border-box;
+
+    box-shadow: var(--ad-shadow);
+
+    isolation: isolate;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    animation:
+
+        ops-border-rotate 7s linear infinite,
+
+        ops-card-enter 0.45s ease both;
+}
+
+
+.admin-dashboard .operations-kpi:nth-child(2n) {
+    animation-delay: -2s, 0.05s;
+}
+
+
+.admin-dashboard .operations-kpi:nth-child(3n) {
+    animation-delay: -4s, 0.1s;
+}
+
+
+.admin-dashboard .operations-kpi:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+
+        0 10px 28px
+
+        color-mix(
+            in srgb,
+            var(--ops-tone) 14%,
+            transparent
+        );
+}
+
+
+/* ==========================================
+   KPI ICON
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-kpi-icon,
+.admin-dashboard .operations-kpi-icon {
+    display: grid;
+
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 16px;
+
+    border-radius: 16px;
+
+    color: var(--ops-tone);
+
+    background: color-mix(
+        in srgb,
+        var(--ops-tone) 13%,
+        transparent
+    );
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.admin-dashboard .operations-kpi:hover .operations-kpi-icon {
+
+    transform: scale(1.12) rotate(-5deg);
+}
+
+
+/* ==========================================
+   KPI VALUES
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-kpi-value,
+.admin-dashboard .operations-kpi-value {
+    display: block;
+
+    color: var(--ops-tone);
+
+    font-size: clamp(29px, 3vw, 38px);
+
+    font-weight: 850;
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: -1.2px;
+
+    line-height: 1.15;
+
+    overflow-wrap: anywhere;
+}
+
+
+html[data-theme] .admin-dashboard .operations-kpi h3,
+.admin-dashboard .operations-kpi h3 {
+    margin: 11px 0 0;
+
+    color: var(--ad-text);
+
+    font-size: 14px;
+
+    font-weight: 750;
+}
+
+
+html[data-theme] .admin-dashboard .operations-kpi p,
+.admin-dashboard .operations-kpi p {
+    max-width: 240px;
+
+    margin: 7px 0 0;
+
+    color: var(--ad-muted);
+
+    font-size: 11px;
+
+    line-height: 1.55;
+}
+
+
+/* ==========================================
+   GENERAL PANELS
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-panel,
+.admin-dashboard .operations-panel {
+    min-width: 0;
+
+    padding: 23px;
+
+    background: var(--ad-card);
+
+    color: var(--ad-text);
+
+    border: 1px solid var(--ad-border);
+
+    border-radius: 19px;
+
+    box-shadow: var(--ad-shadow);
+
+    animation:
+        ops-card-enter 0.45s ease both;
+}
+
+
+.admin-dashboard .operations-panel-heading {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-panel-heading h2,
+.admin-dashboard .operations-panel-heading h2 {
+    margin: 0 0 7px;
+
+    color: var(--ad-text);
+
+    font-size: 19px;
+
+    font-weight: 780;
+
+    letter-spacing: -0.45px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-panel-heading p,
+.admin-dashboard .operations-panel-heading p {
+    margin: 0;
+
+    color: var(--ad-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+html[data-theme] .admin-dashboard .operations-panel-heading > svg,
+.admin-dashboard .operations-panel-heading > svg {
+    color: var(--ad-purple);
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   ORDER LIFECYCLE CHART
+========================================== */
+
+.admin-dashboard .operations-chart {
+    width: 100%;
+
+    height: 300px;
+
+    min-width: 0;
+}
+
+
+.admin-dashboard .recharts-wrapper {
+    outline: none;
+}
+
+
+/* Chart axis text */
+
+html[data-theme] .admin-dashboard .recharts-cartesian-axis-tick-value,
+.admin-dashboard .recharts-cartesian-axis-tick-value {
+    fill: var(--ad-muted) !important;
+}
+
+
+/* Chart grid lines */
+
+html[data-theme] .admin-dashboard .recharts-cartesian-grid line,
+.admin-dashboard .recharts-cartesian-grid line {
+    stroke: var(--ad-border) !important;
+}
+
+
+/* Hover cursor */
+
+.admin-dashboard .recharts-tooltip-cursor {
+    fill: var(--ad-hover) !important;
+}
+
+
+/* Theme-aware chart tooltip */
+
+html[data-theme] .admin-dashboard .recharts-default-tooltip,
+.admin-dashboard .recharts-default-tooltip {
+    background: var(--ad-card) !important;
+
+    border: 1px solid var(--ad-border) !important;
+
+    color: var(--ad-text) !important;
+
+    border-radius: 12px !important;
+
+    box-shadow: 0 8px 25px #00000024;
+
+    padding: 13px 15px !important;
+}
+
+
+.admin-dashboard .recharts-tooltip-label {
+    color: var(--ad-text) !important;
+
+    font-weight: 750;
+}
+
+
+.admin-dashboard .recharts-tooltip-item {
+    color: var(--ad-muted) !important;
+}
+
+
+.admin-dashboard .recharts-bar-rectangle {
+    transition: opacity 0.2s ease;
+}
+
+
+.admin-dashboard .recharts-bar-rectangle:hover {
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   CHART LEGEND
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-chart-legend,
+.admin-dashboard .operations-chart-legend {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin-top: 22px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-chart-legend > div,
+.admin-dashboard .operations-chart-legend > div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 12px 10px;
+
+    background: var(--ad-panel);
+
+    color: var(--ad-muted);
+
+    border: 1px solid var(--ad-border);
+
+    border-radius: 10px;
+
+    font-size: 11px;
+
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+
+.admin-dashboard .operations-chart-legend > div:hover {
+    background: var(--ad-hover);
+
+    transform: translateY(-2px);
+}
+
+
+.admin-dashboard .operations-chart-legend strong {
+    margin-left: auto;
+
+    color: var(--ad-text);
+
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.admin-dashboard .operations-legend-dot {
+    display: block;
+
+    width: 9px;
+    height: 9px;
+
+    flex: 0 0 9px;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   DISPATCH PRESSURE
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-pressure-row,
+.admin-dashboard .operations-pressure-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--ad-muted);
+
+    font-size: 13px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-pressure,
+.admin-dashboard .operations-pressure {
+    --pressure-color: var(--ad-muted);
+
+    padding: 7px 12px;
+
+    border-radius: 8px;
+
+    color: var(--pressure-color);
+
+    background: color-mix(
+        in srgb,
+        var(--pressure-color) 12%,
+        transparent
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--pressure-color) 22%,
+        transparent
+    );
+
+    font-size: 11px;
+
+    font-weight: 750;
+}
+
+
+html[data-theme] .admin-dashboard .pressure-normal,
+.admin-dashboard .pressure-normal {
+    --pressure-color: var(--ad-green);
+}
+
+
+html[data-theme] .admin-dashboard .pressure-moderate,
+.admin-dashboard .pressure-moderate {
+    --pressure-color: var(--ad-gold);
+}
+
+
+html[data-theme] .admin-dashboard .pressure-high,
+.admin-dashboard .pressure-high {
+    --pressure-color: var(--ad-orange);
+}
+
+
+html[data-theme] .admin-dashboard .pressure-critical,
+.admin-dashboard .pressure-critical {
+    --pressure-color: var(--ad-red);
+}
+
+
+/* ==========================================
+   RIDER CAPACITY UTILIZATION
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-utilization,
+.admin-dashboard .operations-utilization {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 17px 0;
+
+    padding: 20px 15px;
+
+    min-height: 140px;
+
+    background: color-mix(
+        in srgb,
+        var(--ad-blue) 5%,
+        var(--ad-panel)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--ad-blue) 24%,
+        var(--ad-border)
+    );
+
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+
+html[data-theme] .admin-dashboard .operations-utilization-icon,
+.admin-dashboard .operations-utilization-icon {
+
+    color: var(--ad-blue);
+}
+
+
+html[data-theme] .admin-dashboard .operations-utilization > strong,
+.admin-dashboard .operations-utilization > strong {
+
+    color: var(--ad-text);
+
+    font-size: 29px;
+
+    font-weight: 850;
+
+    letter-spacing: -0.8px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+html[data-theme] .admin-dashboard .operations-utilization > span,
+.admin-dashboard .operations-utilization > span {
+
+    color: var(--ad-muted);
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   PROGRESS BARS
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-progress-track,
+.admin-dashboard .operations-progress-track {
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: var(--ad-border);
+}
+
+
+.admin-dashboard .operations-utilization .operations-progress-track {
+    max-width: 300px;
+
+    margin-top: 5px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-progress-fill,
+.admin-dashboard .operations-progress-fill {
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        var(--ad-blue),
+        var(--ad-green)
+    );
+
+    transition:
+        width 0.6s ease;
+}
+
+
+/* ==========================================
+   DISPATCH METRICS
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-metric-list,
+.admin-dashboard .operations-metric-list {
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 0 13px;
+
+    overflow: hidden;
+
+    background: var(--ad-panel);
+
+    border: 1px solid var(--ad-border);
+
+    border-radius: 12px;
+}
+
+
+.admin-dashboard .operations-metric-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 11px 0;
+
+    border-bottom: 1px solid var(--ad-border);
+}
+
+
+.admin-dashboard .operations-metric-row:last-child {
+    border-bottom: none;
+}
+
+
+html[data-theme] .admin-dashboard .operations-metric-row span,
+.admin-dashboard .operations-metric-row span {
+
+    color: var(--ad-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+html[data-theme] .admin-dashboard .operations-metric-row strong,
+.admin-dashboard .operations-metric-row strong {
+
+    color: var(--ad-text);
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   DATA SOURCE LABEL
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-source-label,
+.admin-dashboard .operations-source-label {
+    margin-top: 18px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid var(--ad-border);
+
+    color: var(--ad-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   DELAY CLASSIFICATION KPIS
+========================================== */
+
+.admin-dashboard .operations-delay-kpis {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-delay-kpis > div,
+.admin-dashboard .operations-delay-kpis > div {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 125px;
+
+    padding: 16px 8px;
+
+    border-radius: 13px;
+
+    background: var(--ad-panel);
+
+    border: 1px solid var(--ad-border);
+
+    text-align: center;
+
+    --delay-tone: var(--ad-blue);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+
+.admin-dashboard .operations-delay-kpis > div:nth-child(2) {
+    --delay-tone: var(--ad-red);
+}
+
+
+.admin-dashboard .operations-delay-kpis > div:nth-child(3) {
+    --delay-tone: var(--ad-gold);
+}
+
+
+.admin-dashboard .operations-delay-kpis > div:hover {
+    border-color: var(--delay-tone);
+
+    transform: translateY(-3px);
+}
+
+
+html[data-theme] .admin-dashboard .operations-delay-kpis strong,
+.admin-dashboard .operations-delay-kpis strong {
+
+    color: var(--delay-tone);
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+html[data-theme] .admin-dashboard .operations-delay-kpis span,
+.admin-dashboard .operations-delay-kpis span {
+
+    color: var(--ad-muted);
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   DELAY REASONS
+========================================== */
+
+.admin-dashboard .operations-delay-reasons {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+
+    margin: 17px 0;
+}
+
+
+.admin-dashboard .operations-delay-reason {
+    padding: 13px;
+
+    border: 1px solid var(--ad-border);
+
+    border-radius: 11px;
+
+    background: var(--ad-panel);
+}
+
+
+.admin-dashboard .operations-delay-reason > div:first-child {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 11px;
+}
+
+
+.admin-dashboard .operations-delay-reason span {
+
+    color: var(--ad-muted);
+
+    font-size: 12px;
+}
+
+
+.admin-dashboard .operations-delay-reason strong {
+
+    color: var(--ad-text);
+
+    font-size: 14px;
+
+    font-weight: 750;
+}
+
+
+.admin-dashboard .operations-delay-fill {
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        var(--ad-gold),
+        var(--ad-red)
+    );
+
+    transition:
+        width 0.6s ease;
+}
+
+
+/* ==========================================
+   EMPTY CHART STATE
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-chart-empty,
+.admin-dashboard .operations-chart-empty {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    min-height: 155px;
+
+    padding: 20px;
+
+    border: 1px solid var(--ad-border);
+
+    border-radius: 13px;
+
+    background: var(--ad-panel);
+
+    color: var(--ad-muted);
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+
+.admin-dashboard .operations-chart-empty > svg {
+
+    color: var(--ad-green);
+}
+
+
+/* ==========================================
+   PAYMENT ANALYTICS
+========================================== */
+
+.admin-dashboard .operations-payment-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-payment-value,
+.admin-dashboard .operations-payment-value {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 150px;
+
+    padding: 18px 10px;
+
+    color: var(--ops-tone);
+
+    background: color-mix(
+        in srgb,
+        var(--ops-tone) 5%,
+        var(--ad-panel)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--ops-tone) 25%,
+        var(--ad-border)
+    );
+
+    border-radius: 13px;
+
+    text-align: center;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+
+.admin-dashboard .operations-payment-value:hover {
+
+    transform: translateY(-3px);
+
+    border-color: var(--ops-tone);
+}
+
+
+html[data-theme] .admin-dashboard .operations-payment-value > svg,
+.admin-dashboard .operations-payment-value > svg {
+
+    color: var(--ops-tone);
+}
+
+
+html[data-theme] .admin-dashboard .operations-payment-value strong,
+.admin-dashboard .operations-payment-value strong {
+
+    color: var(--ops-tone);
+
+    font-size: 28px;
+
+    font-weight: 850;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+html[data-theme] .admin-dashboard .operations-payment-value span,
+.admin-dashboard .operations-payment-value span {
+
+    color: var(--ad-muted);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   PLATFORM PARTICIPANTS
+========================================== */
+
+html[data-theme] .admin-dashboard .operations-actors-grid,
+.admin-dashboard .operations-actors-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+html[data-theme] .admin-dashboard .operations-actors-grid .operations-kpi,
+.admin-dashboard .operations-actors-grid .operations-kpi {
+
+    min-height: 195px;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes ops-border-rotate {
+
+    from {
+        --ops-ring-angle: 0deg;
+    }
+
+    to {
+        --ops-ring-angle: 360deg;
+    }
+}
+
+
+@keyframes ops-card-enter {
+
+    from {
+
+        opacity: 0;
+    }
+
+    to {
+
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .admin-dashboard .operations-kpi-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 13px;
+    }
+
+    .admin-dashboard .operations-panel {
+
+        padding: 20px;
+    }
+
+    .admin-dashboard .operations-kpi {
+
+        min-height: 175px;
+    }
+
+    .admin-dashboard .operations-chart {
+
+        height: 285px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .admin-dashboard .operations-kpi-grid {
+
+        gap: 10px;
+    }
+
+    .admin-dashboard .operations-kpi {
+
+        min-height: 160px;
+
+        padding: 15px 8px;
+    }
+
+    .admin-dashboard .operations-kpi-icon {
+
+        width: 46px;
+        height: 46px;
+
+        border-radius: 13px;
+
+        margin-bottom: 12px;
+    }
+
+    .admin-dashboard .operations-kpi-value {
+
+        font-size: 28px;
+    }
+
+    .admin-dashboard .operations-kpi h3 {
+
+        font-size: 12px;
+    }
+
+    .admin-dashboard .operations-kpi p {
+
+        font-size: 10px;
+    }
+
+    .admin-dashboard .operations-panel {
+
+        padding: 16px;
+    }
+
+    .admin-dashboard .operations-panel-heading h2 {
+
+        font-size: 17px;
+    }
+
+    .admin-dashboard .operations-chart {
+
+        height: 240px;
+    }
+
+    .admin-dashboard .operations-chart-legend {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 7px;
+    }
+
+    .admin-dashboard .operations-chart-legend > div {
+
+        padding: 10px 8px;
+    }
+
+    .admin-dashboard .operations-delay-kpis,
+    .admin-dashboard .operations-payment-grid {
+
+        gap: 6px;
+    }
+
+    .admin-dashboard .operations-delay-kpis > div,
+    .admin-dashboard .operations-payment-value {
+
+        min-height: 110px;
+
+        padding: 12px 6px;
+    }
+
+    .admin-dashboard .operations-delay-kpis strong,
+    .admin-dashboard .operations-payment-value strong {
+
+        font-size: 21px;
+    }
+
+    .admin-dashboard .operations-delay-kpis span,
+    .admin-dashboard .operations-payment-value span {
+
+        font-size: 10px;
+    }
+
+    .admin-dashboard .operations-actors-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 11px;
+    }
+
+    .admin-dashboard .operations-actors-grid .operations-kpi {
+
+        min-height: 165px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-dashboard .operations-kpi,
+    .admin-dashboard .operations-panel,
+    .admin-dashboard .operations-progress-fill,
+    .admin-dashboard .operations-delay-fill {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

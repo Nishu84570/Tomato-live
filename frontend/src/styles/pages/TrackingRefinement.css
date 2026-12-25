@@ -1,0 +1,2012 @@
+/* ==========================================
+   TOMATO LIVE - PREMIUM DELIVERY EXPERIENCE
+========================================== */
+
+.tracking-page {
+
+    --tracking-red: #a7192d;
+    --tracking-red-dark: #790b1c;
+
+    --tracking-green: #16a34a;
+    --tracking-purple: #8b5cf6;
+    --tracking-blue: #2563eb;
+    --tracking-orange: #f97316;
+
+    --tracking-radius: 23px;
+
+    padding-top: 24px;
+}
+
+
+/* ==========================================
+   PREMIUM PAGE HEADING
+========================================== */
+
+.tracking-premium-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    text-align: center;
+
+    margin: 24px 0 36px;
+}
+
+.tracking-premium-heading h1 {
+
+    margin: 0;
+
+    font-size: clamp(32px, 4vw, 48px);
+
+    font-weight: 850;
+
+    line-height: 1.25;
+
+    letter-spacing: -1.8px;
+
+    color: #e53945;
+
+    background: linear-gradient(
+        110deg,
+        #dc2626,
+        #f97316,
+        #db2777,
+        #dc2626
+    );
+
+    background-size: 280% 100%;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        tracking-heading-gradient
+        7s ease infinite;
+}
+
+.tracking-premium-heading p {
+
+    color: var(--theme-text-muted);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    margin: 0;
+
+    line-height: 1.65;
+}
+
+.tracking-premium-heading
+.tracking-connection {
+
+    margin-top: 4px;
+}
+
+.tracking-top-navigation {
+
+    justify-content: flex-end;
+}
+
+
+/* ==========================================
+   ORDER PICKER
+========================================== */
+
+.tracking-picker-card {
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    padding: 24px;
+}
+
+.tracking-order-option {
+
+    border-radius: 16px;
+
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease;
+}
+
+.tracking-order-option:hover {
+
+    transform: translateX(3px);
+}
+
+
+/* ==========================================
+   PREMIUM KPI GRID
+========================================== */
+
+.tracking-kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+
+    margin-bottom: 26px;
+}
+
+.tracking-kpi {
+
+    --kpi-color: var(--theme-text);
+
+    --kpi-soft:
+        var(--theme-surface-secondary);
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    min-height: 218px;
+
+    min-width: 0;
+
+    padding: 27px 15px;
+
+    gap: 10px;
+
+    border-radius: var(--tracking-radius);
+
+    background: var(--theme-surface);
+
+    border: 1px solid var(--theme-border);
+
+    box-shadow: var(--theme-shadow);
+
+    overflow: hidden;
+
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease;
+}
+
+.tracking-kpi::before {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 20%;
+
+    right: 20%;
+
+    height: 3px;
+
+    content: "";
+
+    background: var(--kpi-color);
+
+    border-radius: 0 0 7px 7px;
+
+    opacity: 0.85;
+}
+
+.tracking-kpi:hover {
+
+    transform: translateY(-4px);
+
+    border-color: var(--kpi-color);
+
+    box-shadow: var(--theme-shadow-hover);
+}
+
+
+/* ==========================================
+   KPI COLORS
+========================================== */
+
+.tracking-kpi.orange {
+
+    --kpi-color: #f97316;
+
+    --kpi-soft: #f9731614;
+}
+
+.tracking-kpi.purple {
+
+    --kpi-color: #8b5cf6;
+
+    --kpi-soft: #8b5cf614;
+}
+
+.tracking-kpi.blue {
+
+    --kpi-color: #3b82f6;
+
+    --kpi-soft: #3b82f614;
+}
+
+.tracking-kpi.green {
+
+    --kpi-color: #22a06b;
+
+    --kpi-soft: #22a06b14;
+}
+
+.tracking-kpi.neutral {
+
+    --kpi-color: var(--theme-text-muted);
+
+    --kpi-soft:
+        var(--theme-surface-secondary);
+}
+
+
+/* ==========================================
+   KPI ICONS
+========================================== */
+
+.tracking-kpi .tracking-kpi-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 55px;
+
+    height: 55px;
+
+    margin-bottom: 3px;
+
+    color: var(--kpi-color);
+
+    background: var(--kpi-soft);
+
+    border: 1px solid
+        color-mix(
+            in srgb,
+            var(--kpi-color) 14%,
+            transparent
+        );
+
+    border-radius: 17px;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   KPI TEXT
+========================================== */
+
+.tracking-kpi > .tracking-kpi-label {
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    letter-spacing: 0.05px;
+
+    color: var(--kpi-color);
+}
+
+.tracking-kpi > .tracking-kpi-value {
+
+    color: var(--theme-text);
+
+    font-size:
+        clamp(23px, 2.4vw, 32px);
+
+    font-weight: 850;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+
+    max-width: 100%;
+
+    text-align: center;
+}
+
+.tracking-kpi > small {
+
+    max-width: 220px;
+
+    font-size: 10.5px;
+
+    line-height: 1.5;
+
+    font-weight: 500;
+
+    color: var(--theme-text-muted);
+
+    text-align: center;
+}
+
+.tracking-kpi .tracking-kpi-live {
+
+    position: absolute;
+
+    top: 13px;
+
+    right: 13px;
+
+    font-size: 10px;
+
+    font-weight: 650;
+}
+
+
+/* ==========================================
+   ARRIVAL CONNECTION STATUS
+========================================== */
+
+.tracking-connection.arrived {
+
+    color: #dc3545;
+
+    border-color: #dc354530;
+
+    background: #dc354512;
+}
+
+
+/* ==========================================
+   ARRIVED - RED RECEIVE PARCEL KPI
+========================================== */
+
+.tracking-kpi.arrival-action {
+
+    --kpi-color: #c82036;
+
+    --kpi-soft: #c8203618;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #c8203615,
+            transparent 70%
+        ),
+        var(--theme-surface);
+
+    border-color: #c8203645;
+
+    box-shadow:
+        0 7px 30px #a7192d12,
+        var(--theme-shadow);
+
+    animation:
+        delivery-arrival-card-pulse
+        2.5s ease-in-out infinite;
+}
+
+.tracking-kpi.arrival-action .tracking-kpi-icon {
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        145deg,
+        #b91c32,
+        #790b1c
+    );
+
+    border-color: transparent;
+
+    box-shadow:
+        0 8px 18px #a7192d30;
+}
+
+.arrival-indicator {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    font-size: 11.5px !important;
+
+    font-weight: 750 !important;
+
+    color: #dc3545 !important;
+}
+
+.arrival-indicator > span {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #dc3545;
+
+    box-shadow:
+        0 0 0 0 #dc354550;
+
+    animation:
+        delivery-arrival-dot
+        1.6s ease-out infinite;
+}
+
+
+/* ==========================================
+   RECEIVE YOUR PARCEL BUTTON
+========================================== */
+
+.receive-parcel-button {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    max-width: 240px;
+
+    min-height: 50px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #bd3349;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #a7192d,
+        #790b1c
+    );
+
+    box-shadow:
+        0 7px 20px #8e122737;
+
+    color: #ffffff;
+
+    font: inherit;
+
+    font-size: clamp(12px, 1.1vw, 15px);
+
+    font-weight: 800;
+
+    line-height: 1.35;
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        transform 200ms ease,
+        box-shadow 200ms ease;
+
+    animation:
+        receive-parcel-pulse
+        2s ease-in-out infinite;
+
+    overflow: hidden;
+}
+
+.receive-parcel-button::after {
+
+    position: absolute;
+
+    top: -20%;
+
+    bottom: -20%;
+
+    left: -70%;
+
+    width: 35%;
+
+    content: "";
+
+    pointer-events: none;
+
+    transform: skewX(-25deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff50,
+        transparent
+    );
+
+    animation:
+        receive-parcel-shine
+        3.5s ease infinite;
+}
+
+.receive-parcel-button svg {
+
+    flex-shrink: 0;
+}
+
+.receive-parcel-button:hover {
+
+    background: linear-gradient(
+        135deg,
+        #be123c,
+        #881337
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px #a7192d50;
+}
+
+.receive-parcel-button:active {
+
+    transform: scale(0.97);
+}
+
+.receive-parcel-button:focus-visible {
+
+    outline: 3px solid #fb7185;
+
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   COMPLETED - GREEN KPI
+========================================== */
+
+.tracking-kpi.delivery-complete {
+
+    --kpi-color: #16a34a;
+
+    --kpi-soft: #16a34a16;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #16a34a17,
+            transparent 75%
+        ),
+        var(--theme-surface);
+
+    border-color: #16a34a45;
+
+    box-shadow:
+        0 7px 30px #16a34a10,
+        var(--theme-shadow);
+
+    animation:
+        delivery-completed-enter
+        450ms ease-out both;
+}
+
+.tracking-kpi.delivery-complete
+.tracking-kpi-icon {
+
+    color: #ffffff;
+
+    border: none;
+
+    background: linear-gradient(
+        145deg,
+        #22c55e,
+        #15803d
+    );
+
+    box-shadow:
+        0 7px 22px #16a34a35;
+}
+
+.tracking-kpi.delivery-complete
+.tracking-kpi-value {
+
+    color: #16a34a;
+
+    font-size:
+        clamp(26px, 2.6vw, 34px);
+
+    font-weight: 850;
+}
+
+.tracking-kpi.delivery-complete
+.tracking-kpi-label {
+
+    color: #16a34a;
+}
+
+
+/* ==========================================
+   TRACKING GRID AND MAP
+========================================== */
+
+.tracking-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.55fr)
+        minmax(0, 1fr);
+
+    gap: 22px;
+
+    align-items: stretch;
+}
+
+.tracking-sidebar {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+.tracking-sidebar > .tracking-card {
+
+    border-radius: var(--tracking-radius);
+
+    background: var(--theme-surface);
+
+    border: 1px solid var(--theme-border);
+
+    padding: 23px;
+
+    box-shadow: var(--theme-shadow);
+}
+
+.tracking-sidebar > .tracking-card:last-child {
+
+    flex: 1;
+}
+
+.tomato-tracking-map-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    border-radius: var(--tracking-radius);
+
+    border: 1px solid var(--theme-border);
+
+    background: var(--theme-surface);
+
+    box-shadow: var(--theme-shadow);
+
+    color: var(--theme-text);
+}
+
+.tomato-map-header {
+
+    margin-bottom: 20px;
+}
+
+.tomato-map-header h2,
+.tracking-section-heading h2 {
+
+    margin-top: 0;
+
+    font-size: 19px;
+
+    font-weight: 780;
+
+    letter-spacing: -0.3px;
+
+    color: var(--theme-text);
+}
+
+.tomato-map-header p {
+
+    color: var(--theme-text-muted);
+
+    font-size: 12px;
+}
+
+.tomato-map-wrapper {
+
+    flex: 1;
+
+    min-height: 470px;
+
+    position: relative;
+
+    border: 1px solid var(--theme-border);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    background: #e6e8de;
+}
+
+.tomato-leaflet-map {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 470px;
+}
+
+.tomato-leaflet-map
+.leaflet-tile-pane {
+
+    filter:
+        saturate(0.93)
+        contrast(1.02);
+}
+
+.tomato-map-fit {
+
+    border: 1px solid var(--theme-border);
+
+    background: var(--theme-surface-secondary);
+
+    color: var(--theme-text);
+
+    border-radius: 11px;
+
+    font-weight: 650;
+}
+
+.tomato-map-legend {
+
+    margin-top: 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 17px;
+}
+
+.tomato-map-legend > div {
+
+    color: var(--theme-text-secondary);
+
+    font-size: 11px;
+}
+
+.tomato-map-note {
+
+    font-size: 10.5px;
+
+    color: var(--theme-text-muted);
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   PROGRESS TIMELINE
+========================================== */
+
+.tracking-section-heading {
+
+    margin-bottom: 23px;
+}
+
+.tracking-section-heading > span {
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.tracking-timeline-item {
+
+    min-height: 59px;
+}
+
+.tracking-timeline-item strong {
+
+    font-size: 13px;
+}
+
+.tracking-timeline-item > div > span {
+
+    font-size: 11px;
+}
+
+.tracking-timeline-item.complete
+.tracking-timeline-icon {
+
+    color: #16a34a;
+
+    background: #16a34a15;
+}
+
+.tracking-timeline-item.current
+.tracking-timeline-icon {
+
+    box-shadow:
+        0 0 0 4px #f9731618;
+}
+
+.tracking-detail-list dd {
+
+    font-weight: 650;
+}
+
+.tracking-estimate-note {
+
+    border-radius: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   PREMIUM OTP DIALOG
+========================================== */
+
+.delivery-otp-dialog {
+
+    width: min(
+        460px,
+        calc(100vw - 28px)
+    );
+
+    max-width: 460px;
+
+    max-height: calc(100dvh - 28px);
+
+    padding: 0;
+
+    margin: auto;
+
+    overflow: auto;
+
+    border: 1px solid var(--theme-border);
+
+    border-radius: 26px;
+
+    background: var(--theme-surface);
+
+    color: var(--theme-text);
+
+    box-shadow:
+        0 30px 100px #00000045;
+
+    overscroll-behavior: contain;
+}
+
+.delivery-otp-dialog[open] {
+
+    animation:
+        delivery-otp-dialog-enter
+        280ms cubic-bezier(
+            0.2,
+            0.8,
+            0.2,
+            1
+        ) both;
+}
+
+.delivery-otp-dialog::backdrop {
+
+    background: rgba(
+        12,
+        15,
+        23,
+        0.68
+    );
+
+    backdrop-filter: blur(6px);
+
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.delivery-otp-content {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: inherit;
+}
+
+
+/* ==========================================
+   OTP HERO SECTION
+========================================== */
+
+.delivery-otp-hero {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    text-align: center;
+
+    isolation: isolate;
+
+    padding: 26px 24px 25px;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 15% 0%,
+            #d24d6270,
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #a7192d,
+            #780d24 65%,
+            #590d20
+        );
+}
+
+.delivery-otp-hero::before,
+.delivery-otp-hero::after {
+
+    position: absolute;
+
+    z-index: -1;
+
+    content: "";
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    border: 1px solid #ffffff17;
+}
+
+.delivery-otp-hero::before {
+
+    width: 220px;
+
+    height: 220px;
+
+    top: -135px;
+
+    left: -85px;
+}
+
+.delivery-otp-hero::after {
+
+    width: 245px;
+
+    height: 245px;
+
+    bottom: -160px;
+
+    right: -105px;
+}
+
+.delivery-otp-close {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    border: 1px solid #ffffff30;
+
+    border-radius: 50%;
+
+    background: #ffffff16;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.delivery-otp-close:hover {
+
+    background: #ffffff30;
+
+    transform: rotate(8deg);
+}
+
+.delivery-otp-close:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   OTP HERO ICON
+========================================== */
+
+.delivery-otp-symbol {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 76px;
+
+    height: 76px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid #ffffff45;
+
+    border-radius: 24px;
+
+    background: #ffffff18;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 8px 23px #370b1d35,
+        inset 0 1px 0 #ffffff20;
+}
+
+.delivery-otp-symbol > span {
+
+    position: absolute;
+
+    bottom: -5px;
+
+    right: -5px;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 30px;
+
+    height: 30px;
+
+    border: 3px solid #881337;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    color: #ffffff;
+}
+
+.delivery-otp-arrived {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-bottom: 12px;
+
+    color: #ffe4e6;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.delivery-otp-arrived > span {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #86efac;
+
+    box-shadow:
+        0 0 10px #86efac70;
+}
+
+.delivery-otp-hero h2 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 28px;
+
+    font-weight: 850;
+
+    letter-spacing: -0.8px;
+
+    line-height: 1.2;
+}
+
+.delivery-otp-hero p {
+
+    margin: 9px 0 0;
+
+    color: #ffe4e6;
+
+    font-size: 12px;
+
+    font-weight: 450;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   OTP BODY
+========================================== */
+
+.delivery-otp-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+
+    padding: 25px 27px 22px;
+
+    background: var(--theme-surface);
+}
+
+.delivery-otp-description {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+.delivery-otp-lock {
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 43px;
+
+    height: 43px;
+
+    border: 1px solid #dc354520;
+
+    border-radius: 13px;
+
+    color: #dc3545;
+
+    background: #dc354511;
+}
+
+.delivery-otp-description h3 {
+
+    margin: 0 0 4px;
+
+    font-size: 15px;
+
+    font-weight: 780;
+
+    color: var(--theme-text);
+}
+
+.delivery-otp-description p {
+
+    margin: 0;
+
+    font-size: 11.5px;
+
+    color: var(--theme-text-muted);
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   DEMO DELIVERY CODE
+========================================== */
+
+.delivery-demo-code {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 16px;
+
+    text-align: center;
+
+    border: 1px dashed #be123c65;
+
+    border-radius: 15px;
+
+    background: #be123c08;
+}
+
+.delivery-demo-code > span {
+
+    color: #dc3545;
+
+    font-size: 10.5px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+.delivery-demo-code > strong {
+
+    color: var(--theme-text);
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    letter-spacing: 8px;
+
+    font-variant-numeric: tabular-nums;
+
+    margin-left: 8px;
+}
+
+.delivery-demo-code > small {
+
+    color: var(--theme-text-muted);
+
+    font-size: 10px;
+
+    font-weight: 500;
+}
+
+.delivery-code-loading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 9px 0;
+
+    font-size: 12px;
+
+    color: var(--theme-text-muted);
+}
+
+
+/* ==========================================
+   SIX DIGIT OTP INPUT
+========================================== */
+
+.delivery-otp-label {
+
+    display: block;
+
+    margin-bottom: -6px;
+
+    color: var(--theme-text);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.delivery-otp-field {
+
+    position: relative;
+
+    width: 100%;
+}
+
+.delivery-otp-boxes {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+}
+
+.delivery-otp-digit {
+
+    display: grid;
+
+    place-items: center;
+
+    min-width: 0;
+
+    height: 54px;
+
+    border: 1.5px solid var(--theme-border);
+
+    border-radius: 12px;
+
+    background: var(--theme-surface-secondary);
+
+    color: var(--theme-text-muted);
+
+    font-size: 23px;
+
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+
+    transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.delivery-otp-digit.filled {
+
+    border-color: #bc183d75;
+
+    background: #be123c09;
+
+    color: var(--theme-text);
+}
+
+.delivery-otp-field:focus-within
+.delivery-otp-digit.active {
+
+    border-color: #dc3545;
+
+    box-shadow:
+        0 0 0 3px #dc35451c;
+}
+
+.delivery-otp-field:focus-within
+.delivery-otp-boxes {
+
+    outline: 1px solid transparent;
+}
+
+.delivery-otp-input {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: transparent;
+
+    caret-color: transparent;
+
+    background: transparent;
+
+    opacity: 0;
+
+    cursor: text;
+
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   OTP ERROR
+========================================== */
+
+.delivery-otp-error {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 11px 13px;
+
+    background: #dc354513;
+
+    color: #dc3545;
+
+    border: 1px solid #dc354525;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.delivery-otp-error svg {
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   VERIFY & RECEIVE BUTTON
+========================================== */
+
+.delivery-otp-submit {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 53px;
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #b21f3c,
+        #790b1c
+    );
+
+    border: 1px solid #a7192d;
+
+    border-radius: 13px;
+
+    color: #ffffff;
+
+    font: inherit;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 21px #a7192d2b;
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        opacity 180ms ease;
+}
+
+.delivery-otp-submit:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 24px #a7192d45;
+}
+
+.delivery-otp-submit:active:not(:disabled) {
+
+    transform: scale(0.98);
+}
+
+.delivery-otp-submit:focus-visible {
+
+    outline: 3px solid #fda4af;
+
+    outline-offset: 3px;
+}
+
+.delivery-otp-submit:disabled {
+
+    opacity: 0.49;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+.delivery-otp-submit svg {
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   OTP SECURITY FOOTER
+========================================== */
+
+.delivery-otp-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    text-align: center;
+
+    font-size: 10px;
+
+    color: var(--theme-text-muted);
+
+    line-height: 1.5;
+}
+
+.delivery-otp-footer svg {
+
+    color: #16a34a;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes tracking-heading-gradient {
+
+    0%,
+    100% {
+
+        background-position: 0% 50%;
+    }
+
+    50% {
+
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes delivery-arrival-card-pulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 7px 25px #a7192d12,
+            0 0 0 0 #a7192d00;
+    }
+
+    50% {
+
+        box-shadow:
+            0 7px 30px #a7192d20,
+            0 0 0 4px #a7192d12;
+    }
+}
+
+@keyframes delivery-arrival-dot {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 #dc354550;
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 8px #dc354500;
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 #dc354500;
+    }
+}
+
+@keyframes receive-parcel-pulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 6px 16px #a7192d30;
+    }
+
+    50% {
+
+        box-shadow:
+            0 6px 25px #a7192d65,
+            0 0 0 4px #a7192d15;
+    }
+}
+
+@keyframes receive-parcel-shine {
+
+    0%,
+    15% {
+
+        left: -70%;
+    }
+
+    65%,
+    100% {
+
+        left: 145%;
+    }
+}
+
+@keyframes delivery-completed-enter {
+
+    from {
+
+        opacity: 0.6;
+
+        transform:
+            scale(0.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+@keyframes delivery-otp-dialog-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.96);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .tracking-kpi-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .tracking-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.85fr);
+
+        gap: 16px;
+    }
+
+    .tracking-kpi {
+
+        min-height: 200px;
+    }
+
+    .tomato-tracking-map-card,
+    .tracking-sidebar > .tracking-card {
+
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   SMALL TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+    .tracking-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .tomato-map-wrapper,
+    .tomato-leaflet-map {
+
+        min-height: 420px;
+    }
+
+    .tracking-sidebar {
+
+        gap: 16px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .tracking-page {
+
+        width: calc(100% - 28px);
+
+        padding-top: 18px;
+    }
+
+    .tracking-premium-heading {
+
+        margin: 19px 0 25px;
+
+        gap: 9px;
+    }
+
+    .tracking-premium-heading h1 {
+
+        font-size: 31px;
+
+        letter-spacing: -1.1px;
+    }
+
+    .tracking-premium-heading p {
+
+        font-size: 12px;
+    }
+
+    .tracking-kpi-grid {
+
+        gap: 11px;
+
+        margin-bottom: 18px;
+    }
+
+    .tracking-kpi {
+
+        min-height: 185px;
+
+        padding: 21px 10px;
+
+        border-radius: 17px;
+
+        gap: 8px;
+    }
+
+    .tracking-kpi .tracking-kpi-icon {
+
+        width: 43px;
+
+        height: 43px;
+
+        border-radius: 13px;
+    }
+
+    .tracking-kpi .tracking-kpi-icon svg {
+
+        width: 21px;
+
+        height: 21px;
+    }
+
+    .tracking-kpi > .tracking-kpi-label {
+
+        font-size: 11px;
+    }
+
+    .tracking-kpi > .tracking-kpi-value {
+
+        font-size: 23px;
+    }
+
+    .tracking-kpi > small {
+
+        font-size: 9.5px;
+    }
+
+    .tracking-kpi .tracking-kpi-live {
+
+        top: 8px;
+
+        right: 8px;
+
+        font-size: 8px;
+    }
+
+    .receive-parcel-button {
+
+        padding: 10px 8px;
+
+        font-size: 11px;
+
+        gap: 5px;
+
+        min-height: 43px;
+    }
+
+    .receive-parcel-button svg {
+
+        width: 13px;
+    }
+
+    .arrival-indicator {
+
+        font-size: 10px !important;
+    }
+
+    .tracking-kpi.delivery-complete
+    .tracking-kpi-value {
+
+        font-size: 26px;
+    }
+
+    .tracking-picker-card,
+    .tomato-tracking-map-card,
+    .tracking-sidebar > .tracking-card {
+
+        padding: 16px;
+    }
+
+    .tomato-map-wrapper,
+    .tomato-leaflet-map {
+
+        min-height: 340px;
+    }
+
+    .delivery-otp-body {
+
+        padding: 21px 19px 19px;
+    }
+
+    .delivery-otp-hero {
+
+        padding: 22px 18px;
+    }
+
+    .delivery-otp-hero h2 {
+
+        font-size: 25px;
+    }
+
+    .delivery-otp-symbol {
+
+        width: 64px;
+
+        height: 64px;
+    }
+
+    .delivery-otp-boxes {
+
+        gap: 6px;
+    }
+
+    .delivery-otp-digit {
+
+        height: 49px;
+
+        font-size: 21px;
+    }
+
+    .delivery-demo-code > strong {
+
+        font-size: 29px;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBLE REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tracking-premium-heading h1,
+
+    .tracking-kpi.arrival-action,
+
+    .arrival-indicator > span,
+
+    .receive-parcel-button,
+
+    .receive-parcel-button::after,
+
+    .tracking-kpi.delivery-complete,
+
+    .delivery-otp-dialog[open] {
+
+        animation: none !important;
+    }
+
+    .tracking-kpi,
+
+    .receive-parcel-button,
+
+    .delivery-otp-submit {
+
+        transition: none !important;
+    }
+}

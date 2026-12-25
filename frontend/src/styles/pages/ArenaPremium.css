@@ -1,0 +1,1034 @@
+/* =====================================================
+   TOMATO LIVE - PREMIUM DAILY CHALLENGES
+===================================================== */
+
+.qa-page {
+
+    --arena-green: #059669;
+
+    --arena-purple: #7c3aed;
+
+    --arena-gold: #b77908;
+
+    --arena-red: #dc2626;
+
+    --arena-surface: #ffffff;
+
+    --arena-panel: #f6f7fb;
+
+    --arena-border: #e2e5ed;
+
+    --arena-shadow:
+
+        0 10px 35px rgba(31, 41, 55, 0.07);
+
+    max-width: 1360px;
+
+    padding: 35px 26px 60px;
+}
+
+
+/* =====================================================
+   DARK THEME
+===================================================== */
+
+html[data-theme="dark"] .qa-page {
+
+    --arena-green: #4ade80;
+
+    --arena-purple: #b49aff;
+
+    --arena-gold: #fbbf24;
+
+    --arena-red: #fb7185;
+
+    --arena-surface: #151824;
+
+    --arena-panel: #1c2030;
+
+    --arena-border: #2d3243;
+
+    --arena-shadow:
+
+        0 12px 35px rgba(0, 0, 0, 0.20);
+}
+
+
+/* =====================================================
+   ANIMATED HEADING
+===================================================== */
+
+html[data-theme] .qa-page .qa-header {
+
+    margin-bottom: 35px;
+}
+
+
+html[data-theme] .qa-page .qa-header h1 {
+
+    font-size: clamp(32px, 5vw, 54px);
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+
+    background-image: linear-gradient(
+
+        110deg,
+
+        #8b5cf6,
+
+        #ec4899,
+
+        #f43f5e,
+
+        #f59e0b,
+
+        #8b5cf6
+
+    ) !important;
+
+    background-size: 300% auto !important;
+
+    animation:
+
+        arena-premium-heading
+
+        8s linear infinite;
+}
+
+
+@keyframes arena-premium-heading {
+
+    0% {
+
+        background-position: 0% center;
+    }
+
+    100% {
+
+        background-position: 300% center;
+    }
+}
+
+
+.qa-page .qa-header h1::after {
+
+    width: 125px;
+
+    height: 3px;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        #a855f7,
+
+        #ec4899,
+
+        transparent
+
+    );
+}
+
+
+/* =====================================================
+   REFRESH BUTTON
+===================================================== */
+
+.qa-page .qa-refresh {
+
+    padding: 13px 18px;
+
+    border-radius: 12px;
+
+    background: var(--arena-panel);
+
+    border: 1px solid var(--arena-border);
+
+    color: var(--arena-purple);
+
+    font-weight: 700;
+}
+
+
+.qa-page .qa-refresh:hover:not(:disabled) {
+
+    border-color: var(--arena-purple);
+
+    box-shadow:
+
+        0 5px 18px rgba(139, 92, 246, 0.10);
+}
+
+
+/* =====================================================
+   KPI COLOURS
+===================================================== */
+
+.qa-page .qa-kpi.green {
+
+    --qa-accent: var(--arena-green);
+}
+
+
+.qa-page .qa-kpi.purple {
+
+    --qa-accent: var(--arena-purple);
+}
+
+
+.qa-page .qa-kpi.gold {
+
+    --qa-accent: var(--arena-gold);
+}
+
+
+/* =====================================================
+   PREMIUM KPI GRID
+===================================================== */
+
+.qa-page .qa-summary {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 19px;
+
+    margin-bottom: 30px;
+}
+
+
+html[data-theme] .qa-page .qa-kpi {
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    min-height: 205px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: left;
+
+    padding: 25px 27px;
+
+    gap: 13px;
+
+    border-radius: 23px;
+
+    border: 1px solid transparent;
+
+    background:
+
+        linear-gradient(
+
+            var(--arena-surface),
+
+            var(--arena-surface)
+
+        ) padding-box,
+
+        conic-gradient(
+
+            from var(--qa-ring-angle),
+
+            var(--arena-border),
+
+            var(--qa-accent),
+
+            var(--arena-border),
+
+            var(--arena-border),
+
+            var(--qa-accent),
+
+            var(--arena-border)
+
+        ) border-box;
+
+    box-shadow: var(--arena-shadow);
+}
+
+
+/* =====================================================
+   KPI ACCENT AND GLOW
+===================================================== */
+
+.qa-page .qa-kpi::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 20%;
+
+    right: 20%;
+
+    height: 3px;
+
+    border-radius: 0 0 8px 8px;
+
+    background: var(--qa-accent);
+}
+
+
+.qa-page .qa-kpi::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    right: -35px;
+
+    top: -55px;
+
+    width: 145px;
+
+    height: 145px;
+
+    border-radius: 50%;
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--qa-accent) 8%,
+
+        transparent
+
+    );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   KPI ICONS AND VALUES
+===================================================== */
+
+.qa-page .qa-kpi-icon {
+
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 17px;
+
+    color: var(--qa-accent);
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--qa-accent) 12%,
+
+        var(--arena-surface)
+
+    );
+}
+
+
+.qa-page .qa-kpi h2 {
+
+    margin-top: 3px;
+
+    color: var(--qa-muted);
+
+    font-size: 13px;
+
+    font-weight: 650;
+}
+
+
+html[data-theme] .qa-page .qa-kpi > strong {
+
+    font-size: clamp(24px, 3vw, 36px);
+
+    font-weight: 850;
+
+    line-height: 1.2;
+
+    letter-spacing: -1px;
+
+    color: var(--qa-accent);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.qa-page .qa-kpi:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+
+        0 12px 30px
+
+        color-mix(
+
+            in srgb,
+
+            var(--qa-accent) 11%,
+
+            transparent
+
+        );
+}
+
+
+/* =====================================================
+   DIFFICULTY COLOURS
+===================================================== */
+
+.qa-page .qa-easy {
+
+    --qa-level-accent: var(--arena-green);
+}
+
+
+.qa-page .qa-medium {
+
+    --qa-level-accent: var(--arena-gold);
+}
+
+
+.qa-page .qa-hard {
+
+    --qa-level-accent: var(--arena-red);
+}
+
+
+/* =====================================================
+   PREMIUM DIFFICULTY CARDS
+===================================================== */
+
+.qa-page .qa-level-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+
+html[data-theme] .qa-page .qa-level {
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 375px;
+
+    padding: 24px;
+
+    gap: 15px;
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--qa-level-accent) 24%,
+
+        var(--arena-border)
+
+    );
+
+    border-radius: 24px;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 0% 0%,
+
+            color-mix(
+
+                in srgb,
+
+                var(--qa-level-accent) 10%,
+
+                transparent
+
+            ),
+
+            transparent 55%
+
+        ),
+
+        var(--arena-surface);
+
+    box-shadow: var(--arena-shadow);
+
+    animation: qa-enter 0.5s ease both;
+
+    transition:
+
+        transform 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease;
+}
+
+
+.qa-page .qa-level::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 15%;
+
+    right: 15%;
+
+    height: 3px;
+
+    background: var(--qa-level-accent);
+
+    border-radius: 0 0 8px 8px;
+}
+
+
+.qa-page .qa-level:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--qa-level-accent);
+
+    box-shadow:
+
+        0 12px 35px
+
+        color-mix(
+
+            in srgb,
+
+            var(--qa-level-accent) 12%,
+
+            transparent
+
+        );
+}
+
+
+/* =====================================================
+   DIFFICULTY ICON
+===================================================== */
+
+.qa-page .qa-level-icon {
+
+    width: 61px;
+
+    height: 61px;
+
+    border-radius: 18px;
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--qa-level-accent) 18%,
+
+        transparent
+
+    );
+
+    color: var(--qa-level-accent);
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--qa-level-accent) 12%,
+
+        var(--arena-surface)
+
+    );
+
+    transition: transform 250ms ease;
+}
+
+
+.qa-page .qa-level:hover .qa-level-icon {
+
+    transform: scale(1.08);
+}
+
+
+/* =====================================================
+   DIFFICULTY HEADINGS
+===================================================== */
+
+.qa-page .qa-level h2 {
+
+    margin: 6px 0 0;
+
+    color: var(--qa-level-accent);
+
+    font-size: 29px;
+
+    font-weight: 850;
+
+    letter-spacing: -0.8px;
+}
+
+
+.qa-page .qa-level > p {
+
+    color: var(--qa-muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   QUIZ STATUS BADGES
+===================================================== */
+
+.qa-page .qa-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    font-weight: 750;
+}
+
+
+.qa-page .qa-status::before {
+
+    content: "";
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+
+.qa-page .qa-status-available {
+
+    color: var(--arena-green);
+
+    background: rgba(34, 197, 94, 0.09);
+
+    border: 1px solid rgba(34, 197, 94, 0.16);
+}
+
+
+.qa-page .qa-status-submitted {
+
+    color: var(--arena-green);
+
+    background: rgba(34, 197, 94, 0.12);
+
+    border: 1px solid rgba(34, 197, 94, 0.20);
+}
+
+
+.qa-page .qa-status-open {
+
+    color: var(--arena-gold);
+
+    background: rgba(245, 158, 11, 0.10);
+
+    border: 1px solid rgba(245, 158, 11, 0.20);
+}
+
+
+.qa-page .qa-status-expired {
+
+    color: var(--arena-red);
+
+    background: rgba(244, 63, 94, 0.10);
+
+    border: 1px solid rgba(244, 63, 94, 0.20);
+}
+
+
+/* =====================================================
+   QUESTIONS, DURATION AND REWARD
+===================================================== */
+
+.qa-page .qa-level-stats {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    padding: 16px 8px;
+
+    gap: 6px;
+
+    border: 1px solid var(--arena-border);
+
+    border-radius: 15px;
+
+    background: var(--arena-panel);
+}
+
+
+.qa-page .qa-level-stats > div {
+
+    min-width: 0;
+
+    gap: 8px;
+}
+
+
+.qa-page .qa-level-stats > div + div {
+
+    border-left: 1px solid var(--arena-border);
+}
+
+
+.qa-page .qa-level-stats strong {
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    color: var(--qa-text);
+}
+
+
+.qa-page .qa-level-stats span {
+
+    font-size: 11px;
+
+    font-weight: 550;
+
+    color: var(--qa-muted);
+}
+
+
+/* Reward amount */
+
+.qa-page .qa-level-stats > div:last-child strong {
+
+    color: var(--qa-level-accent);
+}
+
+
+/* =====================================================
+   LEVEL ACTION BUTTON
+===================================================== */
+
+.qa-page .qa-level-button {
+
+    min-height: 49px;
+
+    padding: 13px 16px;
+
+    border-radius: 13px;
+
+    color: var(--qa-level-accent);
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--qa-level-accent) 28%,
+
+        transparent
+
+    );
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--qa-level-accent) 10%,
+
+        var(--arena-surface)
+
+    );
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+    transition:
+
+        background 220ms ease,
+
+        box-shadow 220ms ease,
+
+        transform 220ms ease;
+}
+
+
+.qa-page .qa-level-button:hover:not(:disabled) {
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--qa-level-accent) 18%,
+
+        var(--arena-surface)
+
+    );
+
+    box-shadow:
+
+        0 6px 20px
+
+        color-mix(
+
+            in srgb,
+
+            var(--qa-level-accent) 9%,
+
+            transparent
+
+        );
+
+    transform: translateY(-2px);
+}
+
+
+.qa-page .qa-level-button:hover:not(:disabled) svg {
+
+    transform: translateX(3px);
+}
+
+
+.qa-page .qa-level-button svg {
+
+    transition: transform 220ms ease;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   QUIZ RULE
+===================================================== */
+
+.qa-page .qa-rule {
+
+    margin-top: 25px;
+
+    color: var(--qa-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   QUIZ POPUP REFINEMENT
+===================================================== */
+
+html[data-theme] .qa-page .qa-dialog {
+
+    border-radius: 23px;
+
+    border-color: var(--arena-border);
+
+    box-shadow:
+
+        0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+
+.qa-page .qa-dialog::backdrop {
+
+    background: rgba(5, 7, 15, 0.75);
+
+    backdrop-filter: blur(7px);
+}
+
+
+.qa-page .qa-dialog-header {
+
+    padding: 19px 23px;
+}
+
+
+.qa-page .qa-dialog-header h2 {
+
+    font-weight: 800;
+
+    color: var(--arena-purple);
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .qa-page {
+
+        padding: 28px 20px 45px;
+    }
+
+
+    html[data-theme] .qa-page .qa-kpi {
+
+        min-height: 185px;
+
+        padding: 20px;
+    }
+
+
+    html[data-theme] .qa-page .qa-level {
+
+        padding: 20px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .qa-page {
+
+        padding: 23px 14px 40px;
+    }
+
+
+    html[data-theme] .qa-page .qa-header h1 {
+
+        font-size: 36px;
+    }
+
+
+    .qa-page .qa-summary {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+
+    .qa-page .qa-summary > .qa-kpi:last-child {
+
+        grid-column: 1 / -1;
+    }
+
+
+    html[data-theme] .qa-page .qa-kpi {
+
+        min-height: 160px;
+
+        padding: 18px;
+
+        gap: 10px;
+    }
+
+
+    html[data-theme] .qa-page .qa-kpi > strong {
+
+        font-size: 25px;
+    }
+
+
+    .qa-page .qa-level-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+
+
+    html[data-theme] .qa-page .qa-level {
+
+        min-height: 325px;
+
+        padding: 21px;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .qa-page .qa-summary {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.qa-page button:focus-visible {
+
+    outline: 2px solid var(--arena-purple);
+
+    outline-offset: 3px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    html[data-theme] .qa-page .qa-header h1,
+
+    .qa-page .qa-kpi,
+
+    .qa-page .qa-level,
+
+    .qa-page .qa-kpi-icon {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

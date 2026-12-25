@@ -1,0 +1,877 @@
+/* ==========================================
+   NAVBAR THEME
+========================================== */
+
+.tomato-site-header.tn-header {
+    --tn-background: rgba(255, 255, 255, 0.96);
+    --tn-surface: #ffffff;
+    --tn-input: #f5f6fa;
+
+    --tn-text: #222536;
+    --tn-muted: #74798b;
+
+    --tn-border: #e2e5ec;
+    --tn-accent: #7654cc;
+    --tn-green: #07845d;
+    --tn-danger: #d43e50;
+    --tn-theme-icon: #7654cc;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    width: 100%;
+
+    overflow: visible;
+
+    background: var(--tn-background);
+
+    border-bottom: 1px solid var(--tn-border);
+
+    backdrop-filter: blur(18px);
+}
+
+
+/* ==========================================
+   DARK THEME
+========================================== */
+
+html[data-theme="dark"]
+.tomato-site-header.tn-header,
+
+.dark
+.tomato-site-header.tn-header {
+    --tn-background: rgba(24, 26, 32, 0.96);
+    --tn-surface: #1c1f28;
+    --tn-input: #242731;
+
+    --tn-text: #f2f3f7;
+    --tn-muted: #a9adbd;
+
+    --tn-border: #343744;
+    --tn-accent: #b7a0ff;
+    --tn-green: #62d9ac;
+    --tn-danger: #fb8594;
+    --tn-theme-icon: #f1c76b;
+
+    background: var(--tn-background);
+
+    border-color: var(--tn-border);
+}
+
+
+/* ==========================================
+   NAVBAR LAYOUT
+========================================== */
+
+.tn-header-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    width: 100%;
+
+    max-width: 1700px;
+
+    min-height: 73px;
+
+    margin: auto;
+
+    padding: 10px 26px;
+
+    box-sizing: border-box;
+
+    overflow: visible;
+}
+
+
+/* ==========================================
+   BRAND
+========================================== */
+
+.tn-header .tomato-brand {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--tn-text);
+
+    text-decoration: none;
+
+    flex-shrink: 0;
+}
+
+.tn-header .tomato-brand-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-basis: 45px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #ff625b,
+        #d92e44
+    );
+
+    color: white;
+
+    box-shadow:
+        0 5px 16px rgba(239, 68, 68, 0.16);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tn-header .tomato-brand:hover
+.tomato-brand-symbol {
+    transform: rotate(-7deg) scale(1.05);
+
+    box-shadow:
+        0 7px 20px rgba(239, 68, 68, 0.25);
+}
+
+.tn-header .tomato-brand-name {
+    color: var(--tn-text);
+
+    font-size: 25px;
+
+    font-weight: 850;
+
+    letter-spacing: -1.1px;
+}
+
+.tn-header .tomato-brand-name > span {
+    color: #ef6962;
+
+    font-size: 15px;
+
+    margin-left: 4px;
+}
+
+
+/* ==========================================
+   HEADER ACTIONS
+========================================== */
+
+.tn-header-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 11px;
+
+    min-width: 0;
+}
+
+
+/* ==========================================
+   ICON BUTTONS
+========================================== */
+
+.tn-icon-button {
+    display: grid;
+
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: var(--tn-input);
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 12px;
+
+    color: var(--tn-muted);
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.tn-icon-button:hover {
+    color: var(--tn-accent);
+
+    border-color: var(--tn-accent);
+
+    transform: translateY(-2px);
+}
+
+.tn-theme-button {
+    color: var(--tn-theme-icon);
+}
+
+.tn-theme-button:hover svg {
+    animation: tn-theme-spin 0.5s ease;
+}
+
+@keyframes tn-theme-spin {
+    from {
+        transform: rotate(-25deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+/* ==========================================
+   EXISTING NOTIFICATION COMPONENT
+========================================== */
+
+.tn-header .notification-trigger {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   PROFILE DROPDOWN
+========================================== */
+
+.tn-account-dropdown {
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+.tn-account-trigger {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+
+    padding: 5px 10px 5px 5px;
+
+    background: var(--tn-input);
+
+    color: var(--tn-text);
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.tn-account-trigger:hover,
+.tn-account-trigger.tn-account-open {
+    border-color: var(--tn-accent);
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.07);
+}
+
+
+/* ==========================================
+   PROFILE AVATAR
+========================================== */
+
+.tn-avatar,
+.tn-guest-avatar {
+    display: grid;
+
+    place-items: center;
+
+    width: 37px;
+    height: 37px;
+
+    flex: 0 0 37px;
+
+    overflow: hidden;
+
+    border-radius: 11px;
+
+    background: rgba(16, 185, 129, 0.13);
+
+    color: var(--tn-green);
+
+    font-size: 13px;
+
+    font-weight: 750;
+}
+
+.tn-avatar img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.tn-guest-avatar {
+    color: var(--tn-accent);
+
+    background: rgba(139, 92, 246, 0.11);
+}
+
+.tn-avatar-large {
+    width: 51px;
+    height: 51px;
+
+    flex-basis: 51px;
+
+    font-size: 19px;
+
+    border-radius: 14px;
+}
+
+.tn-trigger-details {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.tn-trigger-details strong {
+    max-width: 135px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.tn-trigger-details > span {
+    color: var(--tn-muted);
+
+    font-size: 10px;
+}
+
+.tn-dropdown-chevron {
+    color: var(--tn-muted);
+
+    flex-shrink: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.tn-account-open .tn-dropdown-chevron {
+    transform: rotate(180deg);
+
+    color: var(--tn-accent);
+}
+
+
+/* ==========================================
+   DROPDOWN PANEL
+========================================== */
+
+.tn-dropdown-panel {
+    position: absolute;
+
+    top: calc(100% + 13px);
+
+    right: 0;
+
+    z-index: 110;
+
+    width: 300px;
+
+    max-width: calc(100vw - 24px);
+
+    max-height: calc(100dvh - 100px);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+
+    background: var(--tn-surface);
+
+    border: 1px solid var(--tn-border);
+    border-radius: 17px;
+
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.16);
+
+    transform-origin: top right;
+
+    animation: tn-dropdown-enter 0.22s ease both;
+}
+
+@keyframes tn-dropdown-enter {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-7px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ==========================================
+   DROPDOWN PROFILE SUMMARY
+========================================== */
+
+.tn-dropdown-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 8px 13px;
+}
+
+.tn-dropdown-identity {
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.tn-dropdown-identity strong {
+    color: var(--tn-text);
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.tn-dropdown-identity > span {
+    color: var(--tn-muted);
+
+    font-size: 11px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.tn-role-badge {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    width: fit-content;
+
+    padding: 4px 8px;
+
+    color: var(--tn-accent);
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    font-weight: 650;
+}
+
+
+/* ==========================================
+   DROPDOWN MENU LINKS
+========================================== */
+
+.tn-menu-links {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.tn-menu-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    width: 100%;
+
+    min-height: 45px;
+
+    padding: 7px 9px;
+
+    box-sizing: border-box;
+
+    border: 1px solid transparent;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: var(--tn-text);
+
+    text-align: left;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tn-menu-icon {
+    display: grid;
+
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex: 0 0 32px;
+
+    border-radius: 8px;
+
+    background: rgba(139, 92, 246, 0.085);
+
+    color: var(--tn-accent);
+}
+
+.tn-menu-label {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.tn-menu-arrow {
+    color: var(--tn-muted);
+
+    opacity: 0.5;
+
+    transition: transform 0.2s ease;
+}
+
+.tn-menu-item:hover,
+.tn-menu-item.tn-menu-active {
+    background: rgba(139, 92, 246, 0.095);
+
+    border-color: rgba(139, 92, 246, 0.12);
+
+    color: var(--tn-accent);
+}
+
+.tn-menu-item:hover .tn-menu-arrow {
+    opacity: 1;
+
+    transform: translateX(3px);
+}
+
+.tn-menu-divider {
+    height: 1px;
+
+    background: var(--tn-border);
+
+    margin: 8px 2px;
+}
+
+
+/* ==========================================
+   STAFF PROFILE INFORMATION
+========================================== */
+
+.tn-staff-profile {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 11px;
+
+    margin: 3px 6px 7px;
+
+    padding: 13px;
+
+    background: var(--tn-input);
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 10px;
+}
+
+.tn-staff-profile > div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.tn-staff-profile > div > span {
+    color: var(--tn-muted);
+
+    font-size: 10px;
+}
+
+.tn-staff-profile strong {
+    color: var(--tn-text);
+
+    font-size: 12px;
+
+    word-break: break-word;
+}
+
+.tn-staff-profile .tn-account-id {
+    font-size: 10px;
+
+    color: var(--tn-accent);
+
+    overflow-wrap: anywhere;
+}
+
+.tn-profile-chevron-open {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+.tn-logout-button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 13px 14px;
+
+    background: rgba(239, 68, 68, 0.06);
+
+    color: var(--tn-danger);
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    text-align: left;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.tn-logout-button:hover {
+    background: rgba(239, 68, 68, 0.12);
+
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.tn-header button:focus-visible,
+.tn-header a:focus-visible {
+    outline: 2px solid var(--tn-accent);
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .tn-header-inner {
+        min-height: 66px;
+
+        padding: 9px 14px;
+
+        gap: 10px;
+    }
+
+    .tn-header-actions {
+        gap: 7px;
+    }
+
+    .tn-trigger-details {
+        display: none;
+    }
+
+    .tn-account-trigger {
+        gap: 4px;
+
+        min-height: 42px;
+
+        padding: 4px 6px;
+    }
+
+    .tn-icon-button,
+    .tn-header .notification-trigger {
+        width: 40px;
+
+        height: 40px;
+
+        border-radius: 10px;
+    }
+
+    .tn-avatar,
+    .tn-guest-avatar {
+        width: 32px;
+
+        height: 32px;
+
+        flex-basis: 32px;
+
+        border-radius: 9px;
+    }
+
+    .tn-avatar-large {
+        width: 48px;
+
+        height: 48px;
+
+        flex-basis: 48px;
+    }
+
+    .tn-header .tomato-brand-symbol {
+        width: 39px;
+
+        height: 39px;
+
+        flex-basis: 39px;
+
+        border-radius: 11px;
+    }
+
+    .tn-header .tomato-brand-name {
+        font-size: 20px;
+    }
+
+    .tn-header .tomato-brand-name > span {
+        font-size: 12px;
+    }
+
+    .tn-dropdown-panel {
+        width: 290px;
+
+        top: calc(100% + 12px);
+    }
+}
+
+@media (max-width: 360px) {
+
+    .tn-header-inner {
+        padding: 8px;
+    }
+
+    .tn-header-actions {
+        gap: 5px;
+    }
+
+    .tn-header .tomato-brand {
+        gap: 6px;
+    }
+
+    .tn-header .tomato-brand-name {
+        font-size: 17px;
+    }
+
+    .tn-header .tomato-brand-symbol {
+        width: 34px;
+
+        height: 34px;
+
+        flex-basis: 34px;
+    }
+
+    .tn-icon-button,
+    .tn-header .notification-trigger {
+        width: 35px;
+
+        height: 35px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tn-header *,
+    .tn-header *::before,
+    .tn-header *::after {
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

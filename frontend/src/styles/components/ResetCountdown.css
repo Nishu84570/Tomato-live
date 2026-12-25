@@ -1,0 +1,190 @@
+/* =====================================================
+   LIVE RESET COUNTDOWN
+===================================================== */
+
+.reward-reset-countdown {
+
+    display: inline-flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   COUNTDOWN LABEL
+===================================================== */
+
+.reset-countdown-label {
+
+    font-size: 12px;
+
+    font-weight: 550;
+
+    color: inherit;
+
+    opacity: 0.85;
+}
+
+
+/* =====================================================
+   COUNTDOWN VALUE
+===================================================== */
+
+.reset-countdown-value {
+
+    color: inherit;
+
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+    font-feature-settings: "tnum";
+
+    letter-spacing: 0.6px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   DAILY CHALLENGE KPI
+===================================================== */
+
+.qa-page .qa-kpi .reward-reset-countdown {
+
+    font-size: clamp(24px, 3vw, 38px);
+
+    color: var(--qa-accent);
+}
+
+
+/* =====================================================
+   WALLET REWARD COUNTDOWN
+===================================================== */
+
+.wallet-v2 .wallet-reset-note {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 3px 0 0;
+}
+
+
+.wallet-v2 .reward-reset-countdown {
+
+    padding: 7px 12px;
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--wv2-accent) 17%,
+
+        transparent
+
+    );
+
+    border-radius: 9px;
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--wv2-accent) 6%,
+
+        transparent
+
+    );
+
+    color: var(--wv2-accent);
+
+    font-size: 12px;
+}
+
+
+.wallet-v2 .reset-countdown-value {
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   FINAL FIVE MINUTES
+===================================================== */
+
+.reward-reset-countdown.reset-urgent
+.reset-countdown-value {
+
+    color: #dc2626;
+
+    animation: reset-countdown-pulse
+
+        1.2s ease-in-out infinite;
+}
+
+
+html[data-theme="dark"]
+.reward-reset-countdown.reset-urgent
+.reset-countdown-value {
+
+    color: #fb7185;
+}
+
+
+@keyframes reset-countdown-pulse {
+
+    0%,
+
+    100% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        opacity: 0.55;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .qa-page .qa-kpi .reward-reset-countdown {
+
+        font-size: 24px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reward-reset-countdown.reset-urgent
+    .reset-countdown-value {
+
+        animation: none;
+    }
+}

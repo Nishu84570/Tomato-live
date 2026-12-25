@@ -1,0 +1,722 @@
+/* =====================================================
+   TOMATO LIVE - PREMIUM NAVIGATION
+===================================================== */
+
+.tomato-site-header.tn-header {
+
+    --premium-purple: #7c3aed;
+
+    --premium-blue: #2563eb;
+
+    --premium-green: #059669;
+
+    --premium-teal: #0d9488;
+
+    --premium-gold: #b77908;
+
+    --premium-orange: #ea580c;
+
+    --premium-menu-hover: rgba(100, 116, 139, 0.07);
+
+    --premium-support-text: #6d28d9;
+
+    --premium-support-background: rgba(124, 58, 237, 0.07);
+
+    --premium-support-border: rgba(124, 58, 237, 0.20);
+}
+
+
+/* =====================================================
+   DARK THEME
+===================================================== */
+
+html[data-theme="dark"] .tomato-site-header.tn-header,
+
+.dark .tomato-site-header.tn-header {
+
+    --premium-purple: #bba5ff;
+
+    --premium-blue: #60a5fa;
+
+    --premium-green: #4ade80;
+
+    --premium-teal: #2dd4bf;
+
+    --premium-gold: #fbbf24;
+
+    --premium-orange: #fb923c;
+
+    --premium-menu-hover: rgba(148, 163, 184, 0.07);
+
+    --premium-support-text: #c4b5fd;
+
+    --premium-support-background: rgba(139, 92, 246, 0.10);
+
+    --premium-support-border: rgba(167, 139, 250, 0.25);
+}
+
+
+/* =====================================================
+   PREMIUM DROPDOWN PANEL
+===================================================== */
+
+html[data-theme] .tn-header .tn-dropdown-panel {
+
+    width: 320px;
+
+    padding: 12px;
+
+    border: 1px solid var(--tn-border);
+
+    border-radius: 20px;
+
+    background: var(--tn-surface);
+
+    box-shadow:
+
+        0 24px 65px rgba(0, 0, 0, 0.17),
+
+        0 4px 12px rgba(0, 0, 0, 0.05);
+
+    scrollbar-width: thin;
+}
+
+
+html[data-theme="dark"] .tn-header .tn-dropdown-panel {
+
+    box-shadow:
+
+        0 24px 65px rgba(0, 0, 0, 0.45),
+
+        0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+
+/* =====================================================
+   PROFILE SUMMARY
+===================================================== */
+
+.tn-header .tn-dropdown-profile {
+
+    padding: 13px 10px 16px;
+
+    gap: 13px;
+}
+
+
+.tn-header .tn-dropdown-identity strong {
+
+    font-size: 15px;
+
+    font-weight: 750;
+}
+
+
+.tn-header .tn-dropdown-identity > span {
+
+    font-size: 11px;
+}
+
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-role-badge {
+
+    color: var(--premium-purple);
+
+    background: rgba(139, 92, 246, 0.10);
+
+    border: 1px solid rgba(139, 92, 246, 0.15);
+
+    padding: 5px 8px;
+
+    border-radius: 7px;
+}
+
+
+/* =====================================================
+   INDEPENDENT MENU COLOURS
+===================================================== */
+
+.tn-header .tn-menu-item {
+
+    --menu-accent: var(--premium-purple);
+
+    --menu-rgb: 139, 92, 246;
+}
+
+
+.tn-header .tn-tone-purple {
+
+    --menu-accent: var(--premium-purple);
+
+    --menu-rgb: 139, 92, 246;
+}
+
+
+.tn-header .tn-tone-blue {
+
+    --menu-accent: var(--premium-blue);
+
+    --menu-rgb: 59, 130, 246;
+}
+
+
+.tn-header .tn-tone-green {
+
+    --menu-accent: var(--premium-green);
+
+    --menu-rgb: 34, 197, 94;
+}
+
+
+.tn-header .tn-tone-teal {
+
+    --menu-accent: var(--premium-teal);
+
+    --menu-rgb: 20, 184, 166;
+}
+
+
+.tn-header .tn-tone-gold {
+
+    --menu-accent: var(--premium-gold);
+
+    --menu-rgb: 245, 158, 11;
+}
+
+
+.tn-header .tn-tone-orange {
+
+    --menu-accent: var(--premium-orange);
+
+    --menu-rgb: 249, 115, 22;
+}
+
+
+/* =====================================================
+   MENU ITEM LAYOUT
+===================================================== */
+
+.tn-header .tn-dropdown-panel .tn-menu-links {
+
+    gap: 5px;
+}
+
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 53px;
+
+    padding: 8px 10px;
+
+    border: 1px solid transparent;
+
+    border-radius: 13px;
+
+    background: transparent;
+
+    color: var(--tn-text);
+
+    text-decoration: none;
+
+    transition:
+
+        background 200ms ease,
+
+        color 200ms ease,
+
+        border-color 200ms ease,
+
+        transform 200ms ease;
+}
+
+
+/* =====================================================
+   PREMIUM COLOURED ICONS
+
+   Higher specificity overrides FoodTheme.css
+   without modifying the global food theme.
+===================================================== */
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 36px;
+
+    height: 36px;
+
+    flex: 0 0 36px;
+
+    border: 1px solid rgba(var(--menu-rgb), 0.12);
+
+    border-radius: 11px;
+
+    color: var(--menu-accent);
+
+    background: rgba(var(--menu-rgb), 0.095);
+
+    transition:
+
+        transform 200ms ease,
+
+        background 200ms ease,
+
+        border-color 200ms ease;
+}
+
+
+.tn-header .tn-menu-label {
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    line-height: 1.4;
+}
+
+
+.tn-header .tn-menu-arrow {
+
+    color: var(--tn-muted);
+
+    opacity: 0.55;
+}
+
+
+/* =====================================================
+   HOVER STATE
+===================================================== */
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-item:hover {
+
+    background: var(--premium-menu-hover);
+
+    border-color: rgba(var(--menu-rgb), 0.12);
+
+    color: var(--tn-text);
+}
+
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-item:hover .tn-menu-icon {
+
+    background: rgba(var(--menu-rgb), 0.16);
+
+    border-color: rgba(var(--menu-rgb), 0.22);
+
+    transform: scale(1.07);
+}
+
+
+.tn-header .tn-menu-item:hover .tn-menu-arrow {
+
+    color: var(--menu-accent);
+
+    opacity: 1;
+
+    transform: translateX(3px);
+}
+
+
+/* =====================================================
+   ACTIVE MENU ITEM
+===================================================== */
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-item.tn-menu-active {
+
+    color: var(--menu-accent);
+
+    background: rgba(var(--menu-rgb), 0.08);
+
+    border-color: rgba(var(--menu-rgb), 0.19);
+}
+
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-active .tn-menu-icon {
+
+    background: rgba(var(--menu-rgb), 0.17);
+
+    border-color: rgba(var(--menu-rgb), 0.25);
+}
+
+
+.tn-header .tn-menu-active .tn-menu-arrow {
+
+    color: var(--menu-accent);
+
+    opacity: 1;
+}
+
+
+/* =====================================================
+   ACCOUNT TRIGGER
+===================================================== */
+
+html[data-theme] .tn-header .tn-account-trigger:hover,
+
+html[data-theme] .tn-header .tn-account-trigger.tn-account-open {
+
+    border-color: rgba(139, 92, 246, 0.45);
+
+    box-shadow:
+
+        0 0 0 3px rgba(139, 92, 246, 0.07);
+}
+
+
+html[data-theme] .tn-header
+.tn-account-open .tn-dropdown-chevron {
+
+    color: var(--premium-purple);
+}
+
+
+/* =====================================================
+   AI SUPPORT BUTTON
+===================================================== */
+
+html[data-theme] .tn-header .tn-ai-support {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    height: 44px;
+
+    min-width: 44px;
+
+    padding: 0 15px;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--premium-support-border);
+
+    border-radius: 12px;
+
+    background: var(--premium-support-background);
+
+    color: var(--premium-support-text);
+
+    text-decoration: none;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition:
+
+        background 250ms ease,
+
+        color 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        transform 250ms ease;
+}
+
+
+.tn-header .tn-ai-support-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: inherit;
+}
+
+
+.tn-header .tn-ai-support-label {
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.1px;
+}
+
+
+/* =====================================================
+   AI SUPPORT HOVER
+===================================================== */
+
+html[data-theme] .tn-header .tn-ai-support:hover {
+
+    color: var(--premium-purple);
+
+    background: rgba(139, 92, 246, 0.14);
+
+    border-color: rgba(139, 92, 246, 0.45);
+
+    box-shadow:
+
+        0 5px 18px rgba(139, 92, 246, 0.10);
+
+    transform: translateY(-2px);
+}
+
+
+.tn-header .tn-ai-support:hover .tn-ai-support-icon svg {
+
+    animation: tn-support-icon-motion 650ms ease;
+}
+
+
+@keyframes tn-support-icon-motion {
+
+    0%,
+
+    100% {
+
+        transform: rotate(0deg);
+
+    }
+
+    30% {
+
+        transform: rotate(-12deg);
+
+    }
+
+    65% {
+
+        transform: rotate(12deg);
+
+    }
+}
+
+
+/* =====================================================
+   AI SUPPORT ACTIVE PAGE
+===================================================== */
+
+html[data-theme] .tn-header
+.tn-ai-support.tn-ai-support-active {
+
+    color: var(--premium-purple);
+
+    background: rgba(139, 92, 246, 0.16);
+
+    border-color: rgba(139, 92, 246, 0.40);
+
+    box-shadow:
+
+        inset 0 0 12px rgba(139, 92, 246, 0.05);
+}
+
+
+/* =====================================================
+   THEME BUTTON
+===================================================== */
+
+html[data-theme] .tn-header .tn-theme-button:hover {
+
+    border-color: var(--tn-theme-icon);
+
+    color: var(--tn-theme-icon);
+}
+
+
+/* =====================================================
+   LOGOUT - ONLY DANGER ACTION REMAINS RED
+===================================================== */
+
+.tn-header .tn-logout-button {
+
+    min-height: 46px;
+
+    border-radius: 12px;
+
+    color: var(--tn-danger);
+
+    background: rgba(239, 68, 68, 0.055);
+}
+
+
+.tn-header .tn-logout-button:hover {
+
+    background: rgba(239, 68, 68, 0.12);
+
+    border-color: rgba(239, 68, 68, 0.20);
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+html[data-theme] .tn-header
+.tn-dropdown-panel .tn-menu-item:focus-visible,
+
+html[data-theme] .tn-header
+.tn-ai-support:focus-visible {
+
+    outline: 2px solid var(--premium-purple);
+
+    outline-offset: 2px;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 950px) {
+
+    .tn-header .tn-ai-support-label {
+
+        display: none;
+    }
+
+    html[data-theme] .tn-header .tn-ai-support {
+
+        width: 44px;
+
+        min-width: 44px;
+
+        padding: 0;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    html[data-theme] .tn-header .tn-ai-support {
+
+        width: 40px;
+
+        min-width: 40px;
+
+        height: 40px;
+
+        border-radius: 10px;
+    }
+
+    .tn-header .tn-ai-support-icon svg {
+
+        width: 19px;
+
+        height: 19px;
+    }
+
+    html[data-theme] .tn-header .tn-dropdown-panel {
+
+        width: 290px;
+
+        max-width: calc(100vw - 24px);
+    }
+
+    html[data-theme] .tn-header
+    .tn-dropdown-panel .tn-menu-item {
+
+        min-height: 49px;
+
+        padding: 7px 9px;
+    }
+
+    html[data-theme] .tn-header
+    .tn-dropdown-panel .tn-menu-icon {
+
+        width: 33px;
+
+        height: 33px;
+
+        flex-basis: 33px;
+    }
+}
+
+
+@media (max-width: 440px) {
+
+    .tn-header .tomato-brand-name {
+
+        display: none;
+    }
+
+    .tn-header .tn-header-inner {
+
+        gap: 8px;
+    }
+}
+
+
+@media (max-width: 360px) {
+
+    html[data-theme] .tn-header .tn-ai-support {
+
+        width: 35px;
+
+        min-width: 35px;
+
+        height: 35px;
+
+        border-radius: 9px;
+    }
+
+    .tn-header .tn-ai-support-icon svg {
+
+        width: 17px;
+
+        height: 17px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tn-header .tn-ai-support,
+
+    .tn-header .tn-ai-support-icon svg,
+
+    .tn-header .tn-menu-icon,
+
+    .tn-header .tn-menu-item {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

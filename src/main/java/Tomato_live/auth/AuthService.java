@@ -4,6 +4,9 @@ import Tomato_live.auth.dto.AuthResponse;
 import Tomato_live.auth.dto.LoginRequest;
 import Tomato_live.auth.dto.RegisterRequest;
 
+import Tomato_live.notification.NotificationService;
+import Tomato_live.notification.NotificationType;
+
 import Tomato_live.security.JwtService;
 
 import Tomato_live.user.Role;
@@ -32,36 +35,60 @@ public class AuthService {
 
     private final JwtService jwtService;
 
+    private final NotificationService notificationService;
+
+
     public AuthService(
+
             UserRepository userRepository,
+
             PasswordEncoder passwordEncoder,
-            JwtService jwtService
+
+            JwtService jwtService,
+
+            NotificationService notificationService
+
     ) {
+
         this.userRepository = userRepository;
+
         this.passwordEncoder = passwordEncoder;
+
         this.jwtService = jwtService;
+
+        this.notificationService = notificationService;
     }
 
-    // Register a normal customer.
+
+    // ==========================================
+    // REGISTER CUSTOMER
+    // ==========================================
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
 
-        String email = normalizeEmail(request.email());
+        String email =
+                normalizeEmail(request.email());
+
 
         validateRegistrationEmail(email);
 
         validatePasswordLength(request.password());
 
+
         if (userRepository.existsByEmail(email)) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.CONFLICT,
+
                     "Email already registered"
             );
         }
 
+
         User user = new User();
+
 
         user.setName(
                 request.name().strip()
@@ -70,90 +97,176 @@ public class AuthService {
         user.setEmail(email);
 
         user.setPassword(
-                passwordEncoder.encode(request.password())
-        );
 
-        // Public registration never accepts a privileged role.
+                passwordEncoder.encode(
+                        request.password()
+                )
+        );
 
         user.setRole(Role.CUSTOMER);
 
         user.setEnabled(true);
 
+
+        User savedUser;
+
+
         try {
 
-            User savedUser =
+            savedUser =
                     userRepository.saveAndFlush(user);
-
-            return buildAuthResponse(savedUser);
 
         } catch (DataIntegrityViolationException exception) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.CONFLICT,
+
                     "Email already registered"
             );
         }
+
+
+        AuthResponse response =
+                buildAuthResponse(savedUser);
+
+
+        // Welcome notification is created only
+        // during successful account registration.
+
+        notifyNewAccount(savedUser);
+
+
+        return response;
     }
 
-    // Login
+
+    // ==========================================
+    // LOGIN
+    // ==========================================
 
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
 
-        String email = normalizeEmail(request.email());
+        String email =
+                normalizeEmail(request.email());
 
-        validatePasswordLength(request.password());
+
+        validatePasswordLength(
+                request.password()
+        );
+
 
         User user = userRepository.findByEmail(email)
 
                 .orElseThrow(() ->
+
                         new ResponseStatusException(
+
                                 HttpStatus.UNAUTHORIZED,
+
                                 "Invalid email or password"
                         )
                 );
 
+
         if (!passwordEncoder.matches(
+
                 request.password(),
+
                 user.getPassword()
+
         )) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.UNAUTHORIZED,
+
                     "Invalid email or password"
             );
         }
 
+
         if (!user.isEnabled()) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.FORBIDDEN,
+
                     "Account is disabled"
             );
         }
 
+
+        // Normal login must not generate
+        // another welcome notification.
+
         return buildAuthResponse(user);
     }
 
-    // Prevent ordinary registrations from using internal
-    // simulation and evaluation account namespaces.
+
+    // ==========================================
+    // ONE-TIME WELCOME NOTIFICATION
+    // ==========================================
+
+    private void notifyNewAccount(User user) {
+
+        if (user.getRole() != Role.CUSTOMER) {
+
+            return;
+        }
+
+
+        if (user.getEmail().endsWith(RESERVED_EMAIL_DOMAIN)) {
+
+            return;
+        }
+
+
+        notificationService.createNotification(
+
+                user.getId(),
+
+                NotificationType.ACCOUNT_SIGNED_IN,
+
+                "Welcome to Tomato!",
+
+                "Welcome to Tomato app.",
+
+                null,
+
+                "ACCOUNT_CREATED:" + user.getId()
+        );
+    }
+
+
+    // ==========================================
+    // VALIDATE REGISTRATION EMAIL
+    // ==========================================
 
     private void validateRegistrationEmail(String email) {
 
         if (email.endsWith(RESERVED_EMAIL_DOMAIN)) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.BAD_REQUEST,
+
                     "This email domain is reserved"
             );
         }
     }
 
-    // Generate signed JWT and authentication response.
+
+    // ==========================================
+    // AUTHENTICATION RESPONSE
+    // ==========================================
 
     private AuthResponse buildAuthResponse(User user) {
 
-        String token = jwtService.generateToken(user);
+        String token =
+                jwtService.generateToken(user);
+
 
         return new AuthResponse(
 
@@ -169,38 +282,57 @@ public class AuthService {
         );
     }
 
+
+    // ==========================================
+    // NORMALIZE EMAIL
+    // ==========================================
+
     private String normalizeEmail(String email) {
 
         if (email == null || email.isBlank()) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.BAD_REQUEST,
+
                     "Email is required"
             );
         }
 
+
         return email.strip()
+
                 .toLowerCase(Locale.ROOT);
     }
 
-    // BCrypt has a maximum password input size of 72 bytes.
+
+    // ==========================================
+    // PASSWORD VALIDATION
+    // ==========================================
 
     private void validatePasswordLength(String password) {
 
         if (password == null || password.isBlank()) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.BAD_REQUEST,
+
                     "Password is required"
             );
         }
 
+
         if (password.getBytes(
+
                 StandardCharsets.UTF_8
+
         ).length > 72) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.BAD_REQUEST,
+
                     "Password must not exceed 72 bytes"
             );
         }

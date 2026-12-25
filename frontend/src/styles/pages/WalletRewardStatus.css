@@ -1,0 +1,130 @@
+/* ==========================================
+   WALLET REWARD STATUS COLOURS
+========================================== */
+
+.wallet-v2 {
+
+    --reward-active: #dc2626;
+
+    --reward-received: #16a34a;
+}
+
+
+/* ==========================================
+   DARK THEME
+========================================== */
+
+html[data-theme="dark"] .wallet-v2 {
+
+    --reward-active: #f87171;
+
+    --reward-received: #4ade80;
+}
+
+
+/* ==========================================
+   DAILY REWARD - UNAVAILABLE
+========================================== */
+
+.wallet-v2 .wv2-kpi.wv2-daily {
+
+    --wv2-accent: var(--wv2-muted);
+}
+
+
+/* ==========================================
+   ACTIVE DAILY AND WEEKLY REWARDS
+========================================== */
+
+.wallet-v2 .wv2-kpi:is(
+    .wv2-daily,
+    .wv2-weekly
+):has(.wv2-button:not(:disabled)),
+
+.wallet-v2 .wv2-kpi:is(
+    .wv2-daily,
+    .wv2-weekly
+):has(.wv2-button .wv2-spin) {
+
+    --wv2-accent: var(--reward-active);
+}
+
+
+/* ==========================================
+   SUCCESSFULLY RECEIVED REWARDS
+========================================== */
+
+.wallet-v2 .wv2-kpi:is(
+    .wv2-daily,
+    .wv2-weekly
+):has(.wv2-button.claimed) {
+
+    --wv2-accent: var(--reward-received);
+}
+
+
+/* ==========================================
+   WEEKLY PROGRESS - ACTIVE
+========================================== */
+
+.wallet-v2 .wv2-weekly:has(
+    .wv2-button:not(:disabled)
+) .wv2-progress-label strong {
+
+    color: var(--reward-active);
+}
+
+
+.wallet-v2 .wv2-weekly:has(
+    .wv2-button:not(:disabled)
+) .wv2-progress-track > span {
+
+    background: linear-gradient(
+        90deg,
+        #b91c1c,
+        var(--reward-active)
+    );
+}
+
+
+/* ==========================================
+   WEEKLY PROGRESS - RECEIVED
+========================================== */
+
+.wallet-v2 .wv2-weekly:has(
+    .wv2-button.claimed
+) .wv2-progress-label strong {
+
+    color: var(--reward-received);
+}
+
+
+.wallet-v2 .wv2-weekly:has(
+    .wv2-button.claimed
+) .wv2-progress-track > span {
+
+    background: linear-gradient(
+        90deg,
+        #15803d,
+        var(--reward-received)
+    );
+}
+
+
+/* ==========================================
+   SMOOTH COLOUR TRANSITIONS
+========================================== */
+
+.wallet-v2 .wv2-daily .wv2-icon,
+
+.wallet-v2 .wv2-weekly .wv2-icon,
+
+.wallet-v2 .wv2-daily .wv2-value,
+
+.wallet-v2 .wv2-weekly .wv2-value {
+
+    transition:
+        color 350ms ease,
+        background-color 350ms ease,
+        border-color 350ms ease;
+}

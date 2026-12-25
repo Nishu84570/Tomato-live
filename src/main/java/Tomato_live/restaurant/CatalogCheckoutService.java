@@ -1,7 +1,14 @@
 package Tomato_live.restaurant;
 
+import Tomato_live.order.OrderPickupRouteService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+
 import org.springframework.http.HttpStatus;
+
 import org.springframework.jdbc.core.JdbcTemplate;
+
 import org.springframework.stereotype.Service;
 
 import org.springframework.transaction.annotation.Propagation;
@@ -10,27 +17,106 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
 public class CatalogCheckoutService {
 
+    private static final BigDecimal MAX_TOTAL =
+
+            new BigDecimal("9999999999.99");
+
     private final RestaurantSelectionService selectionService;
 
+    private final MultiRestaurantPlanner planner;
+
+    private final OrderPickupRouteService routeService;
+
+    private final MenuCatalogRepository menuRepository;
+
     private final JdbcTemplate jdbc;
+
+    private final boolean multiRestaurantEnabled;
+
+
+    // ==========================================
+    // MAIN SPRING CONSTRUCTOR
+    // ==========================================
+
+    @Autowired
+    public CatalogCheckoutService(
+
+            RestaurantSelectionService selectionService,
+
+            JdbcTemplate jdbc,
+
+            MultiRestaurantPlanner planner,
+
+            OrderPickupRouteService routeService,
+
+            MenuCatalogRepository menuRepository,
+
+            @Value("${tomato.checkout.multi-restaurant-enabled:false}")
+            boolean multiRestaurantEnabled
+
+    ) {
+
+        this.selectionService = selectionService;
+
+        this.jdbc = jdbc;
+
+        this.planner = planner;
+
+        this.routeService = routeService;
+
+        this.menuRepository = menuRepository;
+
+        this.multiRestaurantEnabled =
+                multiRestaurantEnabled;
+    }
+
+
+    // ==========================================
+    // EXISTING TEST CONSTRUCTOR
+    // ==========================================
 
     public CatalogCheckoutService(
 
             RestaurantSelectionService selectionService,
 
             JdbcTemplate jdbc
+
     ) {
 
-        this.selectionService = selectionService;
+        this(
 
-        this.jdbc = jdbc;
+                selectionService,
+
+                jdbc,
+
+                null,
+
+                null,
+
+                null,
+
+                false
+        );
     }
+
+
+    public boolean isMultiRestaurantEnabled() {
+
+        return multiRestaurantEnabled;
+    }
+
+
+    // ==========================================
+    // CREATE CHECKOUT QUOTE
+    // ==========================================
 
     @Transactional(readOnly = true)
     public RestaurantSelectionService.RestaurantQuote
@@ -47,9 +133,23 @@ public class CatalogCheckoutService {
 
     ) {
 
-        return selectionService.selectRestaurant(
+        if (!multiRestaurantEnabled
 
-                preferredRestaurantId,
+                || preferredRestaurantId != null) {
+
+            return selectionService.selectRestaurant(
+
+                    preferredRestaurantId,
+
+                    requestedItems,
+
+                    deliveryLat,
+
+                    deliveryLng
+            );
+        }
+
+        PickupPlan plan = planner.plan(
 
                 requestedItems,
 
@@ -57,9 +157,18 @@ public class CatalogCheckoutService {
 
                 deliveryLng
         );
+
+        return convertPlanToQuote(plan);
     }
 
-    @Transactional(propagation = Propagation.MANDATORY)
+
+    // ==========================================
+    // CONFIRM CHECKOUT QUOTE
+    // ==========================================
+
+    @Transactional(
+            propagation = Propagation.MANDATORY
+    )
     public RestaurantSelectionService.RestaurantQuote
     confirmQuote(
 
@@ -78,68 +187,243 @@ public class CatalogCheckoutService {
 
         if (restaurantId == null) {
 
-            throw new ResponseStatusException(
-
-                    HttpStatus.BAD_REQUEST,
+            throw badRequest(
 
                     "Restaurant quote must be confirmed before checkout"
             );
         }
 
         if (expectedTotal == null
+
                 || expectedTotal.signum() <= 0) {
 
-            throw new ResponseStatusException(
-
-                    HttpStatus.BAD_REQUEST,
+            throw badRequest(
 
                     "A valid confirmed order total is required"
             );
         }
 
-        RestaurantSelectionService.RestaurantQuote
-                currentQuote =
+        RestaurantSelectionService.RestaurantQuote quote;
 
-                selectionService.selectRestaurant(
+        if (multiRestaurantEnabled
 
-                        restaurantId,
+                && containsMultipleRestaurants(
+                        requestedItems
+                )) {
 
-                        requestedItems,
+            PickupPlan plan = planner.confirm(
 
-                        deliveryLat,
+                    restaurantId,
 
-                        deliveryLng
-                );
+                    requestedItems,
 
-        if (currentQuote.total()
-                .compareTo(expectedTotal) != 0) {
+                    deliveryLat,
 
-            throw new ResponseStatusException(
+                    deliveryLng,
 
-                    HttpStatus.CONFLICT,
+                    expectedTotal
+            );
+
+            quote = convertPlanToQuote(plan);
+
+        } else {
+
+            quote = selectionService.selectRestaurant(
+
+                    restaurantId,
+
+                    requestedItems,
+
+                    deliveryLat,
+
+                    deliveryLng
+            );
+        }
+
+        if (quote.total().compareTo(expectedTotal) != 0) {
+
+            throw conflict(
 
                     "Food prices have changed. Request a new quote"
             );
         }
 
-        if (currentQuote.total().compareTo(
+        if (quote.total().compareTo(MAX_TOTAL) > 0) {
 
-                new BigDecimal("9999999999.99")
-
-        ) > 0) {
-
-            throw new ResponseStatusException(
-
-                    HttpStatus.BAD_REQUEST,
+            throw badRequest(
 
                     "Order total exceeds the supported limit"
             );
         }
 
-        return currentQuote;
+        return quote;
     }
 
-    @Transactional(propagation = Propagation.MANDATORY)
+
+    // ==========================================
+    // DETECT MULTIPLE RESTAURANTS
+    // ==========================================
+
+    private boolean containsMultipleRestaurants(
+
+            List<RestaurantSelectionService.RequestedItem>
+                    requestedItems
+
+    ) {
+
+        if (requestedItems == null
+
+                || requestedItems.isEmpty()
+
+                || requestedItems.size() > 50) {
+
+            throw badRequest(
+                    "Invalid checkout items"
+            );
+        }
+
+        Set<UUID> itemIds =
+                new HashSet<>();
+
+        for (var item : requestedItems) {
+
+            if (item == null
+
+                    || item.menuItemId() == null
+
+                    || item.quantity() < 1
+
+                    || item.quantity() > 50) {
+
+                throw badRequest(
+                        "Invalid food item or quantity"
+                );
+            }
+
+            itemIds.add(
+                    item.menuItemId()
+            );
+        }
+
+        List<MenuItem> items =
+                menuRepository.findByIds(itemIds);
+
+        if (items.size() != itemIds.size()) {
+
+            throw new ResponseStatusException(
+
+                    HttpStatus.NOT_FOUND,
+
+                    "One or more food items do not exist"
+            );
+        }
+
+        return items.stream()
+
+                .map(MenuItem::restaurantId)
+
+                .distinct()
+
+                .limit(2)
+
+                .count() > 1;
+    }
+
+
+    // ==========================================
+    // CONVERT PICKUP PLAN TO EXISTING QUOTE
+    // ==========================================
+
+    private RestaurantSelectionService.RestaurantQuote
+    convertPlanToQuote(
+
+            PickupPlan plan
+
+    ) {
+
+        PickupPlan.Stop first =
+                plan.firstStop();
+
+        List<RestaurantSelectionService.SelectedItem>
+                selectedItems =
+
+                plan.items()
+
+                        .stream()
+
+                        .map(item ->
+
+                                new RestaurantSelectionService
+                                        .SelectedItem(
+
+                                        item.menuItemId(),
+
+                                        item.foodKey(),
+
+                                        item.name(),
+
+                                        item.quantity(),
+
+                                        item.unitPrice(),
+
+                                        item.subtotal()
+                                )
+                        )
+
+                        .toList();
+
+        String restaurantName =
+                first.restaurantName();
+
+        double score =
+
+                plan.preparationSeconds()
+
+                        + plan.plannedDistanceKm()
+                        / 22.0 * 3600.0
+
+                        + plan.total().doubleValue() * 1.2;
+
+        return new RestaurantSelectionService.RestaurantQuote(
+
+                first.restaurantId(),
+
+                restaurantName,
+
+                first.pickupLat(),
+
+                first.pickupLng(),
+
+                plan.autoManaged(),
+
+                plan.total(),
+
+                plan.preparationSeconds(),
+
+                plan.plannedDistanceKm(),
+
+                0,
+
+                score,
+
+                selectedItems,
+
+                plan.multiRestaurant()
+
+                        ? plan
+
+                        : null
+        );
+    }
+
+
+    // ==========================================
+    // SAVE ORDER ITEMS AND PICKUP PLAN
+    // ==========================================
+
+    @Transactional(
+            propagation = Propagation.MANDATORY
+    )
     public void saveOrderSnapshots(
 
             UUID orderId,
@@ -153,16 +437,27 @@ public class CatalogCheckoutService {
                 jdbc.queryForObject(
 
                         """
-                        SELECT restaurant_id, total, status
+                        SELECT
+
+                            restaurant_id,
+
+                            total,
+
+                            status
+
                         FROM orders
+
                         WHERE id = ?
+
                         FOR UPDATE
                         """,
 
                         (rs, rowNum) -> new Object[]{
 
                                 rs.getObject(
+
                                         "restaurant_id",
+
                                         UUID.class
                                 ),
 
@@ -177,14 +472,18 @@ public class CatalogCheckoutService {
         if (orderInformation == null
 
                 || !quote.restaurantId().equals(
+
                         orderInformation[0]
                 )
 
                 || quote.total().compareTo(
+
                         (BigDecimal) orderInformation[1]
+
                 ) != 0
 
                 || !"PLACED".equals(
+
                         orderInformation[2]
                 )) {
 
@@ -193,6 +492,11 @@ public class CatalogCheckoutService {
                     "Order and checkout quote do not match"
             );
         }
+
+
+        // ======================================
+        // SAVE ITEM SNAPSHOTS
+        // ======================================
 
         for (var item : quote.items()) {
 
@@ -235,6 +539,11 @@ public class CatalogCheckoutService {
             );
         }
 
+
+        // ======================================
+        // SAVE PREPARATION TIME
+        // ======================================
+
         int updated = jdbc.update(
 
                 """
@@ -259,7 +568,37 @@ public class CatalogCheckoutService {
                     "Unable to save order preparation plan"
             );
         }
+
+
+        // ======================================
+        // SAVE MULTI-RESTAURANT PICKUP ROUTE
+        // ======================================
+
+        if (quote.isMultiRestaurant()) {
+
+            if (!multiRestaurantEnabled
+
+                    || routeService == null) {
+
+                throw conflict(
+
+                        "Multi-restaurant checkout is unavailable"
+                );
+            }
+
+            routeService.saveRoute(
+
+                    orderId,
+
+                    quote.pickupPlan()
+            );
+        }
     }
+
+
+    // ==========================================
+    // BUILD ORDER DESCRIPTION
+    // ==========================================
 
     public String buildOrderDescription(
 
@@ -294,5 +633,35 @@ public class CatalogCheckoutService {
                 ? description.substring(0, 500)
 
                 : description;
+    }
+
+
+    private ResponseStatusException badRequest(
+
+            String message
+
+    ) {
+
+        return new ResponseStatusException(
+
+                HttpStatus.BAD_REQUEST,
+
+                message
+        );
+    }
+
+
+    private ResponseStatusException conflict(
+
+            String message
+
+    ) {
+
+        return new ResponseStatusException(
+
+                HttpStatus.CONFLICT,
+
+                message
+        );
     }
 }

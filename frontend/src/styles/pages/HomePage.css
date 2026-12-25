@@ -1,0 +1,1418 @@
+/* ==========================================
+   TOMATO AI - PREMIUM FOOD DISCOVERY
+========================================== */
+
+@property --tl-ring-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+html[data-theme] .tl-home {
+    --tl-ring-red: #dc3d35;
+    --tl-ring-orange: #e9a23c;
+    --tl-ring-purple: #a16ada;
+    --tl-ring-blue: #5e91d9;
+
+    --tl-border-dark: #252832;
+    --tl-border-dark-hover: #3b4052;
+
+    --tl-gradient: linear-gradient(
+        100deg,
+        #c9342c 0%,
+        #c97919 30%,
+        #9653ca 65%,
+        #c9342c 100%
+    );
+
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 32px 28px 90px;
+
+    color: var(--theme-text);
+    background: transparent;
+}
+
+html[data-theme="dark"] .tl-home {
+    --tl-ring-red: #ff746b;
+    --tl-ring-orange: #ffbd76;
+    --tl-ring-purple: #c4a8ff;
+    --tl-ring-blue: #82adff;
+
+    --tl-border-dark: #232630;
+    --tl-border-dark-hover: #42485c;
+
+    --tl-gradient: linear-gradient(
+        100deg,
+        #ff746b 0%,
+        #ffbe76 32%,
+        #c4a8ff 65%,
+        #ff746b 100%
+    );
+}
+
+.tl-home button,
+.tl-home input,
+.tl-home select {
+    font-family: inherit;
+}
+
+.tl-home button {
+    cursor: pointer;
+}
+
+.tl-home button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tl-home :is(button, a):focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   SHARED SECTION HEADINGS
+========================================== */
+
+html[data-theme] .tl-home .tl-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 0 0 24px;
+}
+
+html[data-theme] .tl-home .tl-section-heading h2 {
+    margin: 0 0 8px;
+    color: var(--theme-text);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1.15px;
+    line-height: 1.25;
+}
+
+html[data-theme] .tl-home .tl-section-heading p {
+    margin: 0;
+    color: var(--theme-text-muted);
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   CENTERED CUISINE HEADING
+========================================== */
+
+html[data-theme] .tl-home .tl-collections .tl-section-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 0 27px;
+    padding: 6px 0 10px;
+}
+
+html[data-theme] .tl-home .tl-collections .tl-section-heading > div {
+    width: 100%;
+    text-align: center;
+}
+
+html[data-theme] .tl-home .tl-collections .tl-section-heading p {
+    display: none !important;
+}
+
+
+/* ==========================================
+   ANIMATED MULTICOLOR HEADINGS
+========================================== */
+
+html[data-theme] .tl-home .tl-collections .tl-section-heading h2,
+html[data-theme] .tl-home .tl-menu-section .tl-section-heading h2 {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding-bottom: 14px;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+    line-height: 1.25;
+    color: var(--theme-primary);
+    background-image: var(--tl-gradient);
+    background-size: 250% auto;
+    background-position: 0% center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+        tl-heading-enter 650ms ease-out both,
+        tl-gradient-flow 7s ease-in-out infinite;
+}
+
+html[data-theme] .tl-home .tl-collections .tl-section-heading h2 {
+    font-size: clamp(29px, 3.8vw, 45px);
+}
+
+html[data-theme] .tl-home .tl-menu-section .tl-section-heading h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+}
+
+html[data-theme] .tl-home .tl-collections .tl-section-heading h2::after,
+html[data-theme] .tl-home .tl-menu-section .tl-section-heading h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 85px;
+    height: 3px;
+    border-radius: 20px;
+    background: var(--tl-gradient);
+    background-size: 250% auto;
+    transform: translateX(-50%);
+    animation: tl-gradient-flow 5s linear infinite;
+}
+
+@keyframes tl-gradient-flow {
+    0%, 100% {
+        background-position: 0% center;
+    }
+    50% {
+        background-position: 100% center;
+    }
+}
+
+@keyframes tl-heading-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   GLOBAL ROTATING BORDER ANIMATION
+========================================== */
+
+@keyframes tl-rotate-border {
+    from {
+        --tl-ring-angle: 0deg;
+    }
+    to {
+        --tl-ring-angle: 360deg;
+    }
+}
+
+
+/* ==========================================
+   CUISINE COLLECTIONS
+========================================== */
+
+html[data-theme] .tl-home .tl-collections {
+    margin: 0 0 42px;
+    padding: 0;
+}
+
+html[data-theme] .tl-home .tl-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+    padding: 8px 0 12px;
+}
+
+html[data-theme] .tl-home .tl-collection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 14px 8px;
+    border: 1px solid transparent;
+    border-radius: 22px;
+    background: transparent;
+    color: var(--theme-text);
+    box-shadow: none;
+    animation: tl-collection-enter 500ms ease-out backwards;
+    transition:
+        transform 250ms ease,
+        background 250ms ease,
+        border-color 250ms ease;
+}
+
+html[data-theme] .tl-home .tl-collection > :first-child {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(120px, 13.5vw, 184px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 5px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background:
+        linear-gradient(var(--theme-background), var(--theme-background)) padding-box,
+        conic-gradient(
+            from var(--tl-ring-angle),
+            var(--tl-border-dark) 0deg,
+            var(--tl-border-dark) 88deg,
+            var(--tl-ring-red) 142deg,
+            var(--tl-ring-orange) 190deg,
+            var(--tl-ring-purple) 238deg,
+            var(--tl-ring-blue) 276deg,
+            var(--tl-border-dark) 330deg,
+            var(--tl-border-dark) 360deg
+        ) border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    animation: tl-rotate-border 4.5s linear infinite;
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+html[data-theme] .tl-home .tl-collection:nth-child(2n) > :first-child {
+    animation-duration: 5.5s;
+}
+
+html[data-theme] .tl-home .tl-collection:nth-child(3n) > :first-child {
+    animation-duration: 6.5s;
+}
+
+html[data-theme] .tl-home .tl-collection img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 350ms ease;
+}
+
+html[data-theme] .tl-home .tl-collection strong {
+    position: relative;
+    color: var(--theme-text) !important;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+    transition: color 200ms ease;
+}
+
+html[data-theme] .tl-home .tl-collection:hover {
+    background: var(--theme-surface-secondary);
+    transform: translateY(-5px);
+}
+
+html[data-theme] .tl-home .tl-collection:hover > :first-child {
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px rgba(220, 61, 53, 0.28);
+    animation-duration: 2.2s;
+}
+
+html[data-theme] .tl-home .tl-collection:hover img {
+    transform: scale(1.06);
+}
+
+html[data-theme] .tl-home .tl-collection:hover strong {
+    color: var(--theme-primary) !important;
+}
+
+html[data-theme] .tl-home .tl-collection.active {
+    background: var(--theme-primary-soft);
+    border-color: var(--theme-primary);
+}
+
+html[data-theme] .tl-home .tl-collection.active > :first-child {
+    background:
+        linear-gradient(var(--theme-surface), var(--theme-surface)) padding-box,
+        conic-gradient(
+            from var(--tl-ring-angle),
+            var(--tl-ring-red),
+            var(--tl-ring-orange),
+            var(--tl-ring-purple),
+            var(--tl-ring-blue),
+            var(--tl-ring-red)
+        ) border-box;
+}
+
+html[data-theme] .tl-home .tl-collection.active strong {
+    color: var(--theme-primary) !important;
+}
+
+.tl-collection:nth-child(1) { animation-delay: 60ms !important; }
+.tl-collection:nth-child(2) { animation-delay: 120ms !important; }
+.tl-collection:nth-child(3) { animation-delay: 180ms !important; }
+.tl-collection:nth-child(4) { animation-delay: 240ms !important; }
+.tl-collection:nth-child(5) { animation-delay: 300ms !important; }
+.tl-collection:nth-child(6) { animation-delay: 360ms !important; }
+
+@keyframes tl-collection-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   MENU SECTION
+========================================== */
+
+.tl-menu-section {
+    scroll-margin-top: 100px;
+}
+
+html[data-theme] .tl-home .tl-menu-section .tl-section-heading {
+    justify-content: center;
+    text-align: center;
+    padding-top: 28px;
+    margin-bottom: 28px;
+    border-top: 1px solid var(--tl-border-dark);
+}
+
+html[data-theme] .tl-home .tl-menu-section .tl-section-heading > div {
+    width: 100%;
+    text-align: center;
+}
+
+html[data-theme] .tl-home .tl-menu-section .tl-section-heading p {
+    display: none !important;
+}
+
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
+html[data-theme] .tl-home .tl-filter-bar {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+html[data-theme] .tl-home .tl-search {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    min-height: 52px;
+    padding: 0 15px;
+    border: 1px solid var(--theme-border);
+    border-radius: 13px;
+    color: var(--theme-text-muted);
+    background: var(--theme-surface);
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+html[data-theme] .tl-home .tl-search:focus-within {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 0 3px rgba(220, 61, 53, 0.08);
+}
+
+html[data-theme] .tl-home .tl-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0;
+    background: transparent !important;
+    color: var(--theme-text);
+    border: none;
+    outline: none;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+html[data-theme] .tl-home .tl-search input:focus-visible {
+    outline: none;
+}
+
+html[data-theme] .tl-home .tl-search input::placeholder {
+    color: var(--theme-text-muted);
+    opacity: 1;
+}
+
+.tl-search svg {
+    flex-shrink: 0;
+}
+
+html[data-theme] .tl-home .tl-filter-bar select {
+    min-height: 52px;
+    min-width: 160px;
+    max-width: 250px;
+    padding: 0 15px;
+    color: var(--theme-text);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+html[data-theme] .tl-home .tl-filter-bar select:hover {
+    border-color: var(--theme-primary);
+}
+
+
+/* ==========================================
+   MENU CATEGORY CHIPS
+========================================== */
+
+html[data-theme] .tl-home .tl-category-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 2px 0 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-border) transparent;
+}
+
+html[data-theme] .tl-home .tl-category-bar button {
+    flex-shrink: 0;
+    min-height: 39px;
+    padding: 9px 17px;
+    border-radius: 30px;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface);
+    color: var(--theme-text-secondary);
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+html[data-theme] .tl-home .tl-category-bar button:hover {
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+
+html[data-theme] .tl-home .tl-category-bar button.active {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+
+
+/* ==========================================
+   FOOD MENU LAYOUT
+========================================== */
+
+.tl-menu-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.tl-menu-layout > div {
+    min-width: 0;
+}
+
+html[data-theme] .tl-home .tl-menu-layout.with-cart {
+    grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+html[data-theme] .tl-home .tl-food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+html[data-theme] .tl-home .tl-menu-layout.with-cart .tl-food-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ==========================================
+   FOOD CARDS - DARK ROTATING GRADIENT BORDER
+========================================== */
+
+html[data-theme] .tl-home .tl-food-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: 9px;
+    border: 2px solid transparent;
+    border-radius: 21px;
+    background:
+        linear-gradient(var(--theme-surface), var(--theme-surface)) padding-box,
+        conic-gradient(
+            from var(--tl-ring-angle),
+            var(--tl-border-dark) 0deg,
+            var(--tl-border-dark) 125deg,
+            var(--tl-ring-red) 175deg,
+            var(--tl-ring-orange) 212deg,
+            var(--tl-ring-purple) 248deg,
+            var(--tl-border-dark) 295deg,
+            var(--tl-border-dark) 360deg
+        ) border-box;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    animation:
+        tl-card-enter 400ms ease-out backwards,
+        tl-rotate-border 7s linear infinite;
+    transition:
+        transform 250ms ease,
+        box-shadow 250ms ease;
+}
+
+html[data-theme] .tl-home .tl-food-card:nth-child(2n) {
+    animation-duration: 400ms, 9s;
+}
+
+html[data-theme] .tl-home .tl-food-card:nth-child(3n) {
+    animation-duration: 400ms, 11s;
+}
+
+html[data-theme] .tl-home .tl-food-card:hover {
+    transform: translateY(-5px);
+    background:
+        linear-gradient(var(--theme-surface), var(--theme-surface)) padding-box,
+        conic-gradient(
+            from var(--tl-ring-angle),
+            var(--tl-ring-red),
+            var(--tl-ring-orange),
+            var(--tl-ring-purple),
+            var(--tl-ring-blue),
+            var(--tl-ring-red)
+        ) border-box;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58);
+    animation-duration: 400ms, 2.8s;
+}
+
+@keyframes tl-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   FOOD CARD IMAGES
+========================================== */
+
+html[data-theme] .tl-home .tl-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.58 / 1;
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--theme-surface-secondary);
+    border: 1px solid var(--tl-border-dark);
+}
+
+html[data-theme] .tl-home .tl-card-media > :first-child {
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+html[data-theme] .tl-home .tl-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 13px;
+    transition: transform 450ms ease;
+}
+
+html[data-theme] .tl-home .tl-food-card:hover .tl-card-media img {
+    transform: scale(1.055);
+}
+
+.tl-card-media::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.14),
+        transparent
+    );
+    transform: skewX(-18deg);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.tl-food-card:hover .tl-card-media::after {
+    opacity: 1;
+    animation: tl-image-shine 700ms ease-out;
+}
+
+@keyframes tl-image-shine {
+    from { left: -100%; }
+    to { left: 160%; }
+}
+
+
+/* ==========================================
+   FOOD CARD DETAILS
+========================================== */
+
+html[data-theme] .tl-home .tl-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px 9px 9px;
+}
+
+html[data-theme] .tl-home .tl-card-meta {
+    margin-bottom: 7px;
+    color: var(--theme-primary);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+html[data-theme] .tl-home .tl-card-body h3 {
+    color: var(--theme-text);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+html[data-theme] .tl-home .tl-restaurant-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--theme-text-secondary) !important;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.tl-restaurant-name svg {
+    flex-shrink: 0;
+}
+
+html[data-theme] .tl-home .tl-card-body > p {
+    flex: 1;
+    min-height: 38px;
+    margin: 10px 0 15px;
+    color: var(--theme-text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+html[data-theme] .tl-home .tl-prep-time {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+    color: var(--theme-text-muted) !important;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+html[data-theme] .tl-home .tl-prep-time svg {
+    color: var(--theme-warning);
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   ANIMATED FOOD CARD FOOTER LINE
+========================================== */
+
+html[data-theme] .tl-home .tl-card-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--tl-border-dark);
+    overflow: hidden;
+}
+
+.tl-card-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--tl-ring-red),
+        var(--tl-ring-orange),
+        var(--tl-ring-purple),
+        transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tl-food-card:hover .tl-card-footer::before {
+    opacity: 1;
+    animation: tl-footer-line-flow 1.6s linear infinite;
+}
+
+@keyframes tl-footer-line-flow {
+    from { left: -40%; }
+    to { left: 110%; }
+}
+
+
+/* ==========================================
+   PRICE, ADD TO CART & QUANTITY
+========================================== */
+
+html[data-theme] .tl-home .tl-price {
+    color: var(--theme-text);
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+}
+
+html[data-theme] .tl-home .tl-price small {
+    margin-left: 2px;
+    color: var(--theme-text-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+html[data-theme] .tl-home .tl-add-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 16px;
+    color: var(--theme-success);
+    background: var(--theme-success-soft);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition:
+        color 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+html[data-theme] .tl-home .tl-add-button:hover:not(:disabled) {
+    color: #ffffff;
+    background: #23834e;
+    border-color: #23834e;
+    transform: translateY(-1px);
+}
+
+html[data-theme] .tl-home .tl-add-button:active {
+    transform: scale(0.96);
+}
+
+html[data-theme] .tl-home .tl-quantity {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--theme-border);
+    color: var(--theme-success);
+    background: var(--theme-success-soft);
+}
+
+html[data-theme] .tl-home .tl-quantity strong {
+    display: grid;
+    place-items: center;
+    min-width: 23px;
+    color: var(--theme-success);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+html[data-theme] .tl-home .tl-quantity button {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    color: var(--theme-success);
+    background: transparent;
+}
+
+html[data-theme] .tl-home .tl-quantity button:hover {
+    background: var(--theme-surface);
+}
+
+
+/* ==========================================
+   SHOPPING BASKET PANEL
+========================================== */
+
+html[data-theme] .tl-home .tl-cart-panel {
+    position: sticky;
+    top: 100px;
+    min-width: 0;
+    padding: 21px;
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-radius: 20px;
+    box-shadow: var(--theme-shadow);
+}
+
+.tl-cart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tl-cart-heading h2 {
+    font-size: 22px;
+    letter-spacing: -0.65px;
+    margin: 0 0 5px;
+}
+
+.tl-cart-heading span {
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+html[data-theme] .tl-home .tl-icon-button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    padding: 0;
+    background: transparent;
+    color: var(--theme-text-muted);
+    border: none;
+    border-radius: 8px;
+}
+
+html[data-theme] .tl-home .tl-icon-button:hover {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary);
+}
+
+html[data-theme] .tl-home .tl-cart-restaurant {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 11px;
+    color: var(--theme-text-secondary);
+    background: var(--theme-surface-secondary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.tl-cart-items {
+    max-height: 380px;
+    overflow-y: auto;
+    margin: 10px 0;
+}
+
+html[data-theme] .tl-home .tl-cart-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    background: transparent;
+    border-bottom: 1px solid var(--theme-border);
+}
+
+.tl-cart-item > div > strong {
+    display: block;
+    color: var(--theme-text);
+    font-size: 14px;
+}
+
+.tl-cart-item p {
+    margin: 5px 0 9px;
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+.tl-cart-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 13px;
+    gap: 12px;
+}
+
+.tl-cart-total span {
+    color: var(--theme-text-muted);
+    font-size: 13px;
+}
+
+.tl-cart-total strong {
+    color: var(--theme-text);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.tl-cart-note {
+    color: var(--theme-text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 14px 0;
+}
+
+html[data-theme] .tl-home .tl-checkout-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 11px;
+    background: #dc3d35;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+html[data-theme] .tl-home .tl-checkout-button:hover {
+    background: #bd3029;
+}
+
+.tl-empty-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 8px;
+}
+
+.tl-empty-cart svg {
+    color: var(--theme-text-muted);
+    margin-bottom: 15px;
+}
+
+.tl-empty-cart h3 {
+    color: var(--theme-text);
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.tl-empty-cart p {
+    color: var(--theme-text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   FLOATING CART
+========================================== */
+
+html[data-theme] .tl-home .tl-floating-cart {
+    position: fixed;
+    z-index: 40;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 15px;
+    background: #dc3d35;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 30px rgba(220, 61, 53, 0.30);
+    animation: tl-heading-enter 250ms ease-out;
+}
+
+.tl-floating-cart > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.tl-floating-cart > div span {
+    color: #ffe3df;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   EMPTY STATES, WARNINGS & SKELETONS
+========================================== */
+
+html[data-theme] .tl-home .tl-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 45px 20px;
+    text-align: center;
+    background: var(--theme-surface);
+    border: 1px dashed var(--theme-border);
+    border-radius: 20px;
+}
+
+.tl-empty-state > svg {
+    color: var(--theme-text-muted);
+    margin-bottom: 17px;
+}
+
+.tl-empty-state h3 {
+    color: var(--theme-text);
+    margin: 0 0 9px;
+}
+
+.tl-empty-state p {
+    color: var(--theme-text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+html[data-theme] .tl-home .tl-warning {
+    margin: 12px 0;
+    padding: 13px 15px;
+    border-radius: 11px;
+    color: var(--theme-warning);
+    background: var(--theme-warning-soft);
+    border: 1px solid var(--theme-border);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+html[data-theme] .tl-home .tl-skeleton {
+    min-height: 330px;
+    border: 1.5px solid var(--tl-border-dark);
+    border-radius: 20px;
+    background: linear-gradient(
+        100deg,
+        var(--theme-surface) 20%,
+        var(--theme-surface-secondary) 50%,
+        var(--theme-surface) 80%
+    );
+    background-size: 200% 100%;
+    animation: tl-shimmer 1.5s linear infinite;
+}
+
+@keyframes tl-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+
+/* ==========================================
+   PAGINATION & CREDITS
+========================================== */
+
+.tl-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+html[data-theme] .tl-home .tl-pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--theme-surface);
+    color: var(--theme-text-secondary);
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+html[data-theme] .tl-home .tl-pagination button:hover:not(:disabled) {
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+
+.tl-pagination > span {
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+.tl-photo-credits {
+    margin-top: 38px;
+    padding-top: 18px;
+    color: var(--theme-text-muted);
+    border-top: 1px solid var(--tl-border-dark);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.tl-photo-credits summary {
+    cursor: pointer;
+}
+
+.tl-photo-credits a {
+    color: var(--theme-text-secondary);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   TABLET & MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1200px) {
+    html[data-theme] .tl-home .tl-food-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    html[data-theme] .tl-home .tl-menu-layout.with-cart .tl-food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    html[data-theme] .tl-home {
+        padding: 26px 22px 90px;
+    }
+
+    html[data-theme] .tl-home .tl-collection-grid {
+        gap: 12px;
+    }
+
+    html[data-theme] .tl-home .tl-collection > :first-child {
+        width: clamp(96px, 14.5vw, 148px);
+    }
+}
+
+@media (max-width: 850px) {
+    html[data-theme] .tl-home .tl-menu-layout.with-cart {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[data-theme] .tl-home .tl-cart-panel {
+        grid-row: 1;
+        position: static;
+    }
+
+    html[data-theme] .tl-home .tl-food-grid,
+    html[data-theme] .tl-home .tl-menu-layout.with-cart .tl-food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    html[data-theme] .tl-home .tl-collection-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 14px;
+    }
+
+    html[data-theme] .tl-home .tl-collection > :first-child {
+        width: clamp(106px, 22vw, 162px);
+    }
+}
+
+@media (max-width: 600px) {
+    html[data-theme] .tl-home {
+        padding: 22px 14px 85px;
+    }
+
+    html[data-theme] .tl-home .tl-collections {
+        margin-bottom: 25px;
+    }
+
+    html[data-theme] .tl-home .tl-section-heading {
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    html[data-theme] .tl-home .tl-collections .tl-section-heading,
+    html[data-theme] .tl-home .tl-menu-section .tl-section-heading {
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    html[data-theme] .tl-home .tl-collections .tl-section-heading h2 {
+        font-size: 28px;
+        letter-spacing: -1px;
+    }
+
+    html[data-theme] .tl-home .tl-collections .tl-section-heading h2::after,
+    html[data-theme] .tl-home .tl-menu-section .tl-section-heading h2::after {
+        width: 65px;
+    }
+
+    html[data-theme] .tl-home .tl-menu-section .tl-section-heading h2 {
+        font-size: 26px;
+    }
+
+    html[data-theme] .tl-home .tl-collection-grid {
+        gap: 10px;
+    }
+
+    html[data-theme] .tl-home .tl-collection {
+        padding: 8px 4px;
+        gap: 9px;
+        border-radius: 13px;
+    }
+
+    html[data-theme] .tl-home .tl-collection strong {
+        font-size: 12px;
+    }
+
+    html[data-theme] .tl-home .tl-collection > :first-child {
+        width: clamp(92px, 27vw, 132px);
+        padding: 3px;
+    }
+
+    html[data-theme] .tl-home .tl-filter-bar {
+        gap: 9px;
+    }
+
+    html[data-theme] .tl-home .tl-search {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+    html[data-theme] .tl-home .tl-filter-bar select {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    html[data-theme] .tl-home .tl-food-grid,
+    html[data-theme] .tl-home .tl-menu-layout.with-cart .tl-food-grid {
+        gap: 11px;
+    }
+
+    html[data-theme] .tl-home .tl-food-card {
+        padding: 6px;
+        border-radius: 15px;
+    }
+
+    html[data-theme] .tl-home .tl-card-media {
+        aspect-ratio: 1.2 / 1;
+        border-radius: 10px;
+    }
+
+    html[data-theme] .tl-home .tl-card-body {
+        padding: 11px 5px 6px;
+    }
+
+    html[data-theme] .tl-home .tl-card-body h3 {
+        font-size: 15px;
+    }
+
+    html[data-theme] .tl-home .tl-card-body > p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    html[data-theme] .tl-home .tl-restaurant-name {
+        font-size: 10px;
+    }
+
+    html[data-theme] .tl-home .tl-card-footer {
+        flex-wrap: wrap;
+        gap: 9px;
+        padding-top: 10px;
+    }
+
+    html[data-theme] .tl-home .tl-price {
+        font-size: 19px;
+    }
+
+    html[data-theme] .tl-home .tl-add-button {
+        min-height: 33px;
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+
+    html[data-theme] .tl-home .tl-floating-cart {
+        right: 14px;
+        left: 14px;
+        bottom: 14px;
+        padding: 12px 15px;
+    }
+
+    html[data-theme] .tl-home .tl-cart-panel {
+        padding: 17px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-home *,
+    .tl-home *::before,
+    .tl-home *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .tl-home .tl-food-card:hover,
+    .tl-home .tl-collection:hover {
+        transform: none !important;
+    }
+}

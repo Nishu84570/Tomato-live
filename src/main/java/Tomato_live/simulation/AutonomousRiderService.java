@@ -1,52 +1,22 @@
 package Tomato_live.simulation;
 
 import Tomato_live.common.GeoDistanceUtil;
+
 import Tomato_live.simulation.SimulatedRiderRepository.SimulatedRider;
 import Tomato_live.simulation.SimulatedRiderRepository.SimulationState;
 
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.time.OffsetDateTime;
-
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class AutonomousRiderService {
-
-    // =====================================================
-    // PICKUP CONFIGURATION
-    // =====================================================
-
-    private static final double PICKUP_TARGET_SECONDS = 25.0;
-
-    private static final double PICKUP_ARRIVAL_TOLERANCE = 0.25;
-
-    // =====================================================
-    // DELIVERY SPEED CONFIGURATION
-    // =====================================================
-
-    private static final double MIN_CRUISE_SPEED = 12.0;
-
-    private static final double MAX_CRUISE_SPEED = 42.0;
-
-    private static final double INITIAL_SPEED = 3.0;
-
-    private static final double MIN_APPROACH_SPEED = 0.8;
-
-    private static final double ACCELERATION_KMH_PER_SECOND = 2.4;
-
-    private static final double BRAKING_ACCELERATION = 0.12;
-
-    private static final double FULL_ACCELERATION_SECONDS =
-            (MAX_CRUISE_SPEED - INITIAL_SPEED)
-                    / ACCELERATION_KMH_PER_SECOND;
 
     private final SimulatedRiderRepository repository;
 
@@ -54,13 +24,14 @@ public class AutonomousRiderService {
 
     private final SimulationProperties properties;
 
-    private final ObjectProvider<SimulationGateway> gatewayProvider;
+    private final ObjectProvider<SimulationGateway>
+            gatewayProvider;
 
-    private final JdbcTemplate jdbc;
+    private final SimulationPickupWaitService waitService;
 
-    // =====================================================
-    // CONSTRUCTORS
-    // =====================================================
+    // ==========================================
+    // LEGACY CONSTRUCTOR
+    // ==========================================
 
     public AutonomousRiderService(
             SimulatedRiderRepository repository,
@@ -77,33 +48,36 @@ public class AutonomousRiderService {
         );
     }
 
+    // ==========================================
+    // SPRING CONSTRUCTOR
+    // ==========================================
+
     @Autowired
     public AutonomousRiderService(
             SimulatedRiderRepository repository,
             RiderMovementService movementService,
             SimulationProperties properties,
             ObjectProvider<SimulationGateway> gatewayProvider,
-            JdbcTemplate jdbc
+            SimulationPickupWaitService waitService
     ) {
         this.repository = repository;
         this.movementService = movementService;
         this.properties = properties;
         this.gatewayProvider = gatewayProvider;
-        this.jdbc = jdbc;
+        this.waitService = waitService;
     }
 
-    // =====================================================
-    // CHECK INTEGRATION
-    // =====================================================
+    // ==========================================
+    // INTEGRATION AVAILABILITY
+    // ==========================================
 
     public boolean isIntegrationReady() {
-
         return gatewayProvider.getIfAvailable() != null;
     }
 
-    // =====================================================
+    // ==========================================
     // PROCESS RIDER TICK
-    // =====================================================
+    // ==========================================
 
     @Transactional
     public void processTick(UUID riderId) {
@@ -126,16 +100,21 @@ public class AutonomousRiderService {
             return;
         }
 
-        SimulatedRider rider = optionalRider.get();
+        SimulatedRider rider =
+                optionalRider.get();
 
         Instant now = Instant.now();
 
-        if (rider.lastTickAt() != null
-                && Duration.between(
+        // Prevent duplicate simulation ticks.
+
+        if (
+                rider.lastTickAt() != null
+                &&
+                Duration.between(
                         rider.lastTickAt(),
                         now
-                ).toMillis() < properties.getTickMillis()) {
-
+                ).toMillis() < properties.getTickMillis()
+        ) {
             return;
         }
 
@@ -145,34 +124,12 @@ public class AutonomousRiderService {
                         now
                 );
 
-        // Give priority to deliveries waiting for OTP.
-
-        Optional<DeliveryTask> waitingDelivery =
-                findWaitingDelivery(rider.riderId());
-
-        if (waitingDelivery.isPresent()) {
-
-            holdAtDestination(
-                    rider,
-                    waitingDelivery.get(),
-                    gateway
-            );
-
-            return;
-        }
-
-        gateway.publishLocation(
-                rider.riderId(),
-                rider.lat(),
-                rider.lng()
-        );
-
-        Optional<DeliveryTask> task =
+        Optional<DeliveryTask> optionalTask =
                 gateway.findAssignedDemoOrder(
                         rider.riderId()
                 );
 
-        if (task.isEmpty()) {
+        if (optionalTask.isEmpty()) {
 
             processIdleRider(
                     rider,
@@ -183,43 +140,70 @@ public class AutonomousRiderService {
             return;
         }
 
-        DeliveryTask delivery = task.get();
+        DeliveryTask task = optionalTask.get();
 
-        switch (delivery.status()) {
+        /*
+         * Also initialize newly assigned demo orders
+         * when assignment occurs outside this tick.
+         */
+
+        if (
+                initializeFirstPickupIfNew(
+                        rider,
+                        task,
+                        gateway
+                )
+        ) {
+            return;
+        }
+
+        switch (task.status()) {
 
             case READY -> moveToPickup(
                     rider,
-                    delivery,
+                    task,
                     gateway,
-                    elapsedSeconds
+                    elapsedSeconds,
+                    now
             );
 
             case PICKED_UP -> moveToCustomer(
                     rider,
-                    delivery,
+                    task,
                     gateway,
                     elapsedSeconds
             );
 
             case AWAITING_CONFIRMATION -> holdAtDestination(
                     rider,
-                    delivery,
+                    task,
                     gateway
             );
 
-            case TERMINAL -> markIdle(rider);
+            case TERMINAL -> {
+
+                gateway.publishLocation(
+                        rider.riderId(),
+                        rider.lat(),
+                        rider.lng()
+                );
+
+                markIdle(rider);
+            }
         }
     }
 
-    // =====================================================
+    // ==========================================
     // PROCESS IDLE RIDER
-    // =====================================================
+    // ==========================================
 
     private void processIdleRider(
             SimulatedRider rider,
             SimulationGateway gateway,
             Instant now
     ) {
+
+        clearRiderWait(rider.riderId());
 
         Optional<PendingOffer> optionalOffer =
                 gateway.findPendingDemoOffer(
@@ -228,7 +212,10 @@ public class AutonomousRiderService {
 
         if (optionalOffer.isEmpty()) {
 
-            markIdle(rider);
+            publishIdleLocation(
+                    rider,
+                    gateway
+            );
 
             return;
         }
@@ -237,7 +224,10 @@ public class AutonomousRiderService {
 
         if (!now.isBefore(offer.expiresAt())) {
 
-            markIdle(rider);
+            publishIdleLocation(
+                    rider,
+                    gateway
+            );
 
             return;
         }
@@ -249,13 +239,18 @@ public class AutonomousRiderService {
 
         if (now.isBefore(acceptanceTime)) {
 
-            markIdle(rider);
+            publishIdleLocation(
+                    rider,
+                    gateway
+            );
 
             return;
         }
 
-        // Existing offer service ensures atomic assignment,
-        // capacity checks and offer expiry validation.
+        /*
+         * Existing offer service remains responsible
+         * for atomic assignment, offer expiry and capacity.
+         */
 
         gateway.acceptOffer(
                 rider.riderId(),
@@ -269,7 +264,10 @@ public class AutonomousRiderService {
 
         if (acceptedOrder.isEmpty()) {
 
-            markIdle(rider);
+            publishIdleLocation(
+                    rider,
+                    gateway
+            );
 
             return;
         }
@@ -278,27 +276,46 @@ public class AutonomousRiderService {
 
         if (task.status() == DeliveryStatus.TERMINAL) {
 
-            markIdle(rider);
-
-            return;
-        }
-
-        if (task.status()
-                == DeliveryStatus.AWAITING_CONFIRMATION) {
-
-            holdAtDestination(
+            publishIdleLocation(
                     rider,
-                    task,
                     gateway
             );
 
             return;
         }
 
+        /*
+         * IMPORTANT:
+         *
+         * Initialize a newly accepted demo delivery
+         * directly at its first pickup restaurant.
+         *
+         * Do not simulate movement from the previous
+         * customer's destination to the first restaurant.
+         *
+         * This only affects simulated demo deliveries.
+         */
+
+        if (
+                offer.orderId().equals(task.orderId())
+                &&
+                initializeFirstPickupIfNew(
+                        rider,
+                        task,
+                        gateway
+                )
+        ) {
+            return;
+        }
+
+        // Preserve existing compatibility behaviour.
+
         SimulationState state =
-                task.status() == DeliveryStatus.PICKED_UP
-                        ? SimulationState.MOVING_TO_CUSTOMER
-                        : SimulationState.MOVING_TO_PICKUP;
+                task.status() == DeliveryStatus.READY
+
+                        ? SimulationState.MOVING_TO_PICKUP
+
+                        : SimulationState.MOVING_TO_CUSTOMER;
 
         repository.update(
                 rider.riderId(),
@@ -307,115 +324,203 @@ public class AutonomousRiderService {
                 state,
                 task.orderId()
         );
+
+        gateway.publishLocation(
+                rider.riderId(),
+                rider.lat(),
+                rider.lng()
+        );
     }
 
-    // =====================================================
-    // FAST RESTAURANT PICKUP
-    // =====================================================
+    // ==========================================
+    // INITIALIZE FIRST RESTAURANT PICKUP
+    // ==========================================
+
+    private boolean initializeFirstPickupIfNew(
+            SimulatedRider rider,
+            DeliveryTask task,
+            SimulationGateway gateway
+    ) {
+
+        /*
+         * Preserve legacy isolated-test behaviour
+         * when the pickup wait service is unavailable.
+         */
+
+        if (waitService == null) {
+            return false;
+        }
+
+        if (task.status() != DeliveryStatus.READY) {
+            return false;
+        }
+
+        boolean firstPickup =
+                task.pickupStopNo() == null
+                ||
+                task.pickupStopNo() <= 1;
+
+        if (!firstPickup) {
+            return false;
+        }
+
+        /*
+         * Never reposition a rider already working
+         * on the same order.
+         *
+         * This prevents restarting the pickup wait
+         * on every simulation tick.
+         */
+
+        if (task.orderId().equals(rider.activeOrderId())) {
+            return false;
+        }
+
+        /*
+         * Initialize the new demo route at the restaurant.
+         * Subsequent GPS movement starts after food pickup.
+         */
+
+        Optional<SimulationPickupWaitService.PickupWait>
+                existingWait = waitService.find(
+                        rider.riderId(),
+                        task.orderId(),
+                        task.pickupStopNo()
+                );
+
+        if (existingWait.isEmpty()) {
+
+            clearRiderWait(rider.riderId());
+
+            waitService.begin(
+                    rider.riderId(),
+                    task.orderId(),
+                    task.pickupStopNo()
+            );
+        }
+
+        holdAtRestaurant(
+                rider,
+                task,
+                gateway
+        );
+
+        return true;
+    }
+
+    // ==========================================
+    // MOVE TO CURRENT RESTAURANT
+    // ==========================================
 
     private void moveToPickup(
             SimulatedRider rider,
             DeliveryTask task,
             SimulationGateway gateway,
-            double elapsedSeconds
+            double elapsedSeconds,
+            Instant now
     ) {
 
-        RiderMovementService.MovementResult movement;
+        /*
+         * If rider is collecting food,
+         * do not calculate or apply movement.
+         */
 
-        if (jdbc == null) {
+        if (waitService != null) {
 
-            // Preserve the original standalone
-            // simulation constructor behaviour.
-
-            movement = movementService.moveTowards(
-                    rider.lat(),
-                    rider.lng(),
-                    task.pickupLat(),
-                    task.pickupLng(),
-                    rider.speedKmh(),
-                    elapsedSeconds,
-                    properties.getSpeedMultiplier(),
-                    properties.getArrivalToleranceMeters()
-            );
-
-        } else {
-
-            double remainingKm =
-                    GeoDistanceUtil.distanceInKm(
-                            rider.lat(),
-                            rider.lng(),
-                            task.pickupLat(),
-                            task.pickupLng()
-                    );
-
-            double phaseAgeSeconds =
-                    getPhaseAgeSeconds(
+            Optional<SimulationPickupWaitService.PickupWait>
+                    activeWait = waitService.find(
+                            rider.riderId(),
                             task.orderId(),
-                            DeliveryStatus.READY
+                            task.pickupStopNo()
                     );
 
-            double tickSeconds =
-                    Math.max(
-                            0.01,
-                            elapsedSeconds
-                    );
+            if (activeWait.isPresent()) {
 
-            double ageBeforeTick =
-                    Math.max(
-                            0.0,
-                            phaseAgeSeconds - tickSeconds
-                    );
+                waitAtRestaurant(
+                        rider,
+                        task,
+                        gateway,
+                        activeWait.get(),
+                        now
+                );
 
-            double remainingPickupSeconds =
-                    Math.max(
-                            tickSeconds,
-                            PICKUP_TARGET_SECONDS - ageBeforeTick
-                    );
-
-            // Calculate virtual movement speed based on
-            // the remaining distance and pickup deadline.
-
-            double requiredSpeedKmh =
-                    (remainingKm * 3600.0)
-                            / remainingPickupSeconds;
-
-            double pickupSpeedKmh =
-                    Math.max(
-                            1.0,
-                            Math.nextUp(requiredSpeedKmh)
-                    );
-
-            movement = movementService.moveTowards(
-                    rider.lat(),
-                    rider.lng(),
-                    task.pickupLat(),
-                    task.pickupLng(),
-                    pickupSpeedKmh,
-                    tickSeconds,
-                    1.0,
-                    PICKUP_ARRIVAL_TOLERANCE
-            );
+                return;
+            }
         }
 
-        gateway.publishLocation(
-                rider.riderId(),
-                movement.lat(),
-                movement.lng()
-        );
+        /*
+         * This movement is used for subsequent
+         * restaurants and already active pickup journeys.
+         */
+
+        double distanceKm =
+                GeoDistanceUtil.distanceInKm(
+                        rider.lat(),
+                        rider.lng(),
+                        task.pickupLat(),
+                        task.pickupLng()
+                );
+
+        boolean initialPickup =
+                task.pickupStopNo() == null
+                ||
+                task.pickupStopNo() <= 1;
+
+        double adaptiveSpeed =
+                AdaptiveRiderSpeed.pickupSpeed(
+                        distanceKm,
+                        rider.speedKmh(),
+                        properties.getSpeedMultiplier(),
+                        initialPickup,
+                        task.assignedAt(),
+                        now
+                );
+
+        RiderMovementService.MovementResult movement =
+                movementService.moveTowards(
+                        rider.lat(),
+                        rider.lng(),
+                        task.pickupLat(),
+                        task.pickupLng(),
+                        adaptiveSpeed,
+                        elapsedSeconds,
+                        properties.getSpeedMultiplier(),
+                        properties.getArrivalToleranceMeters()
+                );
 
         if (movement.arrived()) {
 
-            repository.update(
+            // Start pickup waiting at the next restaurant.
+
+            if (waitService != null) {
+
+                waitService.begin(
+                        rider.riderId(),
+                        task.orderId(),
+                        task.pickupStopNo()
+                );
+
+                holdAtRestaurant(
+                        rider,
+                        task,
+                        gateway
+                );
+
+                return;
+            }
+
+            // Legacy isolated-test compatibility.
+
+            gateway.publishLocation(
                     rider.riderId(),
-                    task.pickupLat(),
-                    task.pickupLng(),
-                    SimulationState.MOVING_TO_CUSTOMER,
-                    task.orderId()
+                    movement.lat(),
+                    movement.lng()
             );
 
-            gateway.markPickedUp(
-                    rider.riderId(),
-                    task.orderId()
+            completeRestaurantPickup(
+                    rider,
+                    task,
+                    gateway
             );
 
             return;
@@ -428,11 +533,153 @@ public class AutonomousRiderService {
                 SimulationState.MOVING_TO_PICKUP,
                 task.orderId()
         );
+
+        gateway.publishLocation(
+                rider.riderId(),
+                movement.lat(),
+                movement.lng()
+        );
     }
 
-    // =====================================================
-    // CUSTOMER DELIVERY MOVEMENT
-    // =====================================================
+    // ==========================================
+    // RESTAURANT PICKUP WAIT
+    // ==========================================
+
+    private void waitAtRestaurant(
+            SimulatedRider rider,
+            DeliveryTask task,
+            SimulationGateway gateway,
+            SimulationPickupWaitService.PickupWait wait,
+            Instant now
+    ) {
+
+        /*
+         * The existing wait service controls
+         * the 25-second pickup duration.
+         */
+
+        if (!wait.completed(now)) {
+
+            holdAtRestaurant(
+                    rider,
+                    task,
+                    gateway
+            );
+
+            return;
+        }
+
+        completeRestaurantPickup(
+                rider,
+                task,
+                gateway
+        );
+    }
+
+    // ==========================================
+    // HOLD AT RESTAURANT
+    // ==========================================
+
+    private void holdAtRestaurant(
+            SimulatedRider rider,
+            DeliveryTask task,
+            SimulationGateway gateway
+    ) {
+
+        /*
+         * Publish exactly the same coordinates
+         * throughout the pickup wait.
+         *
+         * No movement calculation takes place here.
+         */
+
+        repository.update(
+                rider.riderId(),
+                task.pickupLat(),
+                task.pickupLng(),
+                SimulationState.MOVING_TO_PICKUP,
+                task.orderId()
+        );
+
+        gateway.publishLocation(
+                rider.riderId(),
+                task.pickupLat(),
+                task.pickupLng()
+        );
+    }
+
+    // ==========================================
+    // COMPLETE RESTAURANT PICKUP
+    // ==========================================
+
+    private void completeRestaurantPickup(
+            SimulatedRider rider,
+            DeliveryTask task,
+            SimulationGateway gateway
+    ) {
+
+        /*
+         * Existing gateway validates:
+         *
+         * - Assigned rider
+         * - Correct restaurant sequence
+         * - Legal order transitions
+         * - Single or multiple restaurant pickup
+         */
+
+        gateway.markPickedUp(
+                rider.riderId(),
+                task.orderId()
+        );
+
+        if (waitService != null) {
+
+            waitService.clear(
+                    rider.riderId(),
+                    task.orderId(),
+                    task.pickupStopNo()
+            );
+        }
+
+        Optional<DeliveryTask> nextTask =
+                gateway.findAssignedDemoOrder(
+                        rider.riderId()
+                );
+
+        /*
+         * If another restaurant remains,
+         * continue to that restaurant.
+         *
+         * Otherwise move to customer destination.
+         */
+
+        SimulationState nextState =
+                nextTask.isPresent()
+                &&
+                nextTask.get().status() == DeliveryStatus.READY
+
+                        ? SimulationState.MOVING_TO_PICKUP
+
+                        : SimulationState.MOVING_TO_CUSTOMER;
+
+        repository.update(
+                rider.riderId(),
+                task.pickupLat(),
+                task.pickupLng(),
+                nextState,
+                task.orderId()
+        );
+
+        gateway.publishLocation(
+                rider.riderId(),
+                task.pickupLat(),
+                task.pickupLng()
+        );
+    }
+
+    // ==========================================
+    // MOVE TO CUSTOMER
+    // ==========================================
 
     private void moveToCustomer(
             SimulatedRider rider,
@@ -441,108 +688,59 @@ public class AutonomousRiderService {
             double elapsedSeconds
     ) {
 
-        RiderMovementService.MovementResult movement;
+        clearRiderWait(rider.riderId());
 
-        if (jdbc == null) {
+        double distanceKm =
+                GeoDistanceUtil.distanceInKm(
+                        rider.lat(),
+                        rider.lng(),
+                        task.deliveryLat(),
+                        task.deliveryLng()
+                );
 
-            movement = movementService.moveTowards(
-                    rider.lat(),
-                    rider.lng(),
-                    task.deliveryLat(),
-                    task.deliveryLng(),
-                    rider.speedKmh(),
-                    elapsedSeconds,
-                    properties.getSpeedMultiplier(),
-                    properties.getArrivalToleranceMeters()
-            );
+        double adaptiveSpeed =
+                AdaptiveRiderSpeed.deliverySpeed(
+                        distanceKm,
+                        rider.speedKmh(),
+                        properties.getSpeedMultiplier()
+                );
 
-        } else {
+        /*
+         * Existing adaptive speed controls
+         * smooth movement and deceleration.
+         */
 
-            double remainingKm =
-                    GeoDistanceUtil.distanceInKm(
-                            rider.lat(),
-                            rider.lng(),
-                            task.deliveryLat(),
-                            task.deliveryLng()
-                    );
-
-            double routeDistanceKm =
-                    GeoDistanceUtil.distanceInKm(
-                            task.pickupLat(),
-                            task.pickupLng(),
-                            task.deliveryLat(),
-                            task.deliveryLng()
-                    );
-
-            double phaseAgeSeconds =
-                    getPhaseAgeSeconds(
-                            task.orderId(),
-                            DeliveryStatus.PICKED_UP
-                    );
-
-            double adaptiveSpeed =
-                    calculateAdaptiveSpeed(
-                            rider.speedKmh(),
-                            properties.getSpeedMultiplier(),
-                            remainingKm,
-                            routeDistanceKm,
-                            phaseAgeSeconds
-                    );
-
-            movement = movementService.moveTowards(
-                    rider.lat(),
-                    rider.lng(),
-                    task.deliveryLat(),
-                    task.deliveryLng(),
-                    adaptiveSpeed,
-                    elapsedSeconds,
-                    1.0,
-                    arrivalToleranceMeters()
-            );
-        }
-
-        gateway.publishLocation(
-                rider.riderId(),
-                movement.lat(),
-                movement.lng()
-        );
+        RiderMovementService.MovementResult movement =
+                movementService.moveTowards(
+                        rider.lat(),
+                        rider.lng(),
+                        task.deliveryLat(),
+                        task.deliveryLng(),
+                        adaptiveSpeed,
+                        elapsedSeconds,
+                        properties.getSpeedMultiplier(),
+                        properties.getArrivalToleranceMeters()
+                );
 
         if (movement.arrived()) {
 
-            if (jdbc == null) {
-
-                gateway.markDelivered(
-                        rider.riderId(),
-                        task.orderId()
-                );
-
-                repository.update(
-                        rider.riderId(),
-                        task.deliveryLat(),
-                        task.deliveryLng(),
-                        SimulationState.IDLE,
-                        null
-                );
-
-                return;
-            }
-
-            // Keep the rider at the exact destination.
-
-            repository.update(
-                    rider.riderId(),
-                    task.deliveryLat(),
-                    task.deliveryLng(),
-                    SimulationState.MOVING_TO_CUSTOMER,
-                    task.orderId()
-            );
-
-            // SimulationGatewayImpl creates the OTP
-            // confirmation instead of completing the order.
+            /*
+             * Existing gateway triggers arrival
+             * and OTP verification.
+             *
+             * Order must not be marked DELIVERED
+             * before successful customer confirmation.
+             */
 
             gateway.markDelivered(
                     rider.riderId(),
                     task.orderId()
+            );
+
+            holdAtDestination(
+                    rider,
+                    task,
+                    gateway
             );
 
             return;
@@ -555,368 +753,17 @@ public class AutonomousRiderService {
                 SimulationState.MOVING_TO_CUSTOMER,
                 task.orderId()
         );
-    }
 
-    // =====================================================
-    // ADAPTIVE DELIVERY SPEED
-    // =====================================================
-
-    private static double calculateAdaptiveSpeed(
-            double baseSpeedKmh,
-            double speedMultiplier,
-            double remainingKm,
-            double routeDistanceKm,
-            double phaseAgeSeconds
-    ) {
-
-        double cruiseSpeed =
-                calculateCruiseSpeed(
-                        baseSpeedKmh,
-                        speedMultiplier,
-                        routeDistanceKm
-                );
-
-        double accelerationLimit =
-                INITIAL_SPEED
-                        + Math.max(
-                                0.0,
-                                phaseAgeSeconds
-                        )
-                        * ACCELERATION_KMH_PER_SECOND;
-
-        double remainingMeters =
-                Math.max(
-                        0.0,
-                        remainingKm * 1000.0
-                );
-
-        double brakingLimit =
-                Math.sqrt(
-                        2.0
-                                * BRAKING_ACCELERATION
-                                * remainingMeters
-                ) * 3.6;
-
-        return Math.max(
-                MIN_APPROACH_SPEED,
-                Math.min(
-                        cruiseSpeed,
-                        Math.min(
-                                accelerationLimit,
-                                brakingLimit
-                        )
-                )
+        gateway.publishLocation(
+                rider.riderId(),
+                movement.lat(),
+                movement.lng()
         );
     }
 
-    // =====================================================
-    // DISTANCE-BASED CRUISE SPEED
-    // =====================================================
-
-    private static double calculateCruiseSpeed(
-            double baseSpeedKmh,
-            double speedMultiplier,
-            double routeDistanceKm
-    ) {
-
-        double distanceBonus =
-                5.0 * Math.sqrt(
-                        Math.max(
-                                0.0,
-                                routeDistanceKm
-                        )
-                );
-
-        double calculatedSpeed =
-                baseSpeedKmh
-                        * speedMultiplier
-                        + distanceBonus;
-
-        return Math.max(
-                MIN_CRUISE_SPEED,
-                Math.min(
-                        MAX_CRUISE_SPEED,
-                        calculatedSpeed
-                )
-        );
-    }
-
-    // =====================================================
-    // ETA COMPATIBILITY METHOD
-    // =====================================================
-
-    public static long estimateTravelSeconds(
-            double baseSpeedKmh,
-            double speedMultiplier,
-            double remainingKm,
-            double routeDistanceKm
-    ) {
-
-        return estimateTravelSeconds(
-                baseSpeedKmh,
-                speedMultiplier,
-                remainingKm,
-                routeDistanceKm,
-                FULL_ACCELERATION_SECONDS
-        );
-    }
-
-    // =====================================================
-    // ESTIMATE ACTUAL REMAINING DELIVERY TIME
-    // =====================================================
-
-    public static long estimateTravelSeconds(
-            double baseSpeedKmh,
-            double speedMultiplier,
-            double remainingKm,
-            double routeDistanceKm,
-            double phaseAgeSeconds
-    ) {
-
-        if (remainingKm <= 0.0) {
-
-            return 0L;
-        }
-
-        double remainingMeters =
-                remainingKm * 1000.0;
-
-        double age =
-                Math.max(
-                        0.0,
-                        phaseAgeSeconds
-                );
-
-        double totalSeconds = 0.0;
-
-        double cruiseSpeed =
-                calculateCruiseSpeed(
-                        baseSpeedKmh,
-                        speedMultiplier,
-                        routeDistanceKm
-                );
-
-        // Acceleration stage.
-
-        while (remainingMeters > 0.0
-                && age < FULL_ACCELERATION_SECONDS) {
-
-            double speedMetersPerSecond =
-                    calculateAdaptiveSpeed(
-                            baseSpeedKmh,
-                            speedMultiplier,
-                            remainingMeters / 1000.0,
-                            routeDistanceKm,
-                            age
-                    ) / 3.6;
-
-            double stepSeconds =
-                    Math.min(
-                            0.5,
-                            remainingMeters
-                                    / speedMetersPerSecond
-                    );
-
-            remainingMeters -=
-                    speedMetersPerSecond
-                            * stepSeconds;
-
-            totalSeconds += stepSeconds;
-
-            age += stepSeconds;
-        }
-
-        // Cruise stage.
-
-        double cruiseMetersPerSecond =
-                cruiseSpeed / 3.6;
-
-        double brakingDistance =
-                (cruiseMetersPerSecond
-                        * cruiseMetersPerSecond)
-                        / (2.0 * BRAKING_ACCELERATION);
-
-        double approachMeters =
-                Math.min(
-                        remainingMeters,
-                        Math.max(
-                                160.0,
-                                brakingDistance
-                        )
-                );
-
-        double cruiseMeters =
-                Math.max(
-                        0.0,
-                        remainingMeters - approachMeters
-                );
-
-        totalSeconds +=
-                cruiseMeters / cruiseMetersPerSecond;
-
-        remainingMeters = approachMeters;
-
-        // Gradual braking near the destination.
-
-        while (remainingMeters > 0.0) {
-
-            double stepMeters =
-                    Math.min(
-                            1.0,
-                            remainingMeters
-                    );
-
-            double sampleDistance =
-                    Math.max(
-                            0.0,
-                            remainingMeters
-                                    - stepMeters / 2.0
-                    );
-
-            double speedMetersPerSecond =
-                    calculateAdaptiveSpeed(
-                            baseSpeedKmh,
-                            speedMultiplier,
-                            sampleDistance / 1000.0,
-                            routeDistanceKm,
-                            FULL_ACCELERATION_SECONDS
-                    ) / 3.6;
-
-            totalSeconds +=
-                    stepMeters / speedMetersPerSecond;
-
-            remainingMeters -= stepMeters;
-        }
-
-        return (long) Math.ceil(totalSeconds);
-    }
-
-    // =====================================================
-    // GET ACTUAL ORDER PHASE AGE
-    // =====================================================
-
-    private double getPhaseAgeSeconds(
-            UUID orderId,
-            DeliveryStatus status
-    ) {
-
-        if (jdbc == null) {
-
-            return FULL_ACCELERATION_SECONDS;
-        }
-
-        String sql =
-                status == DeliveryStatus.READY
-                        ? """
-                          SELECT assigned_at AS phase_started
-                          FROM orders
-                          WHERE id = ?
-                          """
-                        : """
-                          SELECT picked_up_at AS phase_started
-                          FROM orders
-                          WHERE id = ?
-                          """;
-
-        return jdbc.query(
-                sql,
-                (rs, rowNum) -> {
-
-                    OffsetDateTime phaseStarted =
-                            rs.getObject(
-                                    "phase_started",
-                                    OffsetDateTime.class
-                            );
-
-                    if (phaseStarted == null) {
-
-                        return 0.0;
-                    }
-
-                    return Math.max(
-                            0.0,
-                            Duration.between(
-                                    phaseStarted.toInstant(),
-                                    Instant.now()
-                            ).toMillis() / 1000.0
-                    );
-                },
-                orderId
-        ).stream().findFirst().orElse(0.0);
-    }
-
-    // =====================================================
-    // FIND DELIVERY WAITING FOR OTP
-    // =====================================================
-
-    private Optional<DeliveryTask> findWaitingDelivery(
-            UUID riderId
-    ) {
-
-        if (jdbc == null) {
-
-            return Optional.empty();
-        }
-
-        return jdbc.query(
-                """
-                SELECT
-                    o.id,
-                    o.pickup_lat,
-                    o.pickup_lng,
-                    o.delivery_lat,
-                    o.delivery_lng
-
-                FROM delivery_confirmations dc
-
-                JOIN orders o
-                    ON o.id = dc.order_id
-
-                JOIN users restaurant
-                    ON restaurant.id = o.restaurant_id
-
-                WHERE dc.rider_id = ?
-
-                  AND o.rider_id = dc.rider_id
-
-                  AND dc.arrived_at IS NOT NULL
-
-                  AND dc.verified_at IS NULL
-
-                  AND o.status = 'PICKED_UP'
-
-                  AND o.auto_managed = TRUE
-
-                  AND restaurant.role = 'RESTAURANT'
-
-                  AND restaurant.email LIKE
-                      'demo-restaurant-%@tomato.invalid'
-
-                ORDER BY dc.arrived_at ASC
-
-                LIMIT 1
-                """,
-
-                (rs, rowNum) -> new DeliveryTask(
-                        rs.getObject(
-                                "id",
-                                UUID.class
-                        ),
-                        DeliveryStatus.AWAITING_CONFIRMATION,
-                        rs.getDouble("pickup_lat"),
-                        rs.getDouble("pickup_lng"),
-                        rs.getDouble("delivery_lat"),
-                        rs.getDouble("delivery_lng")
-                ),
-
-                riderId
-
-        ).stream().findFirst();
-    }
-
-    // =====================================================
-    // HOLD AT DESTINATION UNTIL OTP VERIFICATION
-    // =====================================================
+    // ==========================================
+    // HOLD AT DESTINATION UNTIL OTP
+    // ==========================================
 
     private void holdAtDestination(
             SimulatedRider rider,
@@ -924,11 +771,12 @@ public class AutonomousRiderService {
             SimulationGateway gateway
     ) {
 
-        gateway.publishLocation(
-                rider.riderId(),
-                task.deliveryLat(),
-                task.deliveryLng()
-        );
+        clearRiderWait(rider.riderId());
+
+        /*
+         * Rider remains at the customer destination.
+         * Do not travel back to any restaurant.
+         */
 
         repository.update(
                 rider.riderId(),
@@ -937,28 +785,43 @@ public class AutonomousRiderService {
                 SimulationState.MOVING_TO_CUSTOMER,
                 task.orderId()
         );
-    }
 
-    // =====================================================
-    // ARRIVAL TOLERANCE
-    // =====================================================
-
-    private double arrivalToleranceMeters() {
-
-        return Math.max(
-                0.0,
-                Math.min(
-                        properties.getArrivalToleranceMeters(),
-                        0.25
-                )
+        gateway.publishLocation(
+                rider.riderId(),
+                task.deliveryLat(),
+                task.deliveryLng()
         );
     }
 
-    // =====================================================
-    // RESET IDLE RIDER
-    // =====================================================
+    // ==========================================
+    // IDLE HEARTBEAT
+    // ==========================================
 
-    private void markIdle(SimulatedRider rider) {
+    private void publishIdleLocation(
+            SimulatedRider rider,
+            SimulationGateway gateway
+    ) {
+
+        gateway.publishLocation(
+                rider.riderId(),
+                rider.lat(),
+                rider.lng()
+        );
+
+        markIdle(rider);
+    }
+
+    // ==========================================
+    // RESET IDLE RIDER
+    // ==========================================
+
+    private void markIdle(
+            SimulatedRider rider
+    ) {
+
+        clearRiderWait(
+                rider.riderId()
+        );
 
         repository.update(
                 rider.riderId(),
@@ -969,9 +832,19 @@ public class AutonomousRiderService {
         );
     }
 
-    // =====================================================
-    // CALCULATE ELAPSED SIMULATION TIME
-    // =====================================================
+    private void clearRiderWait(
+            UUID riderId
+    ) {
+
+        if (waitService != null) {
+
+            waitService.clearRider(riderId);
+        }
+    }
+
+    // ==========================================
+    // ELAPSED SIMULATION TIME
+    // ==========================================
 
     private double calculateElapsedSeconds(
             Instant previousTick,
@@ -1001,9 +874,9 @@ public class AutonomousRiderService {
         );
     }
 
-    // =====================================================
+    // ==========================================
     // DELIVERY STATUS
-    // =====================================================
+    // ==========================================
 
     public enum DeliveryStatus {
 
@@ -1016,35 +889,74 @@ public class AutonomousRiderService {
         TERMINAL
     }
 
-    // =====================================================
+    // ==========================================
     // PENDING OFFER
-    // =====================================================
+    // ==========================================
 
     public record PendingOffer(
+
             UUID offerId,
+
             UUID orderId,
+
             Instant createdAt,
+
             Instant expiresAt
+
     ) {
     }
 
-    // =====================================================
+    // ==========================================
     // DELIVERY TASK
-    // =====================================================
+    // ==========================================
 
     public record DeliveryTask(
+
             UUID orderId,
+
             DeliveryStatus status,
+
             double pickupLat,
+
             double pickupLng,
+
             double deliveryLat,
-            double deliveryLng
+
+            double deliveryLng,
+
+            Integer pickupStopNo,
+
+            Instant assignedAt
+
     ) {
+
+        // Preserve six-argument constructor.
+
+        public DeliveryTask(
+                UUID orderId,
+                DeliveryStatus status,
+                double pickupLat,
+                double pickupLng,
+                double deliveryLat,
+                double deliveryLng
+        ) {
+
+            this(
+                    orderId,
+                    status,
+                    pickupLat,
+                    pickupLng,
+                    deliveryLat,
+                    deliveryLng,
+                    null,
+                    null
+            );
+        }
     }
 
-    // =====================================================
+    // ==========================================
     // SIMULATION GATEWAY CONTRACT
-    // =====================================================
+    // ==========================================
 
     public interface SimulationGateway {
 

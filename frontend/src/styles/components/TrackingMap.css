@@ -1,0 +1,1027 @@
+/* ==========================================
+   TRACKING HEADER - KEEP TITLE ONLY
+========================================== */
+
+.tracking-page
+.tracking-premium-heading:has(> .tracking-connection)
+> p {
+
+    display: none;
+}
+
+.tracking-page
+.tracking-premium-heading > .tracking-connection {
+
+    display: none;
+}
+
+.tracking-page
+.tracking-premium-heading {
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   EQUAL MAP AND SIDEBAR LAYOUT
+========================================== */
+
+.tracking-page .tracking-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.55fr)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 22px;
+}
+
+.tracking-page
+.tracking-layout > .tomato-tracking-map-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-self: stretch;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    margin: 0;
+
+    border: 1px solid var(--theme-border);
+
+    border-radius: 23px;
+
+    background: var(--theme-surface);
+
+    color: var(--theme-text);
+
+    box-shadow: var(--theme-shadow);
+}
+
+.tracking-page
+.tracking-layout > .tracking-sidebar {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-self: stretch;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    margin: 0;
+}
+
+.tracking-page
+.tracking-sidebar > .tracking-card {
+
+    margin: 0;
+
+    padding: 23px;
+
+    box-sizing: border-box;
+
+    border-radius: 23px;
+}
+
+.tracking-page
+.tracking-sidebar > .tracking-card:last-child {
+
+    flex: 1;
+}
+
+
+/* ==========================================
+   MAP HEADING
+========================================== */
+
+.tracking-page .tomato-map-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin: 0 0 20px;
+
+    flex-shrink: 0;
+}
+
+.tracking-page .tomato-map-header h2,
+
+.tracking-page .tracking-section-heading h2 {
+
+    margin: 0 0 6px;
+
+    font-size: 19px;
+
+    font-weight: 780;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.3px;
+
+    color: var(--theme-text);
+}
+
+.tracking-page .tomato-map-header p {
+
+    margin: 0;
+
+    color: var(--theme-text-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   MAP VIEW CONTROLS
+========================================== */
+
+.tomato-map-view-controls {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.tracking-page .tomato-map-fit {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 6px;
+
+    min-height: 35px;
+
+    padding: 8px 11px;
+
+    border: 1px solid var(--theme-border);
+
+    border-radius: 10px;
+
+    background: var(--theme-surface-secondary);
+
+    color: var(--theme-text);
+
+    font: inherit;
+
+    font-size: 10.5px;
+
+    font-weight: 650;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        border-color 180ms ease,
+        color 180ms ease,
+        background 180ms ease;
+}
+
+.tracking-page .tomato-map-fit:hover,
+
+.tracking-page .tomato-map-fit.selected {
+
+    border-color: #ef444470;
+
+    color: #ef4444;
+
+    background: #ef444410;
+}
+
+
+/* ==========================================
+   MAP SIZE
+========================================== */
+
+.tracking-page
+.tomato-tracking-map-card
+.tomato-map-wrapper {
+
+    position: relative;
+
+    display: block;
+
+    flex: 1 1 390px;
+
+    min-height: 390px;
+
+    width: 100%;
+
+    border: 1px solid var(--theme-border);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    background: #e9eadf;
+
+    isolation: isolate;
+}
+
+.tracking-page
+.tomato-map-wrapper > .tomato-leaflet-map {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    z-index: 0;
+
+    background: #e9eadf;
+
+    font: inherit;
+}
+
+
+/* ==========================================
+   NATURAL MAP COLORS
+========================================== */
+
+.tracking-page
+.tomato-leaflet-map .leaflet-tile-pane,
+
+.tracking-page
+.tomato-leaflet-map .leaflet-marker-pane,
+
+.tracking-page
+.tomato-leaflet-map .leaflet-tooltip-pane {
+
+    filter: none !important;
+
+    opacity: 1 !important;
+}
+
+.tracking-page
+.tomato-leaflet-map .leaflet-tile {
+
+    filter: none !important;
+
+    opacity: 1 !important;
+}
+
+
+/* ==========================================
+   MAP ZOOM CONTROLS
+========================================== */
+
+.tomato-leaflet-map
+.leaflet-control-zoom {
+
+    border: 1px solid #d5d9df;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 15px #14223c18;
+}
+
+.tomato-leaflet-map
+.leaflet-control-zoom a {
+
+    color: #334155;
+
+    background: #ffffff;
+
+    border-bottom-color: #e2e8f0;
+}
+
+.tomato-leaflet-map
+.leaflet-control-zoom a:hover {
+
+    background: #f1f5f9;
+}
+
+.tomato-leaflet-map
+.leaflet-control-attribution {
+
+    font-size: 10px;
+
+    background: #ffffffdf;
+
+    color: #334155;
+}
+
+.tomato-leaflet-map
+.leaflet-control-attribution a {
+
+    color: #1d4ed8;
+}
+
+
+/* ==========================================
+   MAP MARKER BASE
+========================================== */
+
+.tomato-map-marker {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    overflow: visible !important;
+
+    filter: none !important;
+
+    opacity: 1 !important;
+}
+
+.tomato-map-marker .tomato-map-pin {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    box-sizing: border-box;
+
+    border: 3px solid #ffffff;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 14px #0f172a35,
+        0 0 0 1px #0f172a12;
+
+    opacity: 1 !important;
+
+    overflow: visible;
+}
+
+
+/* ==========================================
+   SELECTED RESTAURANT - RED
+========================================== */
+
+.tomato-map-marker
+.tomato-map-pin.restaurant {
+
+    background: linear-gradient(
+        145deg,
+        #ff625c,
+        #e53935
+    ) !important;
+
+    box-shadow:
+        0 4px 14px #ef444445,
+        0 0 0 4px #ef444420;
+}
+
+
+/* ==========================================
+   OTHER RESTAURANTS - ORANGE
+========================================== */
+
+.tomato-map-marker
+.tomato-map-pin.other-restaurant {
+
+    background: linear-gradient(
+        145deg,
+        #fbbf24,
+        #f59e0b
+    ) !important;
+
+    border-width: 2px;
+
+    box-shadow:
+        0 3px 10px #f59e0b35;
+}
+
+.tomato-map-pin.other-restaurant
+.tomato-marker-glyph {
+
+    width: 21px;
+
+    height: 21px;
+}
+
+.tomato-map-pin.other-restaurant
+.tomato-marker-glyph svg {
+
+    width: 18px !important;
+
+    height: 18px !important;
+}
+
+
+/* ==========================================
+   DESTINATION - GREEN
+========================================== */
+
+.tomato-map-marker
+.tomato-map-pin.delivery {
+
+    background: linear-gradient(
+        145deg,
+        #2dd4a3,
+        #059669
+    ) !important;
+}
+
+
+/* ==========================================
+   RIDER - BLUE
+========================================== */
+
+.tomato-map-marker
+.tomato-map-pin.rider {
+
+    background: linear-gradient(
+        145deg,
+        #60a5fa,
+        #2563eb
+    ) !important;
+}
+
+.tomato-map-marker
+.tomato-map-pin.rider.stopped {
+
+    background: linear-gradient(
+        145deg,
+        #94a3b8,
+        #64748b
+    ) !important;
+}
+
+
+/* ==========================================
+   VISIBLE MARKER ICONS
+========================================== */
+
+.tomato-map-pin
+.tomato-marker-glyph {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 29px;
+
+    height: 29px;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: #ffffff !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+}
+
+.tomato-map-pin
+.tomato-marker-glyph svg {
+
+    display: block !important;
+
+    flex-shrink: 0;
+
+    width: 23px !important;
+
+    height: 23px !important;
+
+    overflow: visible !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    filter: none !important;
+
+    fill: none !important;
+
+    stroke: #ffffff !important;
+
+    stroke-width: 2 !important;
+}
+
+.tomato-map-pin
+.tomato-marker-glyph svg path,
+
+.tomato-map-pin
+.tomato-marker-glyph svg circle {
+
+    fill: none !important;
+
+    stroke: #ffffff !important;
+
+    stroke-width: 2 !important;
+
+    opacity: 1 !important;
+}
+
+.tomato-map-pin.rider
+.tomato-marker-glyph svg {
+
+    width: 27px !important;
+
+    height: 27px !important;
+}
+
+
+/* ==========================================
+   RIDER ANIMATION
+========================================== */
+
+.tomato-rider-pulse {
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: -4px;
+
+    border: 2px solid #3b82f685;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation:
+        tomato-rider-pulse
+        1.9s ease-out infinite;
+}
+
+@keyframes tomato-rider-pulse {
+
+    0% {
+
+        transform: scale(0.95);
+
+        opacity: 0.85;
+    }
+
+    100% {
+
+        transform: scale(1.75);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   LOCATION LABELS
+========================================== */
+
+.tomato-leaflet-map
+.tracking-map-label {
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    padding: 5px 9px;
+
+    color: #334155;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 3px 10px #0f172a18;
+
+    opacity: 1 !important;
+}
+
+.tomato-leaflet-map .restaurant-label {
+
+    color: #dc2626;
+
+    border-color: #ef444435;
+}
+
+.tomato-leaflet-map .other-restaurant-label {
+
+    color: #b45309;
+
+    border-color: #f59e0b40;
+}
+
+.tomato-leaflet-map .destination-label {
+
+    color: #047857;
+
+    border-color: #10b98130;
+}
+
+.tomato-leaflet-map .rider-label {
+
+    color: #1d4ed8;
+
+    border-color: #3b82f630;
+}
+
+
+/* ==========================================
+   ARRIVAL STATUS
+========================================== */
+
+.tomato-map-arrival-status {
+
+    position: absolute;
+
+    z-index: 700;
+
+    top: 13px;
+
+    left: 50%;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    transform: translateX(-50%);
+
+    max-width: calc(100% - 90px);
+
+    padding: 10px 15px;
+
+    border: 1px solid #a7f3d0;
+
+    border-radius: 12px;
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+    box-shadow:
+        0 4px 20px #14532d18;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    line-height: 1.5;
+
+    pointer-events: none;
+}
+
+.tomato-map-arrival-status svg {
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   POPUPS
+========================================== */
+
+.tomato-leaflet-map
+.leaflet-popup-content-wrapper,
+
+.tomato-leaflet-map
+.leaflet-popup-tip {
+
+    background: #ffffff !important;
+
+    color: #334155 !important;
+}
+
+.tomato-leaflet-map
+.leaflet-popup-content-wrapper {
+
+    border-radius: 12px;
+}
+
+.tomato-leaflet-map
+.leaflet-popup-content {
+
+    min-width: 140px;
+
+    margin: 13px 16px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.tomato-leaflet-map
+.leaflet-popup-content strong {
+
+    color: #0f172a;
+
+    font-size: 13px;
+}
+
+.tomato-leaflet-map
+.leaflet-popup-content p {
+
+    margin: 6px 0;
+
+    color: #64748b !important;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   MAP LEGEND
+========================================== */
+
+.tracking-page .tomato-map-legend {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    flex-shrink: 0;
+
+    gap: 15px;
+
+    margin: 0;
+
+    padding: 18px 0 4px;
+}
+
+.tracking-page .tomato-map-legend > div {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--theme-text-secondary);
+
+    font-size: 10.5px;
+
+    font-weight: 600;
+}
+
+.legend-other-restaurant {
+
+    color: #f59e0b;
+}
+
+.legend-restaurant {
+
+    color: #ef4444;
+}
+
+.legend-delivery {
+
+    color: #10b981;
+}
+
+.legend-rider {
+
+    color: #3b82f6;
+}
+
+
+/* ==========================================
+   EMPTY MAP
+========================================== */
+
+.tracking-page
+.tomato-tracking-map-empty {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 390px;
+
+    padding: 25px;
+
+    gap: 12px;
+
+    border: 1px solid var(--theme-border);
+
+    border-radius: 23px;
+
+    background: var(--theme-surface);
+
+    text-align: center;
+
+    color: var(--theme-text-muted);
+}
+
+.tomato-tracking-map-empty h3 {
+
+    margin: 0;
+
+    color: var(--theme-text);
+}
+
+.tomato-tracking-map-empty p {
+
+    margin: 0;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .tracking-page .tracking-layout {
+
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 1fr);
+
+        gap: 16px;
+    }
+
+    .tracking-page
+    .tracking-layout > .tomato-tracking-map-card,
+
+    .tracking-page
+    .tracking-sidebar > .tracking-card {
+
+        padding: 18px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .tracking-page .tracking-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .tracking-page
+    .tomato-tracking-map-card
+    .tomato-map-wrapper {
+
+        flex-basis: auto;
+
+        height: 420px;
+
+        min-height: 420px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .tracking-page
+    .tracking-layout > .tomato-tracking-map-card,
+
+    .tracking-page
+    .tracking-sidebar > .tracking-card {
+
+        padding: 15px;
+
+        border-radius: 18px;
+    }
+
+    .tracking-page .tomato-map-header {
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+    }
+
+    .tracking-page .tomato-map-header h2,
+
+    .tracking-page .tracking-section-heading h2 {
+
+        font-size: 17px;
+    }
+
+    .tracking-page
+    .tomato-tracking-map-card
+    .tomato-map-wrapper {
+
+        min-height: 345px;
+
+        height: 345px;
+    }
+
+    .tomato-map-view-controls {
+
+        flex-wrap: wrap;
+
+        gap: 6px;
+    }
+
+    .tracking-page .tomato-map-fit {
+
+        font-size: 10px;
+
+        padding: 7px 9px;
+    }
+
+    .tomato-leaflet-map
+    .tracking-map-label {
+
+        font-size: 9.5px;
+
+        padding: 4px 6px;
+    }
+
+    .tracking-page .tomato-map-legend {
+
+        gap: 12px;
+    }
+
+    .tracking-page .tomato-map-legend > div {
+
+        font-size: 10px;
+    }
+
+    .tomato-map-arrival-status {
+
+        font-size: 10px;
+
+        padding: 7px 10px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tomato-rider-pulse {
+
+        animation: none !important;
+    }
+}

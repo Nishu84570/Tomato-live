@@ -2,15 +2,11 @@ package Tomato_live.operations;
 
 import Tomato_live.dispatch.RiderOfferService;
 import Tomato_live.dispatch.dto.OfferResponse;
-
 import Tomato_live.order.Order;
 import Tomato_live.order.OrderStatus;
-
 import Tomato_live.order.dto.OrderResponse;
-
 import Tomato_live.restaurant.RestaurantProfile;
 import Tomato_live.restaurant.RestaurantProfileRepository;
-
 import Tomato_live.rider.RiderProfile;
 import Tomato_live.rider.RiderProfileRepository;
 import Tomato_live.rider.RiderLocationService;
@@ -19,19 +15,14 @@ import jakarta.persistence.EntityManager;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-
 import org.springframework.jdbc.core.JdbcTemplate;
-
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-
 import org.springframework.transaction.annotation.Transactional;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
@@ -44,66 +35,43 @@ public class ActorDashboardController {
     private static final int MAX_PAGE_SIZE = 100;
 
     private final EntityManager entityManager;
-
     private final RestaurantProfileRepository restaurantRepository;
-
     private final RiderProfileRepository riderRepository;
-
     private final RiderLocationService locationService;
-
     private final RiderOfferService offerService;
-
     private final JdbcTemplate jdbcTemplate;
-
     private final boolean simulationEnabled;
 
     public ActorDashboardController(
             EntityManager entityManager,
-
             RestaurantProfileRepository restaurantRepository,
-
             RiderProfileRepository riderRepository,
-
             RiderLocationService locationService,
-
             RiderOfferService offerService,
-
             JdbcTemplate jdbcTemplate,
-
             @Value("${tomato.simulation.enabled:false}")
             boolean simulationEnabled
     ) {
-
         this.entityManager = entityManager;
-
         this.restaurantRepository = restaurantRepository;
-
         this.riderRepository = riderRepository;
-
         this.locationService = locationService;
-
         this.offerService = offerService;
-
         this.jdbcTemplate = jdbcTemplate;
-
         this.simulationEnabled = simulationEnabled;
     }
 
-    // Restaurant kitchen workspace
+    // ==========================================
+    // RESTAURANT WORKSPACE
+    // ==========================================
 
     @GetMapping("/api/restaurants/me/workspace")
     @PreAuthorize("hasRole('RESTAURANT')")
     @Transactional(readOnly = true)
     public RestaurantWorkspace getRestaurantWorkspace(
-
             @AuthenticationPrincipal Jwt jwt,
-
-            @RequestParam(defaultValue = "0")
-            int page,
-
-            @RequestParam(defaultValue = "30")
-            int size
-
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "30") int size
     ) {
 
         validatePagination(page, size);
@@ -120,78 +88,75 @@ public class ActorDashboardController {
                                 )
                         );
 
-        List<OrderStatus> statuses = List.of(
-                OrderStatus.PLACED,
-                OrderStatus.ACCEPTED,
-                OrderStatus.READY
-        );
+        /*
+         * Legacy dashboard handles orders without
+         * a separate restaurant pickup plan.
+         *
+         * Orders containing pickup stops are handled
+         * by the RestaurantPickupController.
+         */
 
-        List<Order> rows = entityManager.createQuery(
+        List<Order> rows = entityManager.createNativeQuery(
                         """
-                        SELECT o
-                        FROM FoodOrder o
-                        WHERE o.restaurantId = :restaurantId
-                          AND o.status IN :statuses
-                        ORDER BY o.createdAt ASC, o.id ASC
+                        SELECT o.*
+                        FROM orders o
+                        WHERE o.restaurant_id = :restaurantId
+
+                          AND o.status IN (
+                              'PLACED',
+                              'ACCEPTED',
+                              'READY'
+                          )
+
+                          AND NOT EXISTS (
+                              SELECT 1
+                              FROM order_pickup_stops p
+                              WHERE p.order_id = o.id
+                          )
+
+                        ORDER BY o.created_at ASC, o.id ASC
                         """,
                         Order.class
                 )
-                .setParameter(
-                        "restaurantId",
-                        restaurantId
-                )
-                .setParameter(
-                        "statuses",
-                        statuses
-                )
+                .setParameter("restaurantId", restaurantId)
                 .setFirstResult(page * size)
                 .setMaxResults(size + 1)
                 .getResultList();
 
         boolean hasNext = rows.size() > size;
 
-        List<KitchenOrder> orders = rows.stream()
-                .limit(size)
-                .map(order -> new KitchenOrder(
-                        OrderResponse.from(order),
-                        order.isAutoManaged()
-                ))
-                .toList();
+        List<KitchenOrder> orders =
+                rows.stream()
+                        .limit(size)
+                        .map(order -> new KitchenOrder(
+                                OrderResponse.from(order),
+                                order.isAutoManaged()
+                        ))
+                        .toList();
 
         return new RestaurantWorkspace(
-
                 restaurantId,
-
                 profile.getLat(),
-
                 profile.getLng(),
-
                 profile.isAcceptingOrders(),
-
                 profile.isAutoManaged(),
-
                 profile.getDefaultPrepSeconds(),
-
                 orders,
-
                 page,
-
                 hasNext,
-
                 Instant.now()
-
         );
     }
 
-    // Rider delivery workspace
+    // ==========================================
+    // RIDER WORKSPACE
+    // ==========================================
 
     @GetMapping("/api/rider-dashboard/me")
     @PreAuthorize("hasRole('RIDER')")
     @Transactional(readOnly = true)
     public RiderWorkspace getRiderWorkspace(
-
             @AuthenticationPrincipal Jwt jwt
-
     ) {
 
         UUID riderId =
@@ -221,10 +186,7 @@ public class ActorDashboardController {
                                 """,
                                 Order.class
                         )
-                        .setParameter(
-                                "riderId",
-                                riderId
-                        )
+                        .setParameter("riderId", riderId)
                         .setParameter(
                                 "statuses",
                                 List.of(
@@ -284,42 +246,31 @@ public class ActorDashboardController {
                         );
 
         return new RiderWorkspace(
-
                 riderId,
-
                 profile.getCapacity(),
-
                 profile.getOccupiedSlots(),
-
                 profile.getRemainingCapacity(),
-
                 profile.isAvailable(),
-
                 location != null && location.online(),
-
                 autonomousMode,
-
                 location,
-
                 offers,
-
                 activeOrders,
-
                 hasMoreOrders,
-
                 Instant.now()
-
         );
     }
 
+    // ==========================================
+    // PAGINATION VALIDATION
+    // ==========================================
+
     private void validatePagination(int page, int size) {
 
-        if (
-                page < 0
+        if (page < 0
                 || page > 10000
                 || size < 1
-                || size > MAX_PAGE_SIZE
-        ) {
+                || size > MAX_PAGE_SIZE) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -328,63 +279,40 @@ public class ActorDashboardController {
         }
     }
 
+    // ==========================================
+    // RESPONSE RECORDS
+    // ==========================================
+
     public record KitchenOrder(
-
             OrderResponse order,
-
             boolean autoManaged
-
     ) {}
 
     public record RestaurantWorkspace(
-
             UUID restaurantId,
-
             double lat,
-
             double lng,
-
             boolean acceptingOrders,
-
             boolean autoManaged,
-
             int defaultPreparationSeconds,
-
             List<KitchenOrder> orders,
-
             int page,
-
             boolean hasNext,
-
             Instant observedAt
-
     ) {}
 
     public record RiderWorkspace(
-
             UUID riderId,
-
             int capacity,
-
             int occupiedSlots,
-
             int availableSlots,
-
             boolean available,
-
             boolean online,
-
             boolean autonomousMode,
-
             RiderLocationService.RiderLocation location,
-
             List<OfferResponse.Details> offers,
-
             List<OrderResponse> activeOrders,
-
             boolean hasMoreOrders,
-
             Instant observedAt
-
     ) {}
 }

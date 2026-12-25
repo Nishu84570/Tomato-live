@@ -25,8 +25,14 @@ public class RestaurantSelectionService {
     public RestaurantSelectionService(
             MenuCatalogRepository menuRepository
     ) {
+
         this.menuRepository = menuRepository;
     }
+
+
+    // ==========================================
+    // SINGLE RESTAURANT SELECTION
+    // ==========================================
 
     @Transactional(readOnly = true)
     public RestaurantQuote selectRestaurant(
@@ -41,42 +47,57 @@ public class RestaurantSelectionService {
 
     ) {
 
-        validateLocation(deliveryLat, deliveryLng);
+        validateLocation(
+                deliveryLat,
+                deliveryLng
+        );
 
         if (requestedItems == null
+
                 || requestedItems.isEmpty()
+
                 || requestedItems.size() > 50) {
 
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
+            throw badRequest(
                     "Provide between 1 and 50 food items"
             );
         }
 
-        Set<UUID> requestedIds = new HashSet<>();
+        Set<UUID> requestedIds =
+                new HashSet<>();
 
         for (RequestedItem item : requestedItems) {
 
             if (item == null
+
                     || item.menuItemId() == null
+
                     || item.quantity() < 1
+
                     || item.quantity() > 50) {
 
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
+                throw badRequest(
                         "Invalid food item or quantity"
                 );
             }
 
-            requestedIds.add(item.menuItemId());
+            requestedIds.add(
+                    item.menuItemId()
+            );
         }
 
         Map<UUID, MenuItem> originalItems =
+
                 menuRepository.findByIds(requestedIds)
+
                         .stream()
+
                         .collect(
+
                                 Collectors.toMap(
+
                                         MenuItem::id,
+
                                         Function.identity()
                                 )
                         );
@@ -84,59 +105,82 @@ public class RestaurantSelectionService {
         if (originalItems.size() != requestedIds.size()) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.NOT_FOUND,
+
                     "One or more food items do not exist"
             );
         }
 
         Map<String, Integer> quantities =
-                new HashMap<>();
+                new TreeMap<>();
 
         for (RequestedItem request : requestedItems) {
 
             MenuItem item =
-                    originalItems.get(request.menuItemId());
+                    originalItems.get(
+
+                            request.menuItemId()
+                    );
 
             if (preferredRestaurantId != null
+
                     && !preferredRestaurantId.equals(
+
                             item.restaurantId()
                     )) {
 
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
+                throw badRequest(
+
                         "Food item does not belong to the selected restaurant"
                 );
             }
 
             int totalQuantity = quantities.merge(
+
                     item.foodKey(),
+
                     request.quantity(),
+
                     Integer::sum
             );
 
             if (totalQuantity > 50) {
 
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
+                throw badRequest(
+
                         "Maximum quantity per dish is 50"
                 );
             }
         }
 
+
+        // ======================================
+        // FIND RESTAURANT CANDIDATES
+        // ======================================
+
         List<MenuCatalogRepository.RestaurantCandidate>
                 candidates =
+
                 menuRepository.findRestaurantCandidates(
+
                         quantities.keySet()
                 );
 
         Map<UUID, List<
                 MenuCatalogRepository.RestaurantCandidate
                 >> groupedCandidates =
+
                 candidates.stream()
+
                         .collect(
+
                                 Collectors.groupingBy(
+
                                         candidate ->
+
                                                 candidate.menuItem()
+
                                                         .restaurantId()
                                 )
                         );
@@ -146,9 +190,11 @@ public class RestaurantSelectionService {
 
         for (var entry : groupedCandidates.entrySet()) {
 
-            UUID restaurantId = entry.getKey();
+            UUID restaurantId =
+                    entry.getKey();
 
             if (preferredRestaurantId != null
+
                     && !preferredRestaurantId.equals(
                             restaurantId
                     )) {
@@ -157,46 +203,67 @@ public class RestaurantSelectionService {
             }
 
             List<MenuCatalogRepository.RestaurantCandidate>
-                    restaurantItems = entry.getValue();
+                    restaurantItems =
+                    entry.getValue();
 
             Map<String, MenuItem> menu =
+
                     restaurantItems.stream()
+
                             .map(
+
                                     MenuCatalogRepository
                                             .RestaurantCandidate
                                             ::menuItem
                             )
+
                             .collect(
+
                                     Collectors.toMap(
+
                                             MenuItem::foodKey,
+
                                             Function.identity()
                                     )
                             );
 
-            // Restaurant must supply the complete cart.
             if (!menu.keySet().containsAll(
+
                     quantities.keySet()
+
             )) {
+
                 continue;
             }
 
-            var restaurant = restaurantItems.getFirst();
+            var restaurant =
+                    restaurantItems.getFirst();
 
             double distanceKm =
-                    calculateDistance(
+
+                    MultiRestaurantPlanner.distanceKm(
 
                             restaurant.lat(),
+
                             restaurant.lng(),
 
                             deliveryLat,
+
                             deliveryLng
                     );
 
             if (distanceKm > MAX_DISTANCE_KM) {
+
                 continue;
             }
 
-            BigDecimal total = BigDecimal.ZERO;
+
+            // ==================================
+            // BUILD RESTAURANT FOOD QUOTE
+            // ==================================
+
+            BigDecimal total =
+                    BigDecimal.ZERO;
 
             int maximumPreparationTime = 0;
 
@@ -205,18 +272,28 @@ public class RestaurantSelectionService {
 
             for (var requested : quantities.entrySet()) {
 
-                MenuItem item = menu.get(requested.getKey());
-
-                int quantity = requested.getValue();
-
-                BigDecimal subtotal =
-                        item.price().multiply(
-                                BigDecimal.valueOf(quantity)
+                MenuItem item =
+                        menu.get(
+                                requested.getKey()
                         );
 
-                total = total.add(subtotal);
+                int quantity =
+                        requested.getValue();
+
+                BigDecimal subtotal =
+
+                        item.price().multiply(
+
+                                BigDecimal.valueOf(
+                                        quantity
+                                )
+                        );
+
+                total =
+                        total.add(subtotal);
 
                 maximumPreparationTime =
+
                         Math.max(
 
                                 maximumPreparationTime,
@@ -244,6 +321,7 @@ public class RestaurantSelectionService {
             }
 
             int preparationSeconds =
+
                     Math.max(
 
                             maximumPreparationTime,
@@ -251,24 +329,46 @@ public class RestaurantSelectionService {
                             restaurant.defaultPreparationSeconds()
                     );
 
-            int workloadDelay =
+            long workloadDelay =
+
                     Math.min(
 
-                            restaurant.activeOrders() * 30,
+                            Math.max(
 
-                            900
+                                    0L,
+
+                                    restaurant.activeOrders()
+
+                            ) * 30L,
+
+                            900L
                     );
 
-            preparationSeconds += workloadDelay;
+            preparationSeconds =
+
+                    (int) Math.min(
+
+                            8100L,
+
+                            Math.max(
+
+                                    5L,
+
+                                    preparationSeconds
+                                            + workloadDelay
+                            )
+                    );
 
             double travelSeconds =
 
                     distanceKm
+
                             * ROAD_DISTANCE_FACTOR
+
                             / AVERAGE_SPEED_KMH
+
                             * 3600;
 
-            // Lower score means better restaurant.
             double score =
 
                     preparationSeconds
@@ -311,20 +411,25 @@ public class RestaurantSelectionService {
                 .min(
 
                         Comparator
+
                                 .comparingDouble(
+
                                         RestaurantQuote::score
                                 )
 
                                 .thenComparing(
+
                                         RestaurantQuote::total
                                 )
 
                                 .thenComparing(
+
                                         RestaurantQuote::restaurantId
                                 )
                 )
 
                 .orElseThrow(
+
                         () -> new ResponseStatusException(
 
                                 HttpStatus.CONFLICT,
@@ -334,69 +439,52 @@ public class RestaurantSelectionService {
                 );
     }
 
+
+    // ==========================================
+    // VALIDATION
+    // ==========================================
+
     private void validateLocation(
+
             double lat,
+
             double lng
+
     ) {
 
         if (!Double.isFinite(lat)
+
                 || !Double.isFinite(lng)
-                || lat < -90
-                || lat > 90
-                || lng < -180
-                || lng > 180) {
 
-            throw new ResponseStatusException(
+                || Math.abs(lat) > 90
 
-                    HttpStatus.BAD_REQUEST,
+                || Math.abs(lng) > 180) {
 
+            throw badRequest(
                     "Invalid delivery coordinates"
             );
         }
     }
 
-    private double calculateDistance(
 
-            double lat1,
+    private ResponseStatusException badRequest(
 
-            double lng1,
-
-            double lat2,
-
-            double lng2
+            String message
 
     ) {
 
-        double earthRadius = 6371.0;
+        return new ResponseStatusException(
 
-        double dLat = Math.toRadians(lat2 - lat1);
+                HttpStatus.BAD_REQUEST,
 
-        double dLng = Math.toRadians(lng2 - lng1);
-
-        double a =
-
-                Math.sin(dLat / 2)
-                        * Math.sin(dLat / 2)
-
-                        + Math.cos(Math.toRadians(lat1))
-
-                        * Math.cos(Math.toRadians(lat2))
-
-                        * Math.sin(dLng / 2)
-
-                        * Math.sin(dLng / 2);
-
-        a = Math.max(0, Math.min(1, a));
-
-        double c = 2 * Math.atan2(
-
-                Math.sqrt(a),
-
-                Math.sqrt(1 - a)
+                message
         );
-
-        return earthRadius * c;
     }
+
+
+    // ==========================================
+    // DTOs
+    // ==========================================
 
     public record RequestedItem(
 
@@ -404,8 +492,8 @@ public class RestaurantSelectionService {
 
             int quantity
 
-    ) {
-    }
+    ) {}
+
 
     public record SelectedItem(
 
@@ -421,8 +509,12 @@ public class RestaurantSelectionService {
 
             BigDecimal subtotal
 
-    ) {
-    }
+    ) {}
+
+
+    // ==========================================
+    // BACKWARD COMPATIBLE CHECKOUT QUOTE
+    // ==========================================
 
     public record RestaurantQuote(
 
@@ -446,8 +538,74 @@ public class RestaurantSelectionService {
 
             double score,
 
-            List<SelectedItem> items
+            List<SelectedItem> items,
+
+            PickupPlan pickupPlan
 
     ) {
+
+        // Existing single-restaurant constructor.
+
+        public RestaurantQuote(
+
+                UUID restaurantId,
+
+                String restaurantName,
+
+                double pickupLat,
+
+                double pickupLng,
+
+                boolean autoManaged,
+
+                BigDecimal total,
+
+                int preparationSeconds,
+
+                double distanceKm,
+
+                int activeOrders,
+
+                double score,
+
+                List<SelectedItem> items
+
+        ) {
+
+            this(
+
+                    restaurantId,
+
+                    restaurantName,
+
+                    pickupLat,
+
+                    pickupLng,
+
+                    autoManaged,
+
+                    total,
+
+                    preparationSeconds,
+
+                    distanceKm,
+
+                    activeOrders,
+
+                    score,
+
+                    items,
+
+                    null
+            );
+        }
+
+
+        public boolean isMultiRestaurant() {
+
+            return pickupPlan != null
+
+                    && pickupPlan.multiRestaurant();
+        }
     }
 }

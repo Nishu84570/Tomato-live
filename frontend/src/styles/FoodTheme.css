@@ -1,0 +1,538 @@
+/* ==========================================
+   TOMATO LIVE
+   GLOBAL FOOD DESIGN SYSTEM
+
+   Light: Matcha Cream & Chili Coral
+   Dark:  Midnight Plum & Rose Gold
+========================================== */
+
+
+/* ==========================================
+   LIGHT THEME — Matcha Cream & Chili Coral
+========================================== */
+
+:root,
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --food-background: #f8f6f2;
+    --food-surface: #ffffff;
+    --food-panel: #f1ede6;
+    --food-input: #ffffff;
+
+    --food-text: #181412;
+    --food-muted: #6b6159;
+    --food-border: #e5ddd2;
+
+    --food-tomato: #ff4438;
+    --food-tomato-dark: #d92d22;
+    --food-tomato-soft: #fff0ee;
+
+    --food-basil: #10945c;
+    --food-basil-soft: #e6f7ef;
+
+    --food-saffron: #f59e0b;
+    --food-saffron-soft: #fef6e0;
+
+    --food-teal: #0d9488;
+    --food-plum: #ea580c;
+
+    --food-danger: #e11d48;
+    --food-danger-soft: #ffe4e8;
+
+    --food-shadow:
+        0 14px 36px rgba(24, 20, 18, 0.06),
+        0 2px 10px rgba(255, 68, 56, 0.05);
+
+    --food-button: linear-gradient(120deg, #ff4438 0%, #ff6a2b 55%, #ffa11a 100%);
+    --food-heading: linear-gradient(100deg, #ff3b30 0%, #ff7b00 48%, #e11d48 100%);
+}
+
+
+/* ==========================================
+   DARK THEME — Midnight Plum & Rose Gold
+========================================== */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --food-background: #0b0d14;
+    --food-surface: #131724;
+    --food-panel: #1b2030;
+    --food-input: #171b28;
+
+    --food-text: #f7f4fb;
+    --food-muted: #a6a0b8;
+    --food-border: #2a3147;
+
+    --food-tomato: #ff5c7c;
+    --food-tomato-dark: #e04162;
+    --food-tomato-soft: rgba(255, 92, 124, 0.16);
+
+    --food-basil: #34d399;
+    --food-basil-soft: rgba(52, 211, 153, 0.15);
+
+    --food-saffron: #f6c46b;
+    --food-saffron-soft: rgba(246, 196, 107, 0.15);
+
+    --food-teal: #38bdf8;
+    --food-plum: #c084fc;
+
+    --food-danger: #fb7185;
+    --food-danger-soft: rgba(251, 113, 133, 0.16);
+
+    --food-shadow:
+        0 18px 46px rgba(3, 5, 12, 0.62),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+
+    --food-button: linear-gradient(120deg, #ff5c7c 0%, #f472b6 50%, #f6c46b 100%);
+    --food-heading: linear-gradient(100deg, #ff758f 0%, #f6c46b 52%, #c084fc 100%);
+}
+
+
+/* ==========================================
+   GLOBAL EXISTING THEME TOKENS
+========================================== */
+
+html[data-theme] {
+    --theme-background: var(--food-background) !important;
+    --theme-surface: var(--food-surface) !important;
+    --theme-surface-secondary: var(--food-panel) !important;
+    --theme-border: var(--food-border) !important;
+
+    --theme-text: var(--food-text) !important;
+    --theme-text-secondary: var(--food-muted) !important;
+    --theme-text-muted: var(--food-muted) !important;
+
+    --theme-primary: var(--food-tomato) !important;
+    --theme-primary-hover: var(--food-tomato-dark) !important;
+    --theme-primary-soft: var(--food-tomato-soft) !important;
+
+    --theme-success: var(--food-basil) !important;
+    --theme-success-soft: var(--food-basil-soft) !important;
+
+    --theme-warning: var(--food-saffron) !important;
+    --theme-warning-soft: var(--food-saffron-soft) !important;
+
+    --theme-danger: var(--food-danger) !important;
+    --theme-danger-soft: var(--food-danger-soft) !important;
+
+    --theme-shadow: var(--food-shadow) !important;
+
+    --background: var(--food-background) !important;
+    --surface: var(--food-surface) !important;
+    --text: var(--food-text) !important;
+    --muted: var(--food-muted) !important;
+    --border: var(--food-border) !important;
+    --primary: var(--food-tomato) !important;
+    --primary-dark: var(--food-tomato-dark) !important;
+    --primary-light: var(--food-tomato-soft) !important;
+    --success: var(--food-basil) !important;
+
+    background-color: var(--food-background);
+    color: var(--food-text);
+    scrollbar-color: var(--food-border) var(--food-background);
+}
+
+
+/* ==========================================
+   GLOBAL APPLICATION BACKGROUND
+========================================== */
+
+html[data-theme] body,
+html[data-theme] #root,
+html[data-theme] .tomato-site-shell {
+    background-color: var(--food-background) !important;
+    color: var(--food-text);
+}
+
+html[data-theme] .tomato-site-content {
+    background:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(255, 68, 56, 0.08), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 90% 10%, rgba(16, 148, 92, 0.06), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 8% 20%, rgba(245, 158, 11, 0.06), transparent 60%),
+        var(--food-background);
+}
+
+html[data-theme="dark"] .tomato-site-content {
+    background:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(255, 92, 124, 0.14), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 90% 12%, rgba(246, 196, 107, 0.09), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 10% 25%, rgba(56, 189, 248, 0.07), transparent 60%),
+        var(--food-background);
+}
+
+html[data-theme] ::selection {
+    background: var(--food-tomato-soft);
+    color: var(--food-tomato);
+}
+
+
+/* ==========================================
+   NAVBAR, DROPDOWN & FOOTER
+========================================== */
+
+html[data-theme] .tomato-site-header.tn-header {
+    --tn-background: rgba(255, 255, 255, 0.82) !important;
+    --tn-surface: var(--food-surface) !important;
+    --tn-input: var(--food-panel) !important;
+    --tn-text: var(--food-text) !important;
+    --tn-muted: var(--food-muted) !important;
+    --tn-border: var(--food-border) !important;
+    --tn-accent: var(--food-tomato) !important;
+    --tn-green: var(--food-basil) !important;
+    --tn-danger: var(--food-danger) !important;
+    --tn-theme-icon: var(--food-saffron) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .tomato-site-header.tn-header {
+    --tn-background: rgba(19, 23, 36, 0.82) !important;
+}
+
+html[data-theme] .tn-menu-item:hover,
+html[data-theme] .tn-menu-active,
+html[data-theme] .tn-menu-icon,
+html[data-theme] .tn-role-badge {
+    background-color: var(--food-tomato-soft);
+    color: var(--food-tomato);
+}
+
+html[data-theme] .tn-avatar {
+    background-color: var(--food-basil-soft);
+    color: var(--food-basil);
+}
+
+html[data-theme] .tn-account-trigger.tn-account-open {
+    box-shadow: 0 0 0 3px var(--food-tomato-soft);
+}
+
+html[data-theme] .tomato-site-footer {
+    background: var(--food-surface) !important;
+    border-color: var(--food-border) !important;
+}
+
+html[data-theme] .tomato-brand {
+    color: var(--food-text);
+}
+
+html[data-theme] .tomato-footer-copyright,
+html[data-theme] .tomato-footer-brand > span,
+html[data-theme] .tomato-footer-links a {
+    color: var(--food-muted);
+}
+
+
+/* ==========================================
+   HOME PAGE & CARDS
+========================================== */
+
+html[data-theme] .tl-home {
+    --tl-ring-red: var(--food-tomato) !important;
+    --tl-ring-orange: var(--food-saffron) !important;
+    --tl-ring-purple: var(--food-plum) !important;
+    --tl-ring-blue: var(--food-basil) !important;
+    --tl-border-dark: var(--food-border) !important;
+    --tl-border-dark-hover: var(--food-tomato) !important;
+    --tl-gradient: var(--food-heading) !important;
+    --tl-red: var(--food-tomato) !important;
+    --tl-red-dark: var(--food-tomato-dark) !important;
+    --tl-ink: var(--food-text) !important;
+    --tl-muted: var(--food-muted) !important;
+    --tl-border: var(--food-border) !important;
+    --tl-cream: var(--food-background) !important;
+}
+
+html[data-theme] .tl-home .tl-food-card,
+html[data-theme] .ta-food-card {
+    background-color: var(--food-surface);
+    border-color: var(--food-border);
+    color: var(--food-text);
+    box-shadow: var(--food-shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-theme] .tl-home .tl-food-card:hover,
+html[data-theme] .ta-food-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--food-tomato);
+}
+
+html[data-theme] .tl-restaurant-name,
+html[data-theme] .tl-prep-time,
+html[data-theme] .ta-food-description {
+    color: var(--food-muted);
+}
+
+html[data-theme] .tl-add-button,
+html[data-theme] .ta-food-add {
+    color: var(--food-basil);
+    background-color: var(--food-basil-soft);
+    border-color: var(--food-border);
+    transition: transform 0.18s ease;
+}
+
+html[data-theme] .tl-add-button:hover,
+html[data-theme] .ta-food-add:hover {
+    transform: scale(1.03);
+}
+
+html[data-theme] .tl-checkout-button,
+html[data-theme] .tl-buy-button,
+html[data-theme] .tl-pay-btn {
+    background: var(--food-button) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px rgba(255, 68, 56, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme] .tl-checkout-button:hover,
+html[data-theme] .tl-buy-button:hover,
+html[data-theme] .tl-pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(255, 68, 56, 0.36);
+}
+
+
+/* ==========================================
+   FEATURE TOKENS (ORDERS, QUIZ, AUTH, ETC.)
+========================================== */
+
+html[data-theme] .orders-page {
+    --op-card: var(--food-surface) !important;
+    --op-panel: var(--food-panel) !important;
+    --op-text: var(--food-text) !important;
+    --op-muted: var(--food-muted) !important;
+    --op-border: var(--food-border) !important;
+    --op-red: var(--food-danger) !important;
+    --op-blue: var(--food-teal) !important;
+    --op-green: var(--food-basil) !important;
+    --op-orange: var(--food-saffron) !important;
+}
+
+html[data-theme] .qa-page,
+html[data-theme] .qa-modal {
+    --qa-card: var(--food-surface) !important;
+    --qa-panel: var(--food-panel) !important;
+    --qa-text: var(--food-text) !important;
+    --qa-ink: var(--food-text) !important;
+    --qa-muted: var(--food-muted) !important;
+    --qa-border: var(--food-border) !important;
+    --qa-green: var(--food-basil) !important;
+    --qa-purple: var(--food-plum) !important;
+    --qa-gold: var(--food-saffron) !important;
+    --qa-blue: var(--food-teal) !important;
+    --qa-red: var(--food-tomato) !important;
+    --qa-shadow: var(--food-shadow) !important;
+}
+
+html[data-theme] .qa-easy { --level-color: var(--food-basil); --level-soft: var(--food-basil-soft); --level-border: var(--food-border); }
+html[data-theme] .qa-medium { --level-color: var(--food-saffron); --level-soft: var(--food-saffron-soft); --level-border: var(--food-border); }
+html[data-theme] .qa-hard { --level-color: var(--food-tomato); --level-soft: var(--food-tomato-soft); --level-border: var(--food-border); }
+
+html[data-theme] .ta-auth-page {
+    --auth-background: var(--food-background) !important;
+    --auth-card: var(--food-surface) !important;
+    --auth-input: var(--food-input) !important;
+    --auth-text: var(--food-text) !important;
+    --auth-muted: var(--food-muted) !important;
+    --auth-border: var(--food-border) !important;
+    --auth-accent: var(--food-tomato) !important;
+    --auth-green: var(--food-basil) !important;
+    --auth-danger: var(--food-danger) !important;
+    --auth-shadow: rgba(255, 68, 56, 0.16) !important;
+}
+
+html[data-theme] .ta-auth-tabs a.active {
+    background-color: var(--food-tomato-soft);
+    border-color: var(--food-border);
+    color: var(--food-tomato);
+}
+
+html[data-theme] .ta-auth-background-glow {
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(251, 191, 36, 0.18), transparent 38%),
+        radial-gradient(ellipse at 90% 80%, rgba(255, 68, 56, 0.16), transparent 40%);
+}
+
+html[data-theme] .notification-center {
+    --nc-surface: var(--food-surface) !important;
+    --nc-background: var(--food-background) !important;
+    --nc-secondary: var(--food-panel) !important;
+    --nc-text: var(--food-text) !important;
+    --nc-muted: var(--food-muted) !important;
+    --nc-border: var(--food-border) !important;
+    --nc-purple: var(--food-tomato) !important;
+    --nc-blue: var(--food-teal) !important;
+    --nc-green: var(--food-basil) !important;
+    --nc-red: var(--food-danger) !important;
+    --nc-amber: var(--food-saffron) !important;
+}
+
+html[data-theme] .sd-shell {
+    --sd-surface: var(--food-surface) !important;
+    --sd-surface-alt: var(--food-panel) !important;
+    --sd-text: var(--food-text) !important;
+    --sd-muted: var(--food-muted) !important;
+    --sd-border: var(--food-border) !important;
+    --sd-purple: var(--food-tomato) !important;
+    --sd-blue: var(--food-teal) !important;
+    --sd-green: var(--food-basil) !important;
+    --sd-amber: var(--food-saffron) !important;
+}
+
+html[data-theme] .sd-capacity-track > div {
+    background: linear-gradient(90deg, var(--food-tomato), var(--food-saffron), var(--food-basil));
+}
+
+html[data-theme] .amp-smart-picker {
+    --amp-smart-success: var(--food-basil) !important;
+    --amp-smart-danger: var(--food-danger) !important;
+    --amp-smart-accent: var(--food-tomato) !important;
+}
+
+html[data-theme] .amp-preview,
+html[data-theme] .amp-tabs,
+html[data-theme] .amp-url-field input {
+    background-color: var(--food-panel);
+    border-color: var(--food-border);
+    color: var(--food-text);
+}
+
+
+/* ==========================================
+   SHARED SURFACES, INPUTS, TEXT & DIALOGS
+========================================== */
+
+html[data-theme] :is(
+    .orders-page, .tracking-page, .tomato-wallet-page, .wallet-page,
+    .workspace-page, .support-page, .checkout-page, .actor-dashboard,
+    .admin-dashboard, .arena-page
+) {
+    color: var(--food-text);
+}
+
+html[data-theme] :is(
+    .customer-order-card, .orders-kpi, .cs-cart, .tracking-kpi, .tracking-card,
+    .tomato-tracking-map-card, .tomato-wallet-balance, .tomato-reward-card,
+    .tomato-wallet-methods, .wallet-transaction-panel, .wallet-transaction-kpi,
+    .wallet-kpi, .wallet-earn-panel, .workspace-profile, .workspace-kpi,
+    .workspace-module, .actor-kpi, .actor-order-card, .actor-profile-summary,
+    .actor-location-panel, .operations-kpi, .operations-panel, .admin-inspector,
+    .support-sidebar, .support-chat-panel, .checkout-card, .arena-card,
+    .arena-kpi, .arena-difficulty, .quiz-session-card, .am-card, .am-premium-card,
+    .orders-confirm-dialog, .quiz-confirm-dialog, .order-details-dialog,
+    .order-receipt-dialog, .profile-edit-dialog
+) {
+    background-color: var(--food-surface) !important;
+    border-color: var(--food-border);
+    color: var(--food-text);
+    box-shadow: var(--food-shadow);
+}
+
+html[data-theme] :is(
+    .orders-filters, .order-detail-fields, .order-details, .tracking-detail-list,
+    .tracking-order-option, .wallet-transaction-filters, .wallet-cashback-details,
+    .actor-order-facts, .operations-utilization, .operations-metric-row,
+    .operations-delay-kpis, .operations-legend-dot, .support-order-card,
+    .support-quick-card, .support-result, .support-fact, .support-tool-item,
+    .checkout-location-option, .checkout-selected-restaurant, .quiz-option,
+    .quiz-question-number, .am-fact, .am-fact-tile, .am-mini-kpi
+) {
+    background-color: var(--food-panel);
+    border-color: var(--food-border);
+}
+
+html[data-theme] :is(
+    .orders-search, .admin-search-box, .support-composer,
+    .checkout-coordinate-grid, .tl-filter-bar select, .tl-search,
+    .tn-staff-profile
+) {
+    background-color: var(--food-input);
+    color: var(--food-text);
+    border-color: var(--food-border);
+}
+
+html[data-theme] :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    color: var(--food-text);
+    caret-color: var(--food-tomato);
+    accent-color: var(--food-tomato);
+}
+
+html[data-theme] :is(input, textarea)::placeholder {
+    color: var(--food-muted);
+}
+
+html[data-theme] :is(
+    .order-short-id, .order-created-date, .order-step-label, .orders-filter-note,
+    .wallet-transaction-filter-note, .wallet-transaction-info time,
+    .workspace-profile-details p, .tracking-map-note, .support-message-meta,
+    .support-observed, .operations-source-label, .admin-snapshot-info,
+    .actor-location-disclosure
+) {
+    color: var(--food-muted);
+}
+
+
+/* ==========================================
+   CHARTS, HEADINGS, CTAS & SCROLLBAR
+========================================== */
+
+html[data-theme] .recharts-cartesian-axis-tick-value { fill: var(--food-muted); }
+html[data-theme] .recharts-cartesian-grid line { stroke: var(--food-border); }
+html[data-theme] .recharts-default-tooltip {
+    background-color: var(--food-surface) !important;
+    border-color: var(--food-border) !important;
+    color: var(--food-text) !important;
+}
+
+html[data-theme] :is(.ta-auth-gradient-heading, .sd-gradient-heading),
+html[data-theme] .notification-heading h2,
+html[data-theme] .orders-page-header h1,
+html[data-theme] .qa-header h1 {
+    background-image: var(--food-heading) !important;
+    background-size: 300% 100% !important;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: food-heading-flow 7s linear infinite;
+}
+
+@keyframes food-heading-flow {
+    from { background-position: 0% 50%; }
+    to { background-position: 300% 50%; }
+}
+
+html[data-theme] :is(
+    .ta-auth-submit, .checkout-primary, .tl-checkout-button,
+    .orders-confirm-button, .qa-primary, .quiz-primary-button
+) {
+    background: var(--food-button);
+    color: #ffffff;
+}
+
+html[data-theme] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-theme] ::-webkit-scrollbar-track { background: var(--food-background); }
+html[data-theme] ::-webkit-scrollbar-thumb { background: var(--food-border); border-radius: 10px; }
+
+html[data-theme] :is(button, a, input, textarea, select):focus-visible {
+    outline-color: var(--food-tomato);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme] :is(
+        .ta-auth-gradient-heading, .sd-gradient-heading,
+        .notification-heading h2, .orders-page-header h1, .qa-header h1
+    ) {
+        animation: none;
+    }
+
+    html[data-theme] :is(
+        .tl-home .tl-food-card, .ta-food-card, .tl-add-button,
+        .ta-food-add, .tl-checkout-button, .tl-buy-button, .tl-pay-btn
+    ) {
+        transition: none;
+    }
+}

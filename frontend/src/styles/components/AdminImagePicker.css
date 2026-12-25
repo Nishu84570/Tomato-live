@@ -1,0 +1,489 @@
+/* ==========================================
+   MANAGEMENT AVATAR
+========================================== */
+
+.amp-avatar {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    flex: 0 0 65px;
+
+    width: 65px;
+    height: 65px;
+
+    overflow: hidden;
+
+    border-radius: 17px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--amp-tone, #8054d5) 35%,
+        transparent
+    );
+
+    color: var(--amp-tone, #8054d5);
+
+    background: color-mix(
+        in srgb,
+        var(--amp-tone, #8054d5) 12%,
+        transparent
+    );
+
+    transition:
+        transform 0.25s;
+}
+
+
+.amp-avatar-restaurants {
+
+    --amp-tone: var(--am-purple, #8054d5);
+}
+
+
+.amp-avatar-riders {
+
+    --amp-tone: var(--am-blue, #3978d7);
+
+    border-radius: 50%;
+}
+
+
+.amp-avatar-food {
+
+    --amp-tone: var(--am-gold, #ac791c);
+}
+
+
+.amp-avatar img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.amp-default-avatar {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+
+        circle at 25% 20%,
+
+        color-mix(
+            in srgb,
+            var(--amp-tone) 22%,
+            transparent
+        ),
+
+        transparent 75%
+    );
+}
+
+
+.amp-avatar-large {
+
+    flex: none;
+
+    width: 180px;
+    height: 145px;
+
+    border-radius: 18px;
+}
+
+
+.amp-avatar-large.amp-avatar-riders {
+
+    width: 125px;
+    height: 125px;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   IMAGE PICKER
+========================================== */
+
+.amp-picker {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 16px;
+
+    background: var(--am-panel);
+
+    border: 1px solid var(--am-border);
+
+    border-radius: 15px;
+}
+
+
+.amp-heading {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+.amp-heading > strong {
+
+    color: var(--am-text);
+
+    font-size: 13px;
+
+    font-weight: 750;
+}
+
+
+.amp-picker .amp-remove {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 9px;
+
+    color: var(--am-red);
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: 650;
+}
+
+
+.amp-picker .amp-remove:hover:not(:disabled) {
+
+    background: color-mix(
+        in srgb,
+        var(--am-red) 9%,
+        transparent
+    );
+}
+
+
+/* ==========================================
+   UPLOAD / URL SOURCE TABS
+========================================== */
+
+.amp-tabs {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 5px;
+
+    padding: 5px;
+
+    background: var(--am-card);
+
+    border: 1px solid var(--am-border);
+
+    border-radius: 11px;
+}
+
+
+.amp-picker .amp-tabs button {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 8px;
+
+    color: var(--am-muted);
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+
+.amp-picker .amp-tabs button.active {
+
+    color: var(--am-purple);
+
+    background: color-mix(
+        in srgb,
+        var(--am-purple) 13%,
+        transparent
+    );
+
+    border-color: color-mix(
+        in srgb,
+        var(--am-purple) 20%,
+        transparent
+    );
+}
+
+
+/* ==========================================
+   LIVE PREVIEW
+========================================== */
+
+.amp-preview {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 165px;
+
+    padding: 12px;
+
+    background: var(--am-card);
+
+    border: 1px dashed var(--am-border);
+
+    border-radius: 13px;
+}
+
+
+.amp-picker .amp-upload-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 11px 15px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--am-purple) 30%,
+        var(--am-border)
+    );
+
+    border-radius: 10px;
+
+    color: var(--am-purple);
+
+    background: color-mix(
+        in srgb,
+        var(--am-purple) 10%,
+        transparent
+    );
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.amp-picker .amp-upload-button:hover:not(:disabled) {
+
+    background: color-mix(
+        in srgb,
+        var(--am-purple) 18%,
+        transparent
+    );
+}
+
+
+/* ==========================================
+   URL INPUT
+========================================== */
+
+.amp-url-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+
+.amp-url-field label {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    color: var(--am-text);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+html[data-theme] .amp-picker .amp-url-field input,
+.amp-picker .amp-url-field input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 13px;
+
+    background: var(--am-card);
+
+    color: var(--am-text);
+
+    border: 1px solid var(--am-border);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    outline: none;
+}
+
+
+.amp-picker .amp-url-field input:focus {
+
+    border-color: var(--am-purple);
+
+    box-shadow:
+
+        0 0 0 3px
+
+        color-mix(
+            in srgb,
+            var(--am-purple) 12%,
+            transparent
+        );
+}
+
+
+.amp-picker small {
+
+    color: var(--am-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   IMAGE ERROR
+========================================== */
+
+.amp-error {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 11px;
+
+    color: var(--am-red);
+
+    background: color-mix(
+        in srgb,
+        var(--am-red) 9%,
+        transparent
+    );
+
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+
+.amp-error > svg {
+
+    flex-shrink: 0;
+}
+
+
+.amp-picker button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+.amp-picker button:focus-visible {
+
+    outline: 2px solid var(--am-purple);
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   IMAGE PROCESSING ANIMATION
+========================================== */
+
+.amp-spin {
+
+    animation:
+        amp-spin 0.8s linear infinite;
+}
+
+
+@keyframes amp-spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .amp-picker *,
+
+    .amp-avatar {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

@@ -1,0 +1,233 @@
+/* =====================================================
+   TOMATO LIVE - TRACKING CATEGORY TABS
+===================================================== */
+
+.tracking-category-tabs {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    margin: 0 auto 25px;
+
+    padding: 7px;
+
+    box-sizing: border-box;
+
+    background: var(--theme-surface, #191a23);
+
+    border: 1px solid var(--theme-border, #30313c);
+
+    border-radius: 17px;
+}
+
+
+/* =====================================================
+   TAB BUTTON
+===================================================== */
+
+.tracking-category-tab {
+
+    --tab-color: #a1a1aa;
+
+    --tab-rgb: 161, 161, 170;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 24px;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    background: transparent;
+
+    color: var(--theme-text-muted, #a1a1aa);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease,
+        border-color 200ms ease;
+}
+
+
+/* =====================================================
+   CATEGORY COLOURS
+===================================================== */
+
+.tracking-category-tab.completed {
+
+    --tab-color: #22c55e;
+
+    --tab-rgb: 34, 197, 94;
+}
+
+.tracking-category-tab.receive {
+
+    --tab-color: #fb7185;
+
+    --tab-rgb: 244, 63, 94;
+}
+
+.tracking-category-tab.moving {
+
+    --tab-color: #60a5fa;
+
+    --tab-rgb: 59, 130, 246;
+}
+
+
+/* =====================================================
+   SELECTED TAB
+===================================================== */
+
+.tracking-category-tab.active {
+
+    color: var(--tab-color);
+
+    background: rgba(var(--tab-rgb), 0.10);
+
+    border-color: rgba(var(--tab-rgb), 0.25);
+}
+
+.tracking-category-tab:hover {
+
+    color: var(--tab-color);
+
+    background: rgba(var(--tab-rgb), 0.06);
+}
+
+.tracking-category-tab.active:hover {
+
+    background: rgba(var(--tab-rgb), 0.13);
+}
+
+.tracking-category-tab svg {
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   DYNAMIC ORDER GRID
+===================================================== */
+
+.tracking-page .tracking-tab-order-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+    width: 100%;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   FULL WIDTH ORDER CARDS
+===================================================== */
+
+.tracking-page .tracking-tab-order-grid
+> .tracking-order-option {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 100%;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   AUTOMATIC FULL WIDTH LAST CARD
+
+   1 Order  = Full Width
+   2 Orders = Half + Half
+   3 Orders = Half + Half + Full
+   4 Orders = Half + Half + Half + Half
+   5 Orders = Half + Half + Half + Half + Full
+===================================================== */
+
+.tracking-page .tracking-tab-order-grid
+> .tracking-order-option:last-child:nth-child(odd) {
+
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .tracking-page .tracking-tab-order-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-category-tabs {
+
+        width: 100%;
+
+        gap: 3px;
+
+        padding: 5px;
+    }
+
+    .tracking-category-tab {
+
+        flex: 1;
+
+        padding: 12px 8px;
+
+        gap: 6px;
+
+        font-size: 11px;
+
+        white-space: normal;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .tracking-category-tab {
+
+        flex-direction: column;
+
+        padding: 10px 5px;
+
+        font-size: 10px;
+    }
+}

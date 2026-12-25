@@ -1,0 +1,189 @@
+/* PIN code input */
+
+.da-pin-input {
+    position: relative;
+}
+
+.da-pin-input input {
+    padding-right: 42px;
+}
+
+.da-pin-input > svg {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    margin-top: -10px;
+}
+
+.da-spinner {
+    color: var(--cs-accent);
+    animation: da-spin .8s linear infinite;
+}
+
+.da-verified {
+    color: var(--cs-success);
+    animation: da-pop .3s ease-out;
+}
+
+/* Location loading */
+
+.da-loading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    padding: 13px;
+    border: 1px solid var(--cs-border);
+    border-radius: 10px;
+    background: var(--cs-panel);
+    color: var(--cs-muted);
+    font-size: 13px;
+}
+
+.da-loading-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cs-accent),
+        transparent
+    );
+    animation: da-progress 1.2s ease-in-out infinite;
+}
+
+/* Successful location detection */
+
+.da-location-found {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+    border: 1px solid #16854a30;
+    border-radius: 11px;
+    background: var(--cs-success-bg);
+    color: var(--cs-success);
+    animation: da-pop .3s ease-out;
+}
+
+.da-location-found div {
+    display: grid;
+    gap: 4px;
+}
+
+.da-location-found strong {
+    font-size: 13px;
+}
+
+.da-location-found small {
+    font-size: 11px;
+    opacity: .85;
+}
+
+.da-gps {
+    width: 100%;
+}
+
+.da-note {
+    margin: 0;
+    padding: 12px;
+    border-radius: 9px;
+    color: var(--cs-muted);
+    background: var(--cs-panel);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Simulation information */
+
+.da-demo-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    border: 1px solid #d9770640;
+    border-radius: 11px;
+    background: #fff5e7;
+    color: #92500e;
+}
+
+.da-demo-note > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.da-demo-note strong {
+    font-size: 14px;
+}
+
+.da-demo-note p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.da-demo-consent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.da-demo-consent input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #d97706;
+}
+
+html[data-theme="dark"] .da-demo-note {
+    background: #322718;
+    color: #ffc477;
+    border-color: #ffc47735;
+}
+
+/* Animations */
+
+@keyframes da-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes da-progress {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(320%);
+    }
+}
+
+@keyframes da-pop {
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .da-spinner,
+    .da-verified,
+    .da-loading-line,
+    .da-location-found {
+        animation: none;
+    }
+}

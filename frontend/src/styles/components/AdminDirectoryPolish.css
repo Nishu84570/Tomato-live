@@ -1,0 +1,910 @@
+@property --am-card-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@property --am-fact-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+
+/* ==========================================
+   INTERACTIVE SUMMARY KPIS
+========================================== */
+
+html[data-theme] .am-management .am-kpi-button,
+.am-management .am-kpi-button {
+
+    width: 100%;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    appearance: none;
+}
+
+
+.am-management .am-kpi-selected {
+
+    box-shadow:
+
+        0 0 0 2px
+
+        color-mix(
+            in srgb,
+            var(--am-accent) 23%,
+            transparent
+        ),
+
+        var(--am-shadow);
+}
+
+
+/* ==========================================
+   PREMIUM DIRECTORY CARDS
+========================================== */
+
+html[data-theme] .am-management .am-premium-card,
+.am-management .am-premium-card {
+
+    position: relative;
+
+    gap: 16px;
+
+    padding: 18px;
+
+    overflow: hidden;
+
+    border: 1.5px solid transparent;
+
+    border-radius: 20px;
+
+    background:
+
+        linear-gradient(
+
+            var(--am-card),
+
+            var(--am-card)
+
+        ) padding-box,
+
+        conic-gradient(
+
+            from var(--am-card-angle),
+
+            var(--am-border) 0deg,
+
+            var(--am-border) 240deg,
+
+            var(--am-purple) 300deg,
+
+            var(--am-blue) 330deg,
+
+            var(--am-border) 360deg
+
+        ) border-box;
+
+    animation:
+        am-premium-ring 10s linear infinite;
+
+    box-shadow: var(--am-shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.am-premium-card:nth-child(2n) {
+
+    animation-delay: -3s;
+}
+
+
+.am-premium-card:nth-child(3n) {
+
+    animation-delay: -6s;
+}
+
+
+.am-management .am-premium-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+
+        0 10px 30px
+
+        color-mix(
+            in srgb,
+            var(--am-purple) 12%,
+            transparent
+        );
+}
+
+
+.am-management .am-premium-card.am-item-removed {
+
+    background: var(--am-card);
+
+    border: 1px dashed var(--am-border);
+
+    animation: none;
+}
+
+
+/* ==========================================
+   ACTOR CARD HEADER
+========================================== */
+
+.am-management .am-premium-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+
+.am-premium-actor-card .am-premium-header {
+
+    min-height: 90px;
+}
+
+
+.am-premium-actor-card .amp-avatar {
+
+    width: 76px;
+    height: 76px;
+
+    flex: 0 0 76px;
+
+    box-shadow:
+
+        0 0 0 4px
+
+        color-mix(
+            in srgb,
+            var(--amp-tone) 7%,
+            transparent
+        );
+}
+
+
+.am-premium-actor-card
+.amp-avatar-restaurants {
+
+    border-radius: 20px;
+}
+
+
+.am-premium-actor-card
+.amp-avatar-riders {
+
+    border-radius: 50%;
+}
+
+
+.am-premium-header .am-item-name h3 {
+
+    color: var(--am-text);
+
+    margin: 0 0 5px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+}
+
+
+.am-identity {
+
+    display: inline-block;
+
+    margin-bottom: 5px;
+
+    color: var(--am-purple);
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+
+.am-premium-header
+.am-identity-email {
+
+    display: block;
+
+    max-width: 100%;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: var(--am-muted);
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   LARGE FOOD PHOTO
+========================================== */
+
+.am-management
+.am-premium-food-card {
+
+    padding: 12px;
+
+    gap: 15px;
+}
+
+
+.am-food-photo {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    height: 210px;
+
+    overflow: hidden;
+
+    background: var(--am-panel);
+
+    border: 1px solid var(--am-border);
+
+    border-radius: 14px;
+}
+
+
+.am-food-photo > img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition:
+        transform 0.4s ease;
+}
+
+
+.am-premium-food-card:hover
+.am-food-photo > img {
+
+    transform: scale(1.045);
+}
+
+
+/* Existing SmartFoodImage fallback */
+
+.am-food-photo > div {
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-height: 0 !important;
+
+    border-radius: 0 !important;
+}
+
+
+.am-food-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.am-premium-food-card
+.am-premium-header,
+
+.am-premium-food-card
+.am-premium-facts,
+
+.am-premium-food-card
+.am-item-description,
+
+.am-premium-food-card
+.am-premium-detail,
+
+.am-premium-food-card
+.am-premium-footer {
+
+    margin-left: 4px;
+
+    margin-right: 4px;
+}
+
+
+/* ==========================================
+   MINI KPI GRID
+========================================== */
+
+.am-premium-facts {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+
+/* ==========================================
+   KPI ACCENT COLORS
+========================================== */
+
+.am-fact-blue {
+
+    --fact-tone: var(--am-blue);
+}
+
+
+.am-fact-green {
+
+    --fact-tone: var(--am-green);
+}
+
+
+.am-fact-gold {
+
+    --fact-tone: var(--am-gold);
+}
+
+
+.am-fact-purple {
+
+    --fact-tone: var(--am-purple);
+}
+
+
+.am-fact-red {
+
+    --fact-tone: var(--am-red);
+}
+
+
+/* ==========================================
+   ANIMATED MINI KPI TILES
+========================================== */
+
+html[data-theme] .am-management .am-fact,
+.am-management .am-fact {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 132px;
+
+    padding: 13px 5px;
+
+    color: var(--fact-tone);
+
+    background:
+
+        linear-gradient(
+
+            var(--am-panel),
+
+            var(--am-panel)
+
+        ) padding-box,
+
+        conic-gradient(
+
+            from var(--am-fact-angle),
+
+            var(--am-border) 0deg,
+
+            var(--am-border) 220deg,
+
+            var(--fact-tone) 290deg,
+
+            color-mix(
+
+                in srgb,
+
+                var(--fact-tone) 30%,
+
+                var(--am-border)
+
+            ) 340deg,
+
+            var(--am-border) 360deg
+
+        ) border-box;
+
+    border: 1.5px solid transparent;
+
+    border-radius: 13px;
+
+    font-family: inherit;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    animation:
+        am-fact-spin 7s linear infinite;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.am-fact:nth-child(2) {
+
+    animation-delay: -2s;
+}
+
+
+.am-fact:nth-child(3) {
+
+    animation-delay: -4s;
+}
+
+
+.am-management .am-fact:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+
+        0 6px 19px
+
+        color-mix(
+            in srgb,
+            var(--fact-tone) 13%,
+            transparent
+        );
+}
+
+
+/* ==========================================
+   MINI KPI ICONS
+========================================== */
+
+.am-fact-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 12px;
+
+    color: var(--fact-tone);
+
+    background: color-mix(
+        in srgb,
+        var(--fact-tone) 12%,
+        transparent
+    );
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.am-fact:hover
+.am-fact-icon {
+
+    transform: scale(1.12) rotate(-5deg);
+}
+
+
+/* ==========================================
+   MINI KPI VALUES
+========================================== */
+
+html[data-theme] .am-management .am-fact strong,
+.am-management .am-fact strong {
+
+    display: block;
+
+    max-width: 100%;
+
+    color: var(--fact-tone);
+
+    font-size: clamp(17px, 1.65vw, 24px);
+
+    font-weight: 850;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.55px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+html[data-theme] .am-management .am-fact-label,
+.am-management .am-fact-label {
+
+    color: var(--am-muted);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    line-height: 1.35;
+}
+
+
+/* ==========================================
+   SELECTED MINI KPI
+========================================== */
+
+html[data-theme] .am-management .am-fact-selected,
+.am-management .am-fact-selected {
+
+    box-shadow:
+
+        0 0 0 2px
+
+        color-mix(
+            in srgb,
+            var(--fact-tone) 25%,
+            transparent
+        );
+}
+
+
+.am-fact-details {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 11px 13px;
+
+    color: var(--am-muted);
+
+    background: var(--am-panel);
+
+    border: 1px solid var(--am-border);
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    animation:
+        am-detail-enter 0.2s ease both;
+}
+
+
+.am-fact-details > span {
+
+    flex: 1;
+}
+
+
+.am-fact-details button {
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 3px;
+
+    color: var(--am-muted);
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 7px;
+}
+
+
+.am-fact-details button:hover {
+
+    color: var(--am-purple);
+}
+
+
+/* ==========================================
+   LOCATION AND STATUS DETAILS
+========================================== */
+
+.am-premium-detail {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0;
+
+    color: var(--am-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+.am-premium-detail svg {
+
+    flex-shrink: 0;
+
+    color: var(--am-purple);
+}
+
+
+.am-premium-detail span {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   BALANCED FOOTER
+========================================== */
+
+.am-premium-footer {
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    padding-top: 12px;
+
+    margin-top: auto;
+}
+
+
+.am-premium-footer small {
+
+    flex-basis: 100%;
+}
+
+
+.am-premium-footer
+.am-secondary-button {
+
+    min-height: 39px;
+
+    padding: 9px 12px;
+}
+
+
+.am-premium-footer
+.am-remove-button,
+
+.am-premium-footer
+.am-restore-button {
+
+    min-height: 39px;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes am-premium-ring {
+
+    from {
+
+        --am-card-angle: 0deg;
+    }
+
+    to {
+
+        --am-card-angle: 360deg;
+    }
+}
+
+
+@keyframes am-fact-spin {
+
+    from {
+
+        --am-fact-angle: 0deg;
+    }
+
+    to {
+
+        --am-fact-angle: 360deg;
+    }
+}
+
+
+@keyframes am-detail-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-4px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1150px) {
+
+    .am-food-photo {
+
+        height: 190px;
+    }
+
+    .am-premium-actor-card
+    .amp-avatar {
+
+        width: 65px;
+        height: 65px;
+
+        flex-basis: 65px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    html[data-theme] .am-management .am-premium-card,
+
+    .am-management .am-premium-card {
+
+        padding: 15px;
+    }
+
+
+    .am-food-photo {
+
+        height: 210px;
+    }
+
+
+    .am-management .am-fact {
+
+        min-height: 119px;
+
+        padding: 11px 5px;
+    }
+
+
+    .am-fact-icon {
+
+        width: 34px;
+        height: 34px;
+    }
+
+
+    .am-management .am-fact strong {
+
+        font-size: 20px;
+    }
+
+
+    .am-premium-header
+    .am-item-name h3 {
+
+        font-size: 16px;
+    }
+
+
+    .am-premium-footer {
+
+        justify-content: flex-end;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .am-premium-facts {
+
+        gap: 6px;
+    }
+
+
+    .am-management .am-fact-label {
+
+        font-size: 10px;
+    }
+
+
+    .am-food-photo {
+
+        height: 175px;
+    }
+
+
+    .am-premium-footer > button {
+
+        flex: 1;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.am-management .am-fact:focus-visible,
+
+.am-management .am-kpi-button:focus-visible {
+
+    outline: 2px solid var(--am-purple);
+
+    outline-offset: 3px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .am-premium-card,
+
+    .am-fact,
+
+    .am-fact-icon,
+
+    .am-fact-details,
+
+    .am-food-photo img {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}

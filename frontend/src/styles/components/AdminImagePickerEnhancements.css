@@ -1,0 +1,370 @@
+/* ==========================================
+   SMART ADMIN IMAGE PICKER
+========================================== */
+
+.amp-smart-picker {
+    --amp-smart-success: #34d399;
+    --amp-smart-danger: #fb7185;
+    --amp-smart-accent: #a78bfa;
+    --amp-smart-overlay: rgba(14, 16, 25, 0.78);
+}
+
+
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
+[data-theme="light"] .amp-smart-picker,
+.light .amp-smart-picker {
+    --amp-smart-success: #047857;
+    --amp-smart-danger: #be123c;
+    --amp-smart-accent: #6d28d9;
+    --amp-smart-overlay: rgba(255, 255, 255, 0.86);
+}
+
+
+/* ==========================================
+   IMAGE PREVIEW
+========================================== */
+
+.amp-smart-preview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 195px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.amp-smart-preview .amp-avatar-large {
+    width: min(100%, 240px);
+    height: 165px;
+    overflow: hidden;
+}
+
+.amp-smart-preview .amp-avatar-large img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    animation: amp-smart-image-enter 0.4s ease;
+}
+
+@keyframes amp-smart-image-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.amp-preview-loading {
+    border-color: var(--amp-smart-accent);
+
+    box-shadow:
+        inset 0 0 24px rgba(139, 92, 246, 0.08);
+}
+
+.amp-preview-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    background: var(--amp-smart-overlay);
+
+    backdrop-filter: blur(7px);
+
+    color: inherit;
+
+    text-align: center;
+
+    animation: amp-smart-image-enter 0.2s ease;
+}
+
+.amp-preview-overlay svg {
+    color: var(--amp-smart-accent);
+}
+
+.amp-preview-overlay span {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+
+/* ==========================================
+   VERIFIED IMAGE
+========================================== */
+
+.amp-preview-verified {
+    border-color: var(--amp-smart-success);
+
+    box-shadow:
+        inset 0 0 24px rgba(16, 185, 129, 0.05);
+}
+
+.amp-verified-badge {
+    position: absolute;
+
+    right: 12px;
+    bottom: 12px;
+
+    z-index: 4;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    border-radius: 9px;
+
+    background: #064e3b;
+
+    color: #a7f3d0;
+
+    border: 1px solid #059669;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    animation: amp-verified-enter 0.35s ease;
+}
+
+@keyframes amp-verified-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   IMAGE URL INPUT
+========================================== */
+
+.amp-smart-picker .amp-url-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.amp-smart-picker .amp-url-field label {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.amp-smart-picker .amp-url-field input {
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    font-size: 13px;
+
+    padding: 13px 14px;
+
+    border-radius: 11px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.amp-smart-picker .amp-url-field input:focus {
+    outline: 2px solid var(--amp-smart-accent);
+    outline-offset: 1px;
+}
+
+.amp-smart-picker
+.amp-url-field
+input[aria-invalid="true"] {
+    border-color: var(--amp-smart-danger);
+
+    box-shadow:
+        0 0 0 3px rgba(244, 63, 94, 0.08);
+}
+
+.amp-smart-picker .amp-url-field small {
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   SUCCESS FEEDBACK
+========================================== */
+
+.amp-feedback {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+.amp-feedback-success {
+    color: var(--amp-smart-success);
+
+    border: 1px solid rgba(16, 185, 129, 0.25);
+
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.amp-feedback-success svg {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   ERROR FEEDBACK
+========================================== */
+
+.amp-smart-error {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 13px 14px;
+
+    border-radius: 10px;
+
+    color: var(--amp-smart-danger);
+
+    background: rgba(244, 63, 94, 0.08);
+
+    border: 1px solid rgba(244, 63, 94, 0.22);
+}
+
+.amp-smart-error > svg {
+    flex-shrink: 0;
+
+    margin-top: 1px;
+}
+
+.amp-smart-error > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.amp-smart-error strong {
+    font-size: 13px;
+}
+
+.amp-smart-error span {
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.amp-smart-error small {
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   SPINNER ANIMATION
+========================================== */
+
+.amp-smart-picker .amp-spin {
+    animation: amp-smart-spin 0.85s linear infinite;
+}
+
+@keyframes amp-smart-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+
+    .amp-smart-preview {
+        min-height: 175px;
+    }
+
+    .amp-smart-preview .amp-avatar-large {
+        width: min(100%, 200px);
+        height: 140px;
+    }
+
+    .amp-verified-badge {
+        font-size: 10px;
+
+        padding: 5px 8px;
+    }
+
+    .amp-feedback,
+    .amp-smart-error {
+        padding: 10px 12px;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .amp-smart-picker *,
+    .amp-smart-picker *::before,
+    .amp-smart-picker *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,691 @@
+/* =========================
+   CHECKOUT THEME
+========================= */
+
+:is(.cs-dialog, .cs-standalone, .cs-cart) {
+    --cs-bg: #ffffff;
+    --cs-panel: #f7f8fa;
+    --cs-text: #202124;
+    --cs-muted: #747780;
+    --cs-border: #e5e7eb;
+    --cs-accent: #e53935;
+    --cs-success: #138a50;
+    --cs-success-bg: #eaf8ef;
+
+    color: var(--cs-text);
+}
+
+html[data-theme="dark"]
+:is(.cs-dialog, .cs-standalone, .cs-cart) {
+    --cs-bg: #181a1f;
+    --cs-panel: #22252d;
+    --cs-text: #f3f4f6;
+    --cs-muted: #a1a7b3;
+    --cs-border: #343740;
+    --cs-accent: #ff625b;
+    --cs-success: #58d99d;
+    --cs-success-bg: #183729;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.cs-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(540px, calc(100% - 24px));
+    max-height: 92dvh;
+    padding: 28px;
+    overflow-y: auto;
+
+    background: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    border-radius: 24px;
+
+    box-shadow: 0 24px 80px #0004;
+    animation: cs-enter .25s ease-out;
+}
+
+.cs-dialog::backdrop {
+    background: #0009;
+    backdrop-filter: blur(5px);
+}
+
+.cs-close {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--cs-border);
+    border-radius: 10px;
+    background: var(--cs-panel);
+    color: var(--cs-text);
+    cursor: pointer;
+}
+
+.cs-standalone {
+    max-width: 620px;
+    margin: 28px auto;
+    padding: 25px;
+    background: var(--cs-bg);
+    border-radius: 22px;
+    border: 1px solid var(--cs-border);
+}
+
+.cs-dialog h2,
+.cs-standalone h2,
+.cs-cart h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 15px;
+    font-size: 23px;
+    color: var(--cs-text);
+}
+
+.cs-dialog h2 svg,
+.cs-standalone h2 svg {
+    color: var(--cs-accent);
+}
+
+/* =========================
+   PROGRESS STEPS
+========================= */
+
+.cs-steps {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 24px 28px 0;
+}
+
+.cs-step {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: var(--cs-muted);
+}
+
+.cs-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    top: 16px;
+    left: calc(50% + 22px);
+    right: calc(-50% + 22px);
+    background: var(--cs-border);
+}
+
+.cs-step > span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--cs-panel);
+    border: 1px solid var(--cs-border);
+    font-weight: 700;
+}
+
+.cs-step.active {
+    color: var(--cs-accent);
+    font-weight: 700;
+}
+
+.cs-step.active > span {
+    color: white;
+    background: #e53935;
+    border-color: #e53935;
+    box-shadow: 0 0 0 5px #e539351c;
+}
+
+.cs-step.done {
+    color: var(--cs-success);
+}
+
+.cs-step.done > span {
+    background: var(--cs-success-bg);
+    color: var(--cs-success);
+}
+
+.cs-step.done::after {
+    background: var(--cs-success);
+}
+
+/* =========================
+   ADDRESS FORM
+========================= */
+
+.cs-form,
+.cs-form fieldset,
+.cs-payment {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cs-form fieldset {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.cs-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.cs-form :is(input, textarea, select) {
+    width: 100%;
+    padding: 12px;
+    outline: none;
+    border: 1px solid var(--cs-border);
+    border-radius: 10px;
+    background: var(--cs-panel);
+    color: var(--cs-text);
+    font: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.cs-form textarea {
+    resize: vertical;
+    min-height: 76px;
+}
+
+.cs-form :is(input, textarea, select):focus {
+    border-color: var(--cs-accent);
+    box-shadow: 0 0 0 3px #e539351a;
+}
+
+.cs-form input[readonly] {
+    opacity: .8;
+}
+
+.cs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cs-location {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    color: var(--cs-success);
+    background: var(--cs-success-bg);
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.cs-location button {
+    margin-left: auto;
+}
+
+.cs-muted {
+    color: var(--cs-muted);
+    font-size: 13px;
+}
+
+.cs-muted a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.cs-primary,
+.cs-secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px;
+    min-height: 46px;
+
+    border-radius: 11px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.cs-primary {
+    color: #ffffff;
+    border: 0;
+    background: linear-gradient(115deg, #d92e2a, #ef5144);
+}
+
+.cs-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px #e5393530;
+}
+
+.cs-secondary {
+    background: var(--cs-panel);
+    border: 1px solid var(--cs-border);
+    color: var(--cs-text);
+}
+
+.cs-dialog button:disabled,
+.cs-standalone button:disabled,
+.cs-cart button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.cs-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--cs-accent);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================
+   PAYMENT METHODS
+========================= */
+
+.cs-balance {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    color: var(--cs-success);
+    background: var(--cs-success-bg);
+    border-radius: 14px;
+}
+
+.cs-balance div {
+    display: grid;
+    gap: 4px;
+}
+
+.cs-balance strong {
+    font-size: 23px;
+}
+
+.cs-methods {
+    display: grid;
+    gap: 10px;
+}
+
+.cs-method {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+
+    text-align: left;
+    color: var(--cs-text);
+    background: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.cs-method > svg {
+    color: var(--cs-accent);
+}
+
+.cs-method > span:nth-child(2) {
+    display: grid;
+    gap: 4px;
+    flex: 1;
+}
+
+.cs-method small {
+    font-size: 12px;
+    color: var(--cs-muted);
+}
+
+.cs-method.selected {
+    border-color: var(--cs-accent);
+    background: var(--cs-panel);
+}
+
+.cs-radio {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--cs-border);
+    border-radius: 50%;
+}
+
+.cs-method.selected .cs-radio {
+    background: #e53935;
+    border-color: #e53935;
+    color: white;
+}
+
+/* =========================
+   SUMMARY & RECEIPT
+========================= */
+
+.cs-panel {
+    padding: 15px;
+    border: 1px solid var(--cs-border);
+    border-radius: 13px;
+    background: var(--cs-panel);
+}
+
+.cs-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.cs-panel p {
+    margin: 6px 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.cs-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+.cs-row strong {
+    white-space: nowrap;
+}
+
+.cs-divider {
+    margin-top: 9px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--cs-border);
+    font-size: 16px;
+}
+
+.cs-note,
+.cs-error {
+    margin: 0;
+    padding: 11px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-radius: 9px;
+}
+
+.cs-note {
+    color: var(--cs-muted);
+    background: var(--cs-panel);
+}
+
+.cs-error {
+    margin-bottom: 12px;
+    color: var(--cs-accent);
+    background: #e5393512;
+    border: 1px solid #e5393533;
+}
+
+.cs-receipt {
+    display: grid;
+    gap: 14px;
+}
+
+.cs-receipt > h2,
+.cs-receipt > p,
+.cs-receipt-total {
+    text-align: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.cs-success-icon {
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    margin: auto;
+    border-radius: 50%;
+    color: var(--cs-success);
+    background: var(--cs-success-bg);
+    animation: cs-success .45s ease-out;
+}
+
+.cs-receipt-total {
+    font-size: 35px;
+    color: var(--cs-success);
+}
+
+.cs-receipt-fields {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 12px 10px;
+    font-size: 12px;
+    margin: 0;
+}
+
+.cs-receipt-fields dt {
+    color: var(--cs-muted);
+}
+
+.cs-receipt-fields dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.cs-positive {
+    color: var(--cs-success);
+}
+
+.cs-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* =========================
+   MY CART
+========================= */
+
+.cs-cart {
+    max-width: 1180px;
+    padding: 22px;
+    margin: 24px auto;
+    border: 1px solid var(--cs-border);
+    border-radius: 18px;
+    background: var(--cs-bg);
+}
+
+.cs-cart-header p {
+    margin: 0 0 14px;
+}
+
+.cs-cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-cart-item img {
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 11px;
+}
+
+.cs-cart-name {
+    flex: 1;
+    display: grid;
+    gap: 5px;
+}
+
+.cs-cart-name small {
+    color: var(--cs-muted);
+    font-size: 12px;
+}
+
+.cs-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--cs-border);
+}
+
+.cs-quantity button,
+.cs-delete {
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--cs-panel);
+    color: var(--cs-text);
+    cursor: pointer;
+}
+
+.cs-delete {
+    color: var(--cs-accent);
+}
+
+.cs-cart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+}
+
+.cs-cart-footer > div {
+    display: grid;
+    gap: 5px;
+}
+
+.cs-cart-footer strong {
+    font-size: 24px;
+}
+
+.cs-receipt-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    background: #16854a12;
+    border: 1px solid #16854a35;
+    color: #16854a;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+html[data-theme="dark"] .cs-receipt-button {
+    color: #58d99d;
+    background: #58d99d12;
+    border-color: #58d99d35;
+}
+
+.cs-empty {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 30px;
+}
+
+/* =========================
+   ANIMATION & RESPONSIVE
+========================= */
+
+@keyframes cs-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cs-success {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .cs-dialog {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .cs-cart {
+        padding: 15px;
+        margin: 15px;
+    }
+
+    .cs-cart-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cs-cart-name {
+        min-width: 110px;
+    }
+
+    .cs-receipt-fields {
+        grid-template-columns: 95px minmax(0, 1fr);
+    }
+
+    .cs-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-dialog,
+    .cs-success-icon {
+        animation: none;
+    }
+
+    .cs-primary,
+    .cs-method {
+        transition: none;
+    }
+}

@@ -1,0 +1,1979 @@
+/* =====================================================
+   TOMATO LIVE - PREMIUM MY ACCOUNT
+===================================================== */
+
+.ma-page {
+
+    --account-violet: #7c3aed;
+
+    --account-blue: #2563eb;
+
+    --account-green: #059669;
+
+    --account-gold: #b77908;
+
+    --account-pink: #db2777;
+
+    --account-surface: #ffffff;
+
+    --account-raised: #f8f8fc;
+
+    --account-shadow: 0 10px 35px rgba(31, 41, 55, 0.07);
+
+    max-width: 1360px;
+
+    margin: 0 auto;
+
+    padding: 38px 26px 65px;
+}
+
+
+/* =====================================================
+   DARK THEME
+===================================================== */
+
+html[data-theme="dark"] .ma-page {
+
+    --account-violet: #b49aff;
+
+    --account-blue: #60a5fa;
+
+    --account-green: #4ade80;
+
+    --account-gold: #fbbf24;
+
+    --account-pink: #f472b6;
+
+    --account-surface: #151824;
+
+    --account-raised: #1c2030;
+
+    --account-shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
+
+    --ma-card: #151824;
+
+    --ma-panel: #1c2030;
+
+    --ma-border: #2d3243;
+}
+
+
+/* =====================================================
+   PAGE HEADING
+===================================================== */
+
+html[data-theme] .ma-page .ma-heading {
+
+    margin-bottom: 34px;
+
+    gap: 18px;
+}
+
+
+html[data-theme] .ma-page .ma-heading h1 {
+
+    font-size: clamp(34px, 5vw, 54px);
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+
+    line-height: 1.2;
+
+    background: linear-gradient(
+
+        110deg,
+
+        #8b5cf6,
+
+        #ec4899,
+
+        #ef4444,
+
+        #f59e0b,
+
+        #8b5cf6
+
+    );
+
+    background-size: 300% auto;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation: account-heading-gradient 8s linear infinite;
+}
+
+
+@keyframes account-heading-gradient {
+
+    from {
+
+        background-position: 0% center;
+    }
+
+    to {
+
+        background-position: 300% center;
+    }
+}
+
+
+/* =====================================================
+   REFRESH BUTTON
+===================================================== */
+
+html[data-theme] .ma-page .ma-refresh {
+
+    padding: 12px 19px;
+
+    border-radius: 13px;
+
+    background: var(--account-raised);
+
+    border: 1px solid var(--ma-border);
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+html[data-theme] .ma-page .ma-refresh:hover:not(:disabled) {
+
+    color: var(--account-violet);
+
+    border-color: var(--account-violet);
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--account-violet) 7%,
+
+        var(--account-surface)
+
+    );
+}
+
+
+/* =====================================================
+   PREMIUM PROFILE CARD
+===================================================== */
+
+html[data-theme] .ma-page .ma-profile {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    min-height: 205px;
+
+    padding: 35px 38px;
+
+    margin-bottom: 25px;
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--account-violet) 20%,
+
+        var(--ma-border)
+
+    );
+
+    border-radius: 27px;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 0% 0%,
+
+            rgba(139, 92, 246, 0.15),
+
+            transparent 55%
+
+        ),
+
+        radial-gradient(
+
+            ellipse at 100% 100%,
+
+            rgba(236, 72, 153, 0.08),
+
+            transparent 45%
+
+        ),
+
+        var(--account-surface);
+
+    box-shadow: var(--account-shadow);
+}
+
+
+/* Decorative background */
+
+.ma-page .ma-profile::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -120px;
+
+    right: -60px;
+
+    width: 320px;
+
+    height: 320px;
+
+    border: 1px solid rgba(139, 92, 246, 0.08);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+.ma-page .ma-profile::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -175px;
+
+    right: -115px;
+
+    width: 430px;
+
+    height: 430px;
+
+    border: 1px solid rgba(139, 92, 246, 0.07);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+.ma-page .ma-profile-main {
+
+    gap: 29px;
+}
+
+
+/* =====================================================
+   PREMIUM PROFILE AVATAR
+===================================================== */
+
+.ma-page .ma-profile .ma-avatar {
+
+    width: 116px;
+
+    height: 116px;
+
+    color: var(--account-violet);
+
+    border: 3px solid var(--account-violet);
+
+    background: linear-gradient(
+
+        145deg,
+
+        rgba(139, 92, 246, 0.18),
+
+        rgba(236, 72, 153, 0.07)
+
+    );
+
+    box-shadow:
+
+        0 0 0 6px rgba(139, 92, 246, 0.08),
+
+        0 0 32px rgba(139, 92, 246, 0.16);
+}
+
+
+.ma-page .ma-avatar img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+html[data-theme] .ma-page .ma-camera-button {
+
+    width: 37px;
+
+    height: 37px;
+
+    bottom: 0;
+
+    right: -2px;
+
+    background: linear-gradient(
+
+        145deg,
+
+        #8b5cf6,
+
+        #6d28d9
+
+    );
+
+    border: 3px solid var(--account-surface);
+
+    box-shadow: 0 3px 10px rgba(139, 92, 246, 0.25);
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   CUSTOMER INFORMATION
+===================================================== */
+
+.ma-page .ma-profile-details {
+
+    gap: 8px;
+}
+
+
+html[data-theme] .ma-page .ma-profile-details h2 {
+
+    margin: 0;
+
+    font-size: clamp(25px, 4vw, 38px);
+
+    font-weight: 850;
+
+    letter-spacing: -1px;
+
+    color: var(--ma-text);
+}
+
+
+.ma-page .ma-profile-details > strong {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: var(--ma-text);
+}
+
+
+.ma-page .ma-profile-details > span {
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   AUTHENTICATED CUSTOMER BADGE
+===================================================== */
+
+.ma-page .ma-verified {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 4px;
+
+    padding: 7px 11px;
+
+    border: 1px solid rgba(34, 197, 94, 0.20);
+
+    border-radius: 9px;
+
+    color: var(--account-green);
+
+    background: rgba(34, 197, 94, 0.09);
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   EDIT PROFILE BUTTON
+===================================================== */
+
+html[data-theme] .ma-page .ma-edit-button {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px 21px;
+
+    border: 1px solid rgba(139, 92, 246, 0.30);
+
+    border-radius: 13px;
+
+    background: rgba(139, 92, 246, 0.10);
+
+    color: var(--account-violet);
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+
+        transform 200ms ease,
+
+        background 200ms ease,
+
+        box-shadow 200ms ease;
+}
+
+
+html[data-theme] .ma-page .ma-edit-button:hover:not(:disabled) {
+
+    background: rgba(139, 92, 246, 0.17);
+
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.13);
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   KPI COLOUR SYSTEM
+===================================================== */
+
+.ma-page .ma-green {
+
+    --ma-accent: var(--account-green);
+}
+
+
+.ma-page .ma-blue {
+
+    --ma-accent: var(--account-blue);
+}
+
+
+.ma-page .ma-gold {
+
+    --ma-accent: var(--account-gold);
+}
+
+
+.ma-page .ma-purple {
+
+    --ma-accent: var(--account-violet);
+}
+
+
+/* =====================================================
+   PREMIUM KPI GRID
+===================================================== */
+
+.ma-page .ma-kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 19px;
+
+    margin-bottom: 39px;
+}
+
+
+/* =====================================================
+   PREMIUM KPI CARD
+===================================================== */
+
+html[data-theme] .ma-page .ma-kpi {
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    text-align: left;
+
+    min-height: 205px;
+
+    padding: 25px 27px;
+
+    gap: 12px;
+
+    border-radius: 23px;
+
+    color: var(--ma-text);
+
+    box-shadow: var(--account-shadow);
+
+    transition:
+
+        transform 250ms ease,
+
+        box-shadow 250ms ease;
+}
+
+
+/* Animated border retained */
+
+html[data-theme] .ma-page .ma-kpi.ma-ring {
+
+    border: 1px solid transparent;
+
+    background:
+
+        linear-gradient(
+
+            var(--account-surface),
+
+            var(--account-surface)
+
+        ) padding-box,
+
+        conic-gradient(
+
+            from var(--ma-ring-angle),
+
+            var(--ma-border),
+
+            color-mix(
+
+                in srgb,
+
+                var(--ma-accent) 65%,
+
+                var(--ma-border)
+
+            ),
+
+            var(--ma-border),
+
+            var(--ma-border),
+
+            var(--ma-accent),
+
+            var(--ma-border)
+
+        ) border-box;
+
+    animation: ma-border-rotate 8s linear infinite;
+}
+
+
+/* Soft corner glow */
+
+.ma-page .ma-kpi::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    width: 145px;
+
+    height: 145px;
+
+    top: -55px;
+
+    right: -35px;
+
+    border-radius: 50%;
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 9%,
+
+        transparent
+
+    );
+
+    pointer-events: none;
+}
+
+
+/* Top accent line */
+
+.ma-page .ma-kpi::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 18%;
+
+    right: 18%;
+
+    height: 3px;
+
+    background: var(--ma-accent);
+
+    border-radius: 0 0 8px 8px;
+}
+
+
+/* =====================================================
+   KPI ICON
+===================================================== */
+
+.ma-page .ma-kpi-icon {
+
+    order: 0;
+
+    width: 56px;
+
+    height: 56px;
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 20%,
+
+        transparent
+
+    );
+
+    border-radius: 16px;
+
+    color: var(--ma-accent);
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 11%,
+
+        var(--account-surface)
+
+    );
+
+    transition: transform 250ms ease;
+}
+
+
+.ma-page .ma-kpi-icon svg {
+
+    width: 28px;
+
+    height: 28px;
+}
+
+
+/* =====================================================
+   KPI TEXT
+===================================================== */
+
+html[data-theme] .ma-page .ma-kpi-label {
+
+    order: 1;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    margin-top: 5px;
+}
+
+
+html[data-theme] .ma-page .ma-kpi-value {
+
+    order: 2;
+
+    color: var(--ma-accent);
+
+    font-size: clamp(27px, 3.2vw, 38px);
+
+    font-weight: 850;
+
+    letter-spacing: -1.2px;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   KPI ARROW
+===================================================== */
+
+.ma-page .ma-kpi-arrow {
+
+    top: 22px;
+
+    right: 22px;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 10px;
+
+    color: var(--ma-accent);
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 8%,
+
+        transparent
+
+    );
+}
+
+
+.ma-page .ma-kpi:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+
+        0 15px 35px
+
+        color-mix(
+
+            in srgb,
+
+            var(--ma-accent) 12%,
+
+            transparent
+
+        );
+}
+
+
+.ma-page .ma-kpi:hover .ma-kpi-icon {
+
+    transform: scale(1.08);
+}
+
+
+/* =====================================================
+   SERVICES HEADING
+===================================================== */
+
+.ma-page .ma-section-heading {
+
+    margin: 0 0 22px;
+}
+
+
+html[data-theme] .ma-page .ma-section-heading h2 {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 25px;
+
+    font-weight: 850;
+
+    letter-spacing: -0.7px;
+
+    color: var(--ma-text);
+
+    text-align: left;
+}
+
+
+.ma-page .ma-section-heading h2::before {
+
+    content: "";
+
+    width: 5px;
+
+    height: 25px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+
+        #a855f7,
+
+        #6366f1
+
+    );
+}
+
+
+/* =====================================================
+   SERVICES GRID
+===================================================== */
+
+.ma-page .ma-service-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(6, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* =====================================================
+   PREMIUM SERVICE CARD
+===================================================== */
+
+html[data-theme] .ma-page .ma-service {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    grid-column: span 2;
+
+    min-width: 0;
+
+    min-height: 185px;
+
+    padding: 24px;
+
+    border: 1px solid var(--ma-border);
+
+    border-radius: 21px;
+
+    color: var(--ma-text);
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 0% 0%,
+
+            color-mix(
+
+                in srgb,
+
+                var(--ma-accent) 5%,
+
+                transparent
+
+            ),
+
+            transparent 65%
+
+        ),
+
+        var(--account-surface);
+
+    box-shadow: var(--account-shadow);
+
+    text-decoration: none;
+
+    transition:
+
+        transform 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease;
+}
+
+
+/* Last two services share equal space */
+
+html[data-theme] .ma-page .ma-service:nth-child(4),
+
+html[data-theme] .ma-page .ma-service:nth-child(5) {
+
+    grid-column: span 3;
+}
+
+
+/* =====================================================
+   SERVICE CARD ACCENT
+===================================================== */
+
+.ma-page .ma-service::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 21px;
+
+    bottom: 21px;
+
+    left: 0;
+
+    width: 3px;
+
+    background: var(--ma-accent);
+
+    border-radius: 0 4px 4px 0;
+
+    opacity: 0.75;
+
+    transition: opacity 200ms ease;
+}
+
+
+/* =====================================================
+   SERVICE ICON
+===================================================== */
+
+.ma-page .ma-service-top {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.ma-page .ma-service-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 15px;
+
+    border: 1px solid color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 17%,
+
+        transparent
+
+    );
+
+    color: var(--ma-accent);
+
+    background: color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 11%,
+
+        var(--account-surface)
+
+    );
+
+    transition: transform 250ms ease;
+}
+
+
+.ma-page .ma-service-icon svg {
+
+    width: 25px;
+
+    height: 25px;
+}
+
+
+.ma-page .ma-service-arrow {
+
+    color: var(--ma-muted);
+
+    transition:
+
+        transform 250ms ease,
+
+        color 250ms ease;
+}
+
+
+/* =====================================================
+   SERVICE TEXT
+===================================================== */
+
+html[data-theme] .ma-page .ma-service h3 {
+
+    margin: 0 0 9px;
+
+    color: var(--ma-text);
+
+    font-size: 17px;
+
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+
+html[data-theme] .ma-page .ma-service p {
+
+    margin: 0;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   SERVICE CARD HOVER
+===================================================== */
+
+html[data-theme] .ma-page .ma-service:hover {
+
+    transform: translateY(-5px);
+
+    border-color: color-mix(
+
+        in srgb,
+
+        var(--ma-accent) 55%,
+
+        var(--ma-border)
+
+    );
+
+    box-shadow:
+
+        0 12px 30px
+
+        color-mix(
+
+            in srgb,
+
+            var(--ma-accent) 10%,
+
+            transparent
+
+        );
+}
+
+
+.ma-page .ma-service:hover .ma-service-icon {
+
+    transform: scale(1.09);
+}
+
+
+.ma-page .ma-service:hover .ma-service-arrow {
+
+    color: var(--ma-accent);
+
+    transform: translate(3px, -3px);
+}
+
+
+.ma-page .ma-service:hover::after {
+
+    opacity: 1;
+}
+
+
+/* =====================================================
+   PREMIUM EDIT PROFILE DIALOG
+===================================================== */
+
+html[data-theme] .ma-page .ma-edit-dialog {
+
+    width: min(510px, calc(100vw - 30px));
+
+    max-height: calc(100dvh - 40px);
+
+    margin: auto;
+
+    padding: 0;
+
+    border: 1px solid var(--ma-border);
+
+    border-radius: 26px;
+
+    background: var(--account-surface);
+
+    color: var(--ma-text);
+
+    box-shadow: 0 28px 85px rgba(0, 0, 0, 0.35);
+}
+
+
+.ma-page .ma-edit-dialog::backdrop {
+
+    background: rgba(5, 7, 15, 0.72);
+
+    backdrop-filter: blur(8px);
+}
+
+
+.ma-page .ma-edit-content {
+
+    padding: 27px;
+
+    gap: 24px;
+}
+
+
+.ma-page .ma-dialog-header {
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--ma-border);
+}
+
+
+html[data-theme] .ma-page .ma-dialog-header h2 {
+
+    font-size: 26px;
+
+    font-weight: 850;
+
+    color: var(--account-violet);
+}
+
+
+/* =====================================================
+   EDIT PROFILE AVATAR
+===================================================== */
+
+.ma-page .ma-edit-photo {
+
+    padding: 21px 15px;
+
+    border: 1px solid var(--ma-border);
+
+    border-radius: 19px;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 50% 0%,
+
+            rgba(139, 92, 246, 0.09),
+
+            transparent 75%
+
+        ),
+
+        var(--account-raised);
+}
+
+
+.ma-page .ma-edit-avatar {
+
+    width: 112px;
+
+    height: 112px;
+
+    border-color: var(--account-violet);
+
+    box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.08);
+}
+
+
+/* =====================================================
+   PROFILE FORM INPUTS
+===================================================== */
+
+.ma-page .ma-form-fields {
+
+    gap: 10px;
+}
+
+
+.ma-page .ma-form-fields label {
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+html[data-theme] .ma-page .ma-form-fields input {
+
+    min-height: 49px;
+
+    padding: 12px 15px;
+
+    border: 1px solid var(--ma-border);
+
+    border-radius: 12px;
+
+    color: var(--ma-text);
+
+    background: var(--account-raised);
+
+    font-size: 14px;
+}
+
+
+html[data-theme] .ma-page .ma-form-fields input:focus {
+
+    border-color: var(--account-violet);
+
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.09);
+}
+
+
+html[data-theme] .ma-page .ma-form-fields input[readonly] {
+
+    color: var(--ma-muted);
+}
+
+
+/* =====================================================
+   SAVE PROFILE BUTTON
+===================================================== */
+
+html[data-theme] .ma-page .ma-save-button {
+
+    min-height: 46px;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+
+        115deg,
+
+        #7c3aed,
+
+        #6366f1
+
+    );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.18);
+
+    cursor: pointer;
+}
+
+
+html[data-theme] .ma-page .ma-secondary-button {
+
+    min-height: 43px;
+
+    border: 1px solid var(--ma-border);
+
+    border-radius: 12px;
+
+    background: var(--account-raised);
+
+    color: var(--ma-text);
+
+    font-weight: 650;
+}
+
+
+.ma-page .ma-dialog-footer {
+
+    gap: 13px;
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.ma-page button:focus-visible,
+
+.ma-page a:focus-visible {
+
+    outline: 2px solid var(--account-violet);
+
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .ma-page {
+
+        padding: 28px 20px 45px;
+    }
+
+
+    html[data-theme] .ma-page .ma-profile {
+
+        padding: 27px;
+
+        min-height: 190px;
+    }
+
+
+    .ma-page .ma-kpi-grid {
+
+        gap: 14px;
+    }
+
+
+    html[data-theme] .ma-page .ma-kpi {
+
+        padding: 22px;
+
+        min-height: 195px;
+    }
+
+
+    html[data-theme] .ma-page .ma-service {
+
+        padding: 21px;
+    }
+}
+
+
+/* =====================================================
+   SMALL TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .ma-page .ma-service-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    html[data-theme] .ma-page .ma-service,
+
+    html[data-theme] .ma-page .ma-service:nth-child(4),
+
+    html[data-theme] .ma-page .ma-service:nth-child(5) {
+
+        grid-column: auto;
+    }
+
+
+    html[data-theme] .ma-page .ma-service:last-child:nth-child(odd) {
+
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .ma-page {
+
+        padding: 24px 14px 40px;
+    }
+
+
+    html[data-theme] .ma-page .ma-heading {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        margin-bottom: 24px;
+    }
+
+
+    html[data-theme] .ma-page .ma-heading h1 {
+
+        grid-column: 1;
+
+        font-size: 37px;
+    }
+
+
+    html[data-theme] .ma-page .ma-refresh {
+
+        grid-column: 1;
+
+        justify-self: center;
+    }
+
+
+    html[data-theme] .ma-page .ma-profile {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        padding: 28px 19px;
+
+        border-radius: 22px;
+    }
+
+
+    .ma-page .ma-profile-main {
+
+        flex-direction: column;
+
+        gap: 22px;
+
+        text-align: center;
+    }
+
+
+    .ma-page .ma-profile-details {
+
+        align-items: center;
+    }
+
+
+    .ma-page .ma-verified {
+
+        align-self: center;
+    }
+
+
+    html[data-theme] .ma-page .ma-edit-button {
+
+        width: 100%;
+    }
+
+
+    .ma-page .ma-profile .ma-avatar {
+
+        width: 100px;
+
+        height: 100px;
+    }
+
+
+    .ma-page .ma-kpi-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+
+    html[data-theme] .ma-page .ma-kpi {
+
+        min-height: 175px;
+
+        padding: 22px;
+    }
+
+
+    .ma-page .ma-service-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+
+    html[data-theme] .ma-page .ma-service,
+
+    html[data-theme] .ma-page .ma-service:nth-child(4),
+
+    html[data-theme] .ma-page .ma-service:nth-child(5) {
+
+        grid-column: 1;
+
+        min-height: 165px;
+    }
+
+
+    .ma-page .ma-edit-content {
+
+        padding: 20px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html[data-theme] .ma-page .ma-heading h1,
+
+    html[data-theme] .ma-page .ma-kpi.ma-ring {
+
+        animation: none !important;
+    }
+
+
+    .ma-page .ma-kpi,
+
+    .ma-page .ma-service,
+
+    .ma-page .ma-kpi-icon,
+
+    .ma-page .ma-service-icon {
+
+        transition: none !important;
+    }
+}
+
+/* =====================================================
+   ULTRA COMPACT WALLET KPI CARDS
+===================================================== */
+
+.wallet-v2 .wv2-kpi-grid {
+
+    gap: 18px;
+
+    margin-bottom: 24px;
+}
+
+
+.wallet-v2 .wv2-kpi {
+
+    position: relative;
+
+    min-height: 220px;
+
+    padding: 32px 16px 13px;
+
+    gap: 6px;
+
+    border-radius: 20px;
+}
+
+
+/* =====================================================
+   TOP RIGHT RESET TIMER
+===================================================== */
+
+.wallet-v2 .wallet-reset-note {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 12px;
+
+    z-index: 2;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 23px;
+
+    width: max-content;
+
+    max-width: calc(100% - 24px);
+
+    margin: 0;
+
+    padding: 4px 8px;
+
+    border-radius: 8px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--wv2-accent) 20%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--wv2-accent) 8%,
+        var(--wv2-surface)
+    );
+
+    font-size: 0.65rem;
+
+    font-weight: 650;
+
+    line-height: 1.2;
+
+    color: var(--wv2-accent);
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.wallet-v2 .wallet-reset-note strong {
+
+    color: var(--wv2-accent);
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+}
+
+
+.wallet-v2 .wallet-reset-note svg {
+
+    width: 12px;
+
+    height: 12px;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   COMPACT ICON
+===================================================== */
+
+.wallet-v2 .wv2-kpi .wv2-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    margin: 0 auto 1px;
+
+    border-radius: 12px;
+}
+
+
+.wallet-v2 .wv2-kpi .wv2-icon svg {
+
+    width: 22px;
+
+    height: 22px;
+}
+
+
+/* =====================================================
+   KPI HEADING
+===================================================== */
+
+.wallet-v2 .wv2-kpi h2 {
+
+    margin: 0;
+
+    font-size: 0.85rem;
+
+    font-weight: 750;
+
+    line-height: 1.3;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   COIN VALUE
+===================================================== */
+
+.wallet-v2 .wv2-kpi .wv2-value {
+
+    gap: 5px;
+}
+
+
+.wallet-v2 .wv2-value strong {
+
+    font-size: clamp(26px, 2.7vw, 34px);
+
+    line-height: 1.15;
+
+    letter-spacing: -1px;
+
+    font-weight: 900;
+}
+
+
+.wallet-v2 .wv2-value span {
+
+    font-size: 0.78rem;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.wallet-v2 .wv2-kpi p {
+
+    font-size: 0.72rem;
+
+    line-height: 1.3;
+
+    margin: 0;
+}
+
+
+/* =====================================================
+   WEEKLY PROGRESS
+===================================================== */
+
+.wallet-v2 .wv2-progress {
+
+    max-width: 270px;
+}
+
+
+.wallet-v2 .wv2-progress-label {
+
+    margin-bottom: 4px;
+
+    font-size: 0.68rem;
+}
+
+
+.wallet-v2 .wv2-progress-track {
+
+    height: 5px;
+}
+
+
+/* =====================================================
+   COMPACT BUTTON
+===================================================== */
+
+.wallet-v2 .wv2-card-bottom {
+
+    margin-top: auto;
+
+    padding-top: 4px;
+}
+
+
+.wallet-v2 .wv2-kpi .wv2-button {
+
+    min-height: 35px;
+
+    max-width: 270px;
+
+    padding: 7px 11px;
+
+    gap: 6px;
+
+    border-radius: 9px;
+
+    font-size: 0.74rem;
+
+    font-weight: 750;
+}
+
+
+.wallet-v2 .wv2-kpi .wv2-button svg {
+
+    width: 15px;
+
+    height: 15px;
+}
+
+
+/* =====================================================
+   DECORATIVE CORNER
+===================================================== */
+
+.wallet-v2 .wv2-kpi::after {
+
+    width: 130px;
+
+    height: 130px;
+
+    top: -48px;
+
+    right: -48px;
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .wallet-v2 .wv2-kpi {
+
+        min-height: 225px;
+
+        padding: 36px 12px 13px;
+
+        gap: 6px;
+    }
+
+    .wallet-v2 .wallet-reset-note {
+
+        top: 9px;
+
+        right: 9px;
+
+        max-width: calc(100% - 18px);
+
+        white-space: normal;
+
+        font-size: 0.62rem;
+    }
+
+    .wallet-v2 .wv2-value strong {
+
+        font-size: 29px;
+    }
+}
+
+
+@media (max-width: 470px) {
+
+    .wallet-v2 .wv2-kpi {
+
+        min-height: 215px;
+
+        padding: 32px 15px 13px;
+    }
+
+}
+
+/* =====================================================
+   PROFILE KPI CENTER ALIGNMENT
+===================================================== */
+
+html body .ma-page .ma-kpi-grid > .ma-kpi {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* KPI ICON */
+
+html body .ma-page .ma-kpi .ma-kpi-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    align-self: center;
+
+    margin: 0 auto;
+}
+
+
+/* KPI VALUE */
+
+html body .ma-page .ma-kpi .ma-kpi-value {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    align-self: center;
+}
+
+
+/* KPI HEADING */
+
+html body .ma-page .ma-kpi .ma-kpi-label {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    align-self: center;
+}
+
+
+/* KEEP NAVIGATION ARROW AT TOP RIGHT */
+
+html body .ma-page .ma-kpi .ma-kpi-arrow {
+
+    position: absolute;
+
+    top: 16px;
+
+    right: 17px;
+
+    display: grid;
+
+    place-items: center;
+}

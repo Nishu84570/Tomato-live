@@ -1,0 +1,1055 @@
+/* =====================================================
+   MY ORDERS — PREMIUM TABS AND DELIVERY STATES
+===================================================== */
+
+.orders-page .orders-history-tabs {
+
+    display: flex;
+
+    align-items: stretch;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    padding: 7px;
+
+    background: var(--op-card);
+
+    border: 1px solid var(--op-border);
+
+    border-radius: 17px;
+
+    box-shadow: var(--opp-shadow);
+}
+
+
+/* =====================================================
+   TAB BUTTON
+===================================================== */
+
+.orders-page .orders-history-tab {
+
+    --tab-accent: var(--op-green);
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 46px;
+
+    padding: 12px 18px;
+
+    border: 1px solid transparent;
+
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: var(--op-muted);
+
+    font-family: inherit;
+
+    font-size: 0.82rem;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.orders-page .orders-history-tab svg {
+
+    flex-shrink: 0;
+}
+
+
+/* CANCELLED TAB */
+
+.orders-page .orders-history-tab.tab-cancelled {
+
+    --tab-accent: var(--op-orange);
+}
+
+
+/* CART TAB */
+
+.orders-page .orders-history-tab.tab-cart {
+
+    --tab-accent: var(--opp-purple);
+}
+
+
+/* HOVER AND SELECTED */
+
+.orders-page .orders-history-tab:hover {
+
+    color: var(--tab-accent);
+
+    background: color-mix(
+        in srgb,
+        var(--tab-accent) 6%,
+        transparent
+    );
+}
+
+
+.orders-page .orders-history-tab.selected {
+
+    color: var(--tab-accent);
+
+    background: color-mix(
+        in srgb,
+        var(--tab-accent) 11%,
+        var(--op-card)
+    );
+
+    border-color: color-mix(
+        in srgb,
+        var(--tab-accent) 28%,
+        transparent
+    );
+}
+
+
+/* =====================================================
+   CART ITEM COUNT
+===================================================== */
+
+.orders-page .orders-cart-count {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 21px;
+
+    height: 21px;
+
+    padding: 0 5px;
+
+    border-radius: 20px;
+
+    color: #ffffff;
+
+    background: #7950ce;
+
+    font-size: 0.68rem;
+
+    font-weight: 850;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   SEARCH TOOLBAR
+===================================================== */
+
+.orders-page .orders-search-toolbar {
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+}
+
+
+html[data-theme] body
+.orders-page .orders-search-toolbar .orders-search {
+
+    width: 100%;
+
+    max-width: none;
+
+    min-height: 46px;
+
+    background: var(--op-card);
+}
+
+
+/* =====================================================
+   NORMAL ORDER STATUS — GREEN
+===================================================== */
+
+.orders-page .customer-order-card
+.order-status-badge:not(.status-cancelled):not(.status-awaiting-confirmation) {
+
+    --badge-color: var(--op-green) !important;
+}
+
+
+/* =====================================================
+   CANCELLED ORDER — ORANGE
+===================================================== */
+
+html[data-theme] body
+.orders-page .customer-order-card:has(
+    > .order-card-status .status-cancelled
+) {
+
+    --opp-order-accent: var(--op-orange);
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--op-orange) 25%,
+        var(--op-border)
+    );
+
+    border-left: 3px solid var(--op-orange);
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            color-mix(
+                in srgb,
+                var(--op-orange) 5%,
+                transparent
+            ),
+            transparent 60%
+        ),
+
+        var(--oc-bg);
+}
+
+
+.orders-page .customer-order-card
+.order-status-badge.status-cancelled {
+
+    --badge-color: var(--op-orange) !important;
+
+    animation: none;
+}
+
+
+html[data-theme] body
+.orders-page .customer-order-card .order-cancelled-state {
+
+    border-color: color-mix(
+        in srgb,
+        var(--op-orange) 28%,
+        var(--op-border)
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--op-orange) 6%,
+        var(--op-card)
+    );
+}
+
+
+.orders-page .order-cancelled-state > svg {
+
+    color: var(--op-orange);
+}
+
+
+/* =====================================================
+   RECEIVE ORDER — RED
+===================================================== */
+
+html[data-theme] body
+.orders-page .customer-order-card.order-awaiting-receive {
+
+    --opp-order-accent: var(--op-red);
+
+    border-color: color-mix(
+        in srgb,
+        var(--op-red) 30%,
+        var(--op-border)
+    );
+
+    border-left-color: var(--op-red);
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            color-mix(
+                in srgb,
+                var(--op-red) 7%,
+                transparent
+            ),
+            transparent 60%
+        ),
+
+        var(--oc-bg);
+}
+
+
+.orders-page .customer-order-card
+.order-status-badge.status-awaiting-confirmation {
+
+    --badge-color: var(--op-red) !important;
+}
+
+
+.orders-page .status-awaiting-confirmation
+.order-status-dot {
+
+    animation:
+        orr-dot-pulse 1.7s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   RECEIVE TIMELINE STEP
+===================================================== */
+
+html[data-theme] body
+.orders-page .customer-order-card
+.order-timeline-step.awaiting-confirmation
+.order-step-icon {
+
+    color: var(--op-red);
+
+    background: color-mix(
+        in srgb,
+        var(--op-red) 13%,
+        var(--op-card)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--op-red) 40%,
+        transparent
+    );
+
+    animation:
+        orr-status-pulse 2s ease-in-out infinite;
+}
+
+
+html[data-theme] body
+.orders-page .customer-order-card
+.order-timeline-step.awaiting-confirmation
+.order-step-label {
+
+    color: var(--op-red);
+
+    font-weight: 750;
+}
+
+
+/* =====================================================
+   GREEN TRACK BUTTON
+===================================================== */
+
+html[data-theme] body
+.orders-page .customer-order-card
+.order-card-actions .order-track-button {
+
+    color: var(--op-green);
+
+    border-color: color-mix(
+        in srgb,
+        var(--op-green) 28%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--op-green) 9%,
+        var(--op-card)
+    );
+}
+
+
+/* =====================================================
+   RED RECEIVE BUTTON
+===================================================== */
+
+html[data-theme] body
+.orders-page .order-receive-action {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #be123c;
+
+    border-radius: 11px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        #9f1239,
+        #be123c
+    );
+
+    font-family: inherit;
+
+    font-size: 0.8rem;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    animation:
+        orr-receive-glow 2.5s ease infinite;
+}
+
+
+.orders-page .order-receive-action:hover:not(:disabled) {
+
+    background: linear-gradient(
+        110deg,
+        #be123c,
+        #e11d48
+    );
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   RECEIVE ERROR
+===================================================== */
+
+.orders-page .order-receive-inline-error {
+
+    flex-basis: 100%;
+
+    color: var(--op-red);
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   REUSE LIVE TRACKING OTP POPUP
+
+   Keep tracking CSS available without introducing
+   another full page layout inside My Orders.
+===================================================== */
+
+.orders-page .order-otp-popup-host.tracking-page {
+
+    display: contents !important;
+
+    position: static;
+
+    width: auto;
+
+    max-width: none;
+
+    min-height: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+
+    box-shadow: none;
+}
+
+
+/* =====================================================
+   CART TAB CONTAINER
+===================================================== */
+
+.orders-page .orders-cart-tab-panel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   PREMIUM CART PANEL
+===================================================== */
+
+.orders-page .orders-cart-tab-panel > .cs-cart {
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: none;
+
+    margin: 0;
+
+    padding: 25px;
+
+    border-radius: 22px;
+
+    border: 1px solid var(--op-border);
+
+    color: var(--op-text);
+
+    background: var(--op-card);
+
+    box-shadow: var(--opp-shadow);
+}
+
+
+/* =====================================================
+   CART HEADER
+===================================================== */
+
+.orders-page .orders-cart-tab-panel .cs-cart-header {
+
+    padding-bottom: 17px;
+
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--op-border);
+}
+
+
+.orders-page .orders-cart-tab-panel .cs-cart-header h2 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin: 0;
+
+    font-size: 1.4rem;
+
+    font-weight: 850;
+
+    color: var(--opp-purple);
+}
+
+
+/* =====================================================
+   CART FOOD ITEMS
+===================================================== */
+
+.orders-page .orders-cart-tab-panel .cs-cart-item {
+
+    display: grid;
+
+    grid-template-columns:
+
+        68px
+
+        minmax(0, 1fr)
+
+        auto
+
+        auto
+
+        auto;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 13px;
+
+    padding: 16px;
+
+    border: 1px solid var(--op-border);
+
+    border-radius: 16px;
+
+    background: var(--op-panel);
+}
+
+
+/* =====================================================
+   CART FOOD IMAGE
+===================================================== */
+
+.orders-page .orders-cart-tab-panel .cs-cart-item img {
+
+    grid-column: 1;
+
+    grid-row: 1;
+
+    width: 68px;
+
+    height: 68px;
+
+    border-radius: 13px;
+
+    object-fit: cover;
+}
+
+
+/* =====================================================
+   CART FOOD NAME
+===================================================== */
+
+.orders-page .orders-cart-tab-panel
+.cs-cart-item > .cs-cart-name {
+
+    grid-column: 2;
+
+    grid-row: 1;
+
+    min-width: 0;
+}
+
+
+.orders-page .orders-cart-tab-panel .cs-cart-name strong {
+
+    color: var(--op-text);
+
+    font-size: 0.95rem;
+
+    font-weight: 750;
+}
+
+
+.orders-page .orders-cart-tab-panel .cs-cart-name small {
+
+    font-size: 0.75rem;
+
+    color: var(--op-muted);
+}
+
+
+/* =====================================================
+   QUANTITY BUTTONS
+===================================================== */
+
+.orders-page .orders-cart-tab-panel
+.cs-cart-item > .cs-quantity {
+
+    grid-column: 3;
+
+    grid-row: 1;
+
+    justify-self: center;
+}
+
+
+/* =====================================================
+   ITEM PRICE
+===================================================== */
+
+.orders-page .orders-cart-tab-panel
+.cs-cart-item > strong {
+
+    grid-column: 4;
+
+    grid-row: 1;
+
+    color: var(--op-green);
+
+    font-size: 0.95rem;
+
+    font-weight: 850;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   REMOVE ITEM
+===================================================== */
+
+.orders-page .orders-cart-tab-panel
+.cs-cart-item > .cs-delete {
+
+    grid-column: 5;
+
+    grid-row: 1;
+
+    justify-self: end;
+
+    color: var(--op-red);
+}
+
+
+/* =====================================================
+   CART SUBTOTAL AND BUY BUTTON
+===================================================== */
+
+.orders-page .orders-cart-tab-panel .cs-cart-footer {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding-top: 20px;
+
+    margin-top: 18px;
+
+    border-top: 1px solid var(--op-border);
+}
+
+
+.orders-page .orders-cart-tab-panel
+.cs-cart-footer > div strong {
+
+    color: var(--op-green);
+
+    font-size: 1.5rem;
+
+    font-weight: 900;
+}
+
+
+.orders-page .orders-cart-tab-panel
+.cs-cart-footer > button {
+
+    width: auto;
+
+    min-width: 180px;
+
+    min-height: 46px;
+
+    border-radius: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   EMPTY CART
+===================================================== */
+
+.orders-page .orders-cart-empty {
+
+    min-height: 310px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 16px;
+
+    padding: 30px;
+
+    border: 1px dashed var(--op-border);
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    background: var(--op-card);
+}
+
+
+.orders-page .orders-cart-empty-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 85px;
+
+    height: 85px;
+
+    border-radius: 25px;
+
+    color: var(--opp-purple);
+
+    background: color-mix(
+        in srgb,
+        var(--opp-purple) 11%,
+        var(--op-card)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--opp-purple) 22%,
+        transparent
+    );
+}
+
+
+.orders-page .orders-cart-empty h2 {
+
+    margin: 0;
+
+    font-size: 1.5rem;
+
+    font-weight: 850;
+
+    color: var(--op-text);
+}
+
+
+.orders-page .orders-cart-empty p {
+
+    margin: 0;
+
+    max-width: 360px;
+
+    color: var(--op-muted);
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes orr-status-pulse {
+
+    0%,
+    100% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        opacity: 0.76;
+    }
+}
+
+
+@keyframes orr-dot-pulse {
+
+    0%,
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+    50% {
+
+        opacity: 0.5;
+
+        transform: scale(0.75);
+    }
+}
+
+
+@keyframes orr-receive-glow {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 0 0 0 rgba(225, 29, 72, 0.15);
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 17px rgba(225, 29, 72, 0.3);
+    }
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .orders-page .orders-history-tab {
+
+        padding: 11px 12px;
+
+        font-size: 0.76rem;
+    }
+
+    .orders-page .orders-cart-tab-panel .cs-cart-item {
+
+        grid-template-columns:
+
+            58px
+
+            minmax(0, 1fr)
+
+            auto;
+
+        gap: 12px;
+    }
+
+    .orders-page .orders-cart-tab-panel .cs-cart-item img {
+
+        width: 58px;
+
+        height: 58px;
+    }
+
+    .orders-page .orders-cart-tab-panel
+    .cs-cart-item > .cs-quantity {
+
+        grid-column: 1 / 3;
+
+        grid-row: 2;
+
+        justify-self: start;
+    }
+
+    .orders-page .orders-cart-tab-panel
+    .cs-cart-item > strong {
+
+        grid-column: 3;
+
+        grid-row: 2;
+
+        justify-self: end;
+    }
+
+    .orders-page .orders-cart-tab-panel
+    .cs-cart-item > .cs-delete {
+
+        grid-column: 3;
+
+        grid-row: 1;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .orders-page .orders-history-tabs {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+
+        gap: 5px;
+
+        padding: 6px;
+    }
+
+    .orders-page .orders-history-tab {
+
+        min-width: 0;
+
+        padding: 12px 9px;
+
+        font-size: 0.73rem;
+
+        text-align: center;
+    }
+
+    .orders-page .orders-history-tab.tab-cart {
+
+        grid-column: 1 / -1;
+    }
+
+    .orders-page .orders-history-tab svg {
+
+        width: 17px;
+
+        height: 17px;
+    }
+
+    .orders-page .orders-cart-tab-panel > .cs-cart {
+
+        padding: 16px;
+
+        border-radius: 18px;
+    }
+
+    .orders-page .orders-cart-tab-panel .cs-cart-item {
+
+        padding: 12px;
+
+        gap: 11px;
+    }
+
+    .orders-page .orders-cart-tab-panel .cs-cart-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .orders-page .orders-cart-tab-panel
+    .cs-cart-footer > button {
+
+        width: 100%;
+
+        min-width: 0;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .orders-page .order-receive-action,
+
+    .orders-page .status-awaiting-confirmation
+    .order-status-dot,
+
+    .orders-page .awaiting-confirmation
+    .order-step-icon {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+}

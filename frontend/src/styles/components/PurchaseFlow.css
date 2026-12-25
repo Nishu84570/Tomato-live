@@ -1,0 +1,913 @@
+/* ==========================================
+   TOMATO AI - PURCHASE FLOW
+========================================== */
+
+.pf-food-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+html[data-theme] .tl-home .pf-food-actions .tl-add-button,
+html[data-theme] .tl-home .pf-food-actions .tl-quantity {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+}
+
+.pf-buy-button,
+.pf-primary,
+.pf-secondary,
+.pf-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 15px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        transform 180ms ease,
+        background 180ms ease;
+}
+
+.pf-buy-button,
+.pf-primary {
+    color: #ffffff;
+    background: #dc3d35;
+    border-color: #dc3d35;
+}
+
+.pf-buy-button:hover:not(:disabled),
+.pf-primary:hover:not(:disabled) {
+    background: #bd3029;
+    transform: translateY(-1px);
+}
+
+.pf-primary,
+.pf-wide {
+    width: 100%;
+}
+
+.pf-secondary {
+    color: var(--theme-text);
+    background: var(--theme-surface-secondary);
+    border-color: var(--theme-border);
+}
+
+.pf-secondary:hover:not(:disabled) {
+    background: var(--theme-surface-hover);
+    border-color: var(--theme-primary);
+}
+
+.pf-cancel {
+    width: 100%;
+    background: transparent;
+    color: var(--theme-primary);
+}
+
+.pf-buy-button:disabled,
+.pf-primary:disabled,
+.pf-secondary:disabled,
+.pf-cancel:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ICON BUTTON */
+
+.pf-icon-button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    padding: 0;
+    background: transparent;
+    color: var(--theme-text-muted);
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.pf-icon-button:hover:not(:disabled) {
+    color: var(--theme-primary);
+    background: var(--theme-primary-soft);
+}
+
+
+/* ==========================================
+   ADD TO CART TOAST
+========================================== */
+
+.pf-toast {
+    position: fixed;
+    top: 92px;
+    right: 25px;
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    max-width: min(420px, calc(100vw - 28px));
+
+    padding: 13px 15px;
+
+    background: var(--theme-surface);
+    color: var(--theme-text);
+
+    border: 1px solid var(--theme-border);
+    border-left: 4px solid var(--theme-success);
+
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    box-shadow: var(--theme-shadow-hover);
+
+    animation: pf-toast-enter 300ms ease-out;
+}
+
+.pf-toast.success > svg {
+    color: var(--theme-success);
+    flex-shrink: 0;
+}
+
+.pf-toast.error {
+    border-left-color: var(--theme-primary);
+}
+
+.pf-toast.error > svg {
+    color: var(--theme-primary);
+    flex-shrink: 0;
+}
+
+.pf-toast > span {
+    flex: 1;
+}
+
+@keyframes pf-toast-enter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ==========================================
+   CHECKOUT POPUP
+========================================== */
+
+.pf-dialog {
+    width: min(510px, calc(100vw - 28px));
+    max-width: 510px;
+
+    max-height: calc(100dvh - 36px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+
+    border: 1px solid var(--theme-border);
+    border-radius: 22px;
+
+    background: var(--theme-background);
+    color: var(--theme-text);
+
+    box-shadow:
+        0 28px 100px rgba(0, 0, 0, 0.27);
+}
+
+.pf-dialog[open] {
+    animation: pf-dialog-enter 280ms ease-out;
+}
+
+.pf-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(5px);
+}
+
+@keyframes pf-dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.pf-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 19px 21px;
+
+    background: var(--theme-surface);
+
+    border-bottom: 1px solid var(--theme-border);
+}
+
+.pf-dialog-header h2 {
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--theme-text);
+}
+
+.pf-dialog-header span {
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+.pf-checkout-content {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 17px;
+}
+
+
+/* ==========================================
+   CHECKOUT SECTIONS
+========================================== */
+
+.pf-section {
+    padding: 16px;
+
+    background: var(--theme-surface);
+
+    border: 1px solid var(--theme-border);
+    border-radius: 15px;
+}
+
+.pf-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.pf-section-heading > svg {
+    color: var(--theme-primary);
+}
+
+.pf-section-heading h3 {
+    margin: 0;
+    color: var(--theme-text);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.pf-summary-items {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.pf-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 0;
+
+    border-bottom:
+        1px solid var(--theme-border);
+}
+
+.pf-summary-row:last-child {
+    border-bottom: 0;
+}
+
+.pf-summary-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pf-summary-row strong {
+    color: var(--theme-text);
+    font-size: 13px;
+}
+
+.pf-summary-row span {
+    color: var(--theme-text-muted);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   LOCATION SELECTION
+========================================== */
+
+.pf-location-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.pf-coordinates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pf-coordinates label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--theme-text-muted);
+    font-size: 11px;
+}
+
+.pf-coordinates input {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+
+    padding: 8px 10px;
+
+    background: var(--theme-surface-secondary);
+    color: var(--theme-text);
+
+    border: 1px solid var(--theme-border);
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+.pf-coordinates input:focus {
+    border-color: var(--theme-primary);
+}
+
+.pf-restaurant {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 12px;
+    padding: 12px;
+
+    color: var(--theme-success);
+    background: var(--theme-success-soft);
+
+    border-radius: 11px;
+}
+
+.pf-restaurant > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pf-restaurant strong {
+    font-size: 13px;
+}
+
+.pf-restaurant span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   PAYMENT METHOD
+========================================== */
+
+.pf-wallet {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: var(--theme-success-soft);
+    border: 1px solid var(--theme-success);
+    border-radius: 12px;
+
+    color: var(--theme-success);
+}
+
+.pf-wallet-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.pf-wallet-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pf-wallet-details strong {
+    font-size: 13px;
+}
+
+.pf-wallet-details span {
+    font-size: 11px;
+}
+
+.pf-payment-note {
+    display: block;
+    margin-top: 10px;
+    color: var(--theme-text-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   BILL AND PAYMENT STATUS
+========================================== */
+
+.pf-bill {
+    padding: 16px;
+
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 13px;
+}
+
+.pf-bill > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pf-bill span {
+    color: var(--theme-text-muted);
+    font-size: 13px;
+}
+
+.pf-bill strong {
+    color: var(--theme-text);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.pf-error,
+.pf-information {
+    padding: 12px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    border-radius: 10px;
+}
+
+.pf-error {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary);
+}
+
+.pf-error a {
+    display: inline-block;
+    margin-left: 6px;
+    font-weight: 750;
+    text-decoration: underline;
+}
+
+.pf-information {
+    color: var(--theme-warning);
+    background: var(--theme-warning-soft);
+}
+
+.pf-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--theme-text-muted);
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   SUCCESS POPUP
+========================================== */
+
+.pf-success,
+.pf-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    padding: 30px 22px;
+
+    text-align: center;
+}
+
+.pf-success-icon {
+    display: grid;
+    place-items: center;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    color: var(--theme-success);
+    background: var(--theme-success-soft);
+
+    animation: pf-success-pop 450ms ease-out;
+}
+
+@keyframes pf-success-pop {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.pf-success h2,
+.pf-empty h2 {
+    margin: 0;
+    color: var(--theme-text);
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+.pf-success p,
+.pf-empty p {
+    margin: 0;
+    color: var(--theme-text-muted);
+    font-size: 13px;
+}
+
+.pf-success-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 18px;
+
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 15px;
+}
+
+.pf-success-amount span,
+.pf-order-reference span {
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+.pf-success-amount strong {
+    color: var(--theme-success);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.pf-order-reference {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.pf-success .pf-secondary {
+    width: 100%;
+}
+
+
+/* ==========================================
+   MY ORDERS - SAVED CART
+========================================== */
+
+.pf-orders-cart {
+    width: min(1180px, calc(100% - 48px));
+
+    margin: 30px auto 0;
+
+    padding: 23px;
+
+    background: var(--theme-surface);
+    color: var(--theme-text);
+
+    border: 1px solid var(--theme-border);
+    border-radius: 21px;
+
+    box-shadow: var(--theme-shadow);
+}
+
+.pf-cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.pf-cart-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 7px;
+    font-size: 24px;
+    letter-spacing: -0.7px;
+}
+
+.pf-cart-header h2 svg {
+    color: var(--theme-primary);
+}
+
+.pf-cart-header p {
+    margin: 0;
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+.pf-cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pf-cart-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px;
+
+    background: var(--theme-surface-secondary);
+
+    border: 1px solid var(--theme-border);
+    border-radius: 14px;
+}
+
+.pf-cart-photo {
+    width: 90px;
+    height: 80px;
+    flex: 0 0 90px;
+
+    overflow: hidden;
+
+    border-radius: 11px;
+}
+
+.pf-cart-photo > * {
+    width: 100%;
+    height: 100%;
+}
+
+.pf-cart-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pf-cart-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+.pf-cart-info h3 {
+    margin: 0;
+    color: var(--theme-text);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.pf-cart-info span {
+    color: var(--theme-text-muted);
+    font-size: 11px;
+}
+
+.pf-cart-info strong {
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.pf-cart-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pf-quantity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px;
+
+    background: var(--theme-success-soft);
+    color: var(--theme-success);
+
+    border-radius: 9px;
+}
+
+.pf-quantity button {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 29px;
+    border: 0;
+    border-radius: 7px;
+    color: inherit;
+    background: transparent;
+}
+
+.pf-cart-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--theme-border);
+}
+
+.pf-cart-total > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pf-cart-total span {
+    color: var(--theme-text-muted);
+    font-size: 12px;
+}
+
+.pf-cart-total strong {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   STANDALONE CHECKOUT PAGE
+========================================== */
+
+.pf-checkout-page {
+    width: min(620px, calc(100% - 28px));
+    margin: 0 auto;
+    padding: 30px 0 65px;
+}
+
+.pf-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--theme-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pf-page-heading {
+    margin: 22px 0;
+}
+
+.pf-page-heading h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: -1.2px;
+}
+
+.pf-page-heading p {
+    margin: 0;
+    color: var(--theme-text-muted);
+    font-size: 13px;
+}
+
+.pf-checkout-shell {
+    background: var(--theme-surface-secondary);
+    border: 1px solid var(--theme-border);
+    border-radius: 21px;
+}
+
+
+/* ==========================================
+   LOADING & RESPONSIVENESS
+========================================== */
+
+.pf-spin {
+    animation: pf-spin-animation 850ms linear infinite;
+}
+
+@keyframes pf-spin-animation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .pf-food-actions {
+        gap: 5px;
+    }
+
+    .pf-food-actions .pf-buy-button,
+    .pf-food-actions .tl-add-button {
+        min-height: 34px;
+        padding: 7px 5px;
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .pf-food-actions button > svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .pf-toast {
+        top: 85px;
+        right: 14px;
+        left: 14px;
+        max-width: none;
+    }
+
+    .pf-orders-cart {
+        width: calc(100% - 28px);
+        padding: 15px;
+    }
+
+    .pf-cart-header h2 {
+        font-size: 20px;
+    }
+
+    .pf-cart-row {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pf-cart-photo {
+        width: 65px;
+        height: 65px;
+        flex-basis: 65px;
+    }
+
+    .pf-cart-row-actions {
+        margin-left: auto;
+    }
+
+    .pf-dialog {
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 16px);
+        border-radius: 17px;
+    }
+
+    .pf-checkout-content {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-dialog,
+    .pf-toast,
+    .pf-success-icon,
+    .pf-spin {
+        animation: none !important;
+    }
+}

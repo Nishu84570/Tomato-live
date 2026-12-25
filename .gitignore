@@ -1,10 +1,65 @@
+# ==========================================
+# MAVEN / JAVA
+# ==========================================
+
 HELP.md
 target/
+*.class
+*.jar
+*.war
+
 .mvn/wrapper/maven-wrapper.jar
+
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# ==========================================
+# FRONTEND
+# ==========================================
+
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+
+# ==========================================
+# SECRETS AND LOCAL CONFIGURATION
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+
+*.local
+
+*.pem
+*.key
+*.p12
+*.jks
+
+secrets/
+credentials/
+
+# ==========================================
+# LOGS AND TEST REPORTS
+# ==========================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+test-results/
+playwright-report/
+
+# ==========================================
+# STS / ECLIPSE
+# ==========================================
+
 .apt_generated
 .classpath
 .factorypath
@@ -13,21 +68,48 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
+# ==========================================
+# INTELLIJ IDEA
+# ==========================================
+
+.idea/
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
+# ==========================================
+# NETBEANS
+# ==========================================
+
 /nbproject/private/
 /nbbuild/
-/dist/
 /nbdist/
 /.nb-gradle/
+
 build/
+
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# ==========================================
+# VS CODE
+# ==========================================
+
 .vscode/
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
+*.tmp
+*.bak
+*.swp
+*.swo

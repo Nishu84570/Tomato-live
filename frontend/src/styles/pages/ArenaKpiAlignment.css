@@ -1,0 +1,90 @@
+/* =====================================================
+   ARENA KPI ALIGNMENT
+===================================================== */
+
+.qa-page .qa-summary .qa-kpi {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 16px;
+
+    padding: 28px 20px;
+}
+
+
+/* KPI ICON */
+
+.qa-page .qa-summary .qa-kpi-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin: 0 auto;
+}
+
+
+/* KPI HEADING */
+
+.qa-page .qa-summary .qa-kpi h2 {
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+
+/* KPI VALUE */
+
+.qa-page .qa-summary .qa-kpi > strong {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .qa-page .qa-summary .qa-kpi {
+        padding: 24px 16px;
+        gap: 14px;
+    }
+
+    .qa-page .qa-summary .qa-kpi > strong {
+        font-size: 30px;
+    }
+
+    .qa-page .qa-summary .qa-kpi h2 {
+        font-size: 0.88rem;
+    }
+
+}
