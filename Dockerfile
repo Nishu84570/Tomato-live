@@ -33,17 +33,20 @@ FROM maven:3.9-eclipse-temurin-21 AS backend-build
 
 WORKDIR /build
 
-COPY pom.xml ./
+COPY pom.xml maven-render-settings.xml ./
 
 COPY src/ ./src/
-
-# Package the compiled React application
-# inside Spring Boot static resources.
 
 COPY --from=frontend-build /frontend/dist/ \
     ./src/main/resources/static/
 
-RUN mvn -B -ntp -Dmaven.test.skip=true package
+RUN --mount=type=cache,target=/root/.m2/repository \
+    mvn \
+    --settings /build/maven-render-settings.xml \
+    -B \
+    -ntp \
+    -Dmaven.test.skip=true \
+    package
 
 
 # =========================================================
@@ -54,16 +57,11 @@ FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-# Run application as a non-root user.
-
 RUN useradd --system --uid 10001 --no-create-home tomato
 
 COPY --from=backend-build \
     /build/target/Tomato_live-0.0.1-SNAPSHOT.jar \
     /app/app.jar
-
-
-# Memory settings for the Render Free 512 MB instance.
 
 ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx220m \
 -XX:MaxMetaspaceSize=160m \
@@ -72,7 +70,6 @@ ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx220m \
 -XX:ActiveProcessorCount=2 \
 -XX:+UseSerialGC \
 -Xss512k"
-
 
 ENV SPRING_PROFILES_ACTIVE=multi-restaurant
 
