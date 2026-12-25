@@ -25,6 +25,20 @@ multi-restaurant fulfillment, and data-grounded customer support.
 
 <br/>
 
+<!-- LIVE_DEPLOYMENT_START -->
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Application-22C55E?style=for-the-badge&logo=render&logoColor=white)](https://tomato-live-yljp.onrender.com)
+[![API Documentation](https://img.shields.io/badge/API_Docs-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://tomato-live-yljp.onrender.com/docs)
+[![Health Check](https://img.shields.io/badge/Backend-Health_Check-0EA5E9?style=for-the-badge&logo=springboot&logoColor=white)](https://tomato-live-yljp.onrender.com/actuator/health)
+
+**Cloud-deployed application | Render · Supabase · Redis**
+
+> Free-tier hosting: the first request after inactivity may take approximately one minute.
+
+<!-- LIVE_DEPLOYMENT_END -->
+
+<br/>
+
 [Project Showcase](#project-showcase) ·
 [Performance](#performance) ·
 [Architecture](#architecture) ·
