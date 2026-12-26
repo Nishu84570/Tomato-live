@@ -1923,3 +1923,52 @@ occupied when customers do not confirm an arrived delivery.
 
 The timeout feature was verified locally using a full
 10-minute confirmation window.
+
+## Test Account Access
+
+### Live Application
+
+- Live demo: https://tomato-live-yljp.onrender.com
+- API documentation: https://tomato-live-yljp.onrender.com/docs
+
+Customers can register a new account through the application
+and test the complete simulated ordering and delivery workflow.
+
+Role-specific API test actors can be provisioned through
+POST /api/eval/actors when evaluation mode is enabled.
+The endpoint returns actor-specific authentication tokens.
+
+### Local Demo Accounts
+
+| Role | Email |
+|---|---|
+| Admin | admin@tomato.invalid |
+| Restaurant | demo-restaurant-pizza-planet@tomato.invalid |
+| Rider | demo-rider-001@tomato.invalid |
+
+Local account passwords are configured during local account
+provisioning. Privileged production credentials are intentionally
+not published in the public repository.
+
+All payment transactions and autonomous rider movements are
+simulated for demonstration and testing purposes.
+
+## AI Usage Log
+
+AI-assisted development was used transparently throughout
+the project.
+
+| AI Tool | Usage | Verification |
+|---|---|---|
+| ChatGPT | Architecture design assistance and technical discussions | Architecture and implementation review |
+| ChatGPT | Backend implementation and concurrency debugging | Automated tests and database integrity checks |
+| ChatGPT | React UI development and responsive layout refinement | Frontend tests and browser verification |
+| ChatGPT | Test scenario design and troubleshooting | Local stress tests and live integration tests |
+| ChatGPT | Docker deployment and configuration troubleshooting | Live deployment and application health checks |
+| ChatGPT | README and architecture documentation assistance | Technical documentation review |
+| Google Gemini API | Runtime customer support using grounded backend tools | Live tool-calling and order-data verification |
+
+AI-generated suggestions and code were reviewed, integrated,
+tested, and refined during development. Reported performance
+metrics are based on executed tests rather than AI estimates.
+

@@ -113,3 +113,7 @@ Desktop.ini
 *.bak
 *.swp
 *.swo
+# Environment files and private credentials
+.env
+.env.*
+!.env.example
