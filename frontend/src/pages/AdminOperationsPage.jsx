@@ -41,6 +41,7 @@ import {
 } from "../components/OperationsWidgets";
 
 import "../styles/pages/AdminDashboard.css";
+import "../styles/pages/AdminOperationsResponsive.css";
 
 const REFRESH_INTERVAL = 10000;
 
@@ -541,7 +542,7 @@ export default function AdminDashboard() {
     }, [autoRefresh, refresh]);
 
     return (
-        <main className="admin-dashboard">
+        <main className="admin-dashboard admin-operations-responsive">
             <header className="admin-page-header">
                 <div>
                     <h1>Operations</h1>

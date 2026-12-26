@@ -1,0 +1,203 @@
+﻿/* Admin Operations - Responsive Layout */
+
+@media (max-width: 1050px) {
+
+    .admin-dashboard {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 20px 12px 35px !important;
+        box-sizing: border-box;
+    }
+
+    .admin-dashboard .admin-page-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 14px !important;
+    }
+
+    .admin-dashboard .admin-page-header > div:first-child {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .admin-dashboard .admin-page-header h1 {
+        width: 100% !important;
+        text-align: center !important;
+        font-size: clamp(28px, 6vw, 40px) !important;
+    }
+
+    .admin-dashboard .admin-header-actions {
+        display: flex !important;
+        width: 100% !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+    }
+
+    .admin-dashboard .operations-kpi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    .admin-dashboard .admin-main-grid,
+    .admin-dashboard .admin-analytics-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .admin-dashboard .operations-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 18px !important;
+    }
+
+    .admin-dashboard .operations-chart {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 280px !important;
+    }
+
+    .admin-dashboard .operations-chart-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .admin-dashboard .operations-chart-legend > div {
+        min-width: 0 !important;
+        flex-wrap: wrap !important;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-dashboard .admin-table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+
+    .admin-dashboard .admin-inspector-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .admin-dashboard .admin-inspector-facts strong {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .admin-dashboard .operations-panel {
+        padding: 14px !important;
+        border-radius: 16px !important;
+    }
+
+    .admin-dashboard .operations-kpi {
+        min-height: 145px !important;
+        padding: 14px 8px !important;
+    }
+
+    .admin-dashboard .operations-kpi-value {
+        font-size: clamp(24px, 6vw, 32px) !important;
+    }
+
+    .admin-dashboard .operations-kpi h3 {
+        font-size: 13px !important;
+    }
+
+    .admin-dashboard .operations-kpi p {
+        font-size: 11px !important;
+    }
+
+    .admin-dashboard .operations-delay-kpis,
+    .admin-dashboard .operations-payment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .admin-dashboard .operations-delay-kpis > :last-child,
+    .admin-dashboard .operations-payment-grid > :last-child {
+        grid-column: 1 / -1 !important;
+    }
+
+    .admin-dashboard .operations-payment-value,
+    .admin-dashboard .operations-delay-kpis > div {
+        min-height: 110px !important;
+        min-width: 0 !important;
+        padding: 14px 8px !important;
+    }
+
+    .admin-dashboard .operations-payment-value strong,
+    .admin-dashboard .operations-delay-kpis strong {
+        font-size: clamp(20px, 5vw, 28px) !important;
+        word-break: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .admin-dashboard .operations-utilization > strong {
+        font-size: clamp(21px, 6vw, 32px) !important;
+        max-width: 100% !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .admin-dashboard .operations-actors-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .admin-dashboard .admin-search-box {
+        width: 100% !important;
+    }
+
+    .admin-dashboard .admin-search-box input {
+        font-size: 16px !important;
+    }
+
+    .admin-dashboard .admin-snapshot-info {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+
+    .admin-dashboard .operations-metric-row,
+    .admin-dashboard .admin-inspector-header,
+    .admin-dashboard .admin-inspector-meta,
+    .admin-dashboard .admin-inline-error {
+        flex-wrap: wrap !important;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-dashboard .operations-metric-row strong {
+        white-space: normal !important;
+    }
+
+    .admin-dashboard .admin-icon-button,
+    .admin-dashboard .admin-refresh-button,
+    .admin-dashboard .admin-inspect-button {
+        min-height: 44px !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-dashboard .operations-chart {
+        overflow-x: auto !important;
+        overscroll-behavior-x: contain;
+    }
+
+    .admin-dashboard .operations-chart > .recharts-responsive-container {
+        min-width: 420px !important;
+    }
+
+    .admin-dashboard .admin-refresh-status {
+        font-size: 10px !important;
+        padding: 7px !important;
+    }
+
+    .admin-dashboard .admin-refresh-button {
+        padding: 8px 12px !important;
+    }
+}
