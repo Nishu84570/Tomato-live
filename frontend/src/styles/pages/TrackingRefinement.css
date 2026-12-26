@@ -2010,3 +2010,34 @@
         transition: none !important;
     }
 }
+/* Delivery confirmation deadline */
+.delivery-confirmation-countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 12px;
+    border: 1px solid rgba(245, 158, 11, .45);
+    border-radius: 10px;
+    text-align: center;
+    color: inherit;
+    background: rgba(245, 158, 11, .08);
+}
+.delivery-confirmation-countdown strong {
+    color: #d97706;
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+}
+.delivery-confirmation-countdown span {
+    font-size: .78rem;
+    line-height: 1.4;
+}
+.delivery-confirmation-countdown.urgent {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, .10);
+}
+.delivery-confirmation-countdown.urgent strong { color: #ef4444; }
+.receive-parcel-button:disabled, .order-receive-action:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}

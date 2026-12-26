@@ -5,6 +5,7 @@ import Tomato_live.order.OrderStatus;
 import Tomato_live.order.PaymentStatus;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -72,7 +73,11 @@ public record OrderResponse(
         Instant deliveredAt,
 
         @JsonProperty("cancelled_at")
-        Instant cancelledAt
+        Instant cancelledAt,
+
+        @JsonProperty("cancellation_reason")
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        String cancellationReason
 
 ) {
 
@@ -122,7 +127,9 @@ public record OrderResponse(
 
                 order.getDeliveredAt(),
 
-                order.getCancelledAt()
+                order.getCancelledAt(),
+
+                order.getCancellationReason()
         );
     }
 }

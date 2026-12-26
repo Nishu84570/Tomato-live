@@ -14,26 +14,23 @@ import {
     Clock3,
     Gauge,
     LoaderCircle,
-    LockKeyhole,
     MapPin,
     PackageCheck,
     ReceiptText,
     RefreshCw,
-    ShieldCheck,
     Store,
     Bike,
     WifiOff,
-    X,
     XCircle,
 } from "lucide-react";
 
 import {
     getDeliveryConfirmation,
-    verifyDeliveryOtp,
     ETA_SOURCE_LABELS,
 } from "../api/tracking";
 
-import { getApiError } from "../api/client";
+import DeliveryOtpDialog from "./DeliveryOtpDialog";
+import { useDeliveryConfirmationCountdown, formatConfirmationTime } from "../hooks/useDeliveryConfirmationCountdown";
 
 import {
     ORDER_STEPS,
@@ -259,7 +256,7 @@ function TrackingKpi({
 // RECEIVED PARCEL ACTION
 // ==========================================
 
-function ArrivalKpi({ onReceive }) {
+function ArrivalKpi({ onReceive, remaining }) {
 
     return (
         <article className="tracking-kpi arrival-action">
@@ -277,14 +274,19 @@ function ArrivalKpi({ onReceive }) {
                 type="button"
                 className="receive-parcel-button"
                 onClick={onReceive}
+                disabled={remaining === 0}
             >
                 Receive Your Parcel
                 <ArrowRight size={18} />
             </button>
 
             <small>
-                Confirm your delivery with OTP.
+                {remaining === 0 ? "Confirmation expired" : "Confirm your delivery with OTP."}
             </small>
+            <div className={`delivery-confirmation-countdown ${remaining !== null && remaining <= 60 ? "urgent" : ""}`}>
+                <strong>{formatConfirmationTime(remaining)}</strong>
+                <span>No simulated refund if the deadline expires.</span>
+            </div>
 
         </article>
     );
@@ -329,6 +331,10 @@ function DeliveryTimeline({ snapshot, arrived }) {
                 <XCircle size={35} />
 
                 <h3>Order cancelled</h3>
+
+                {snapshot.cancellation_reason === "CUSTOMER_UNAVAILABLE" && (
+                    <p>Delivery confirmation timed out. No simulated payment refund was issued.</p>
+                )}
 
                 {snapshot.payment_status === "REFUNDED" && (
 
@@ -421,338 +427,6 @@ function DeliveryTimeline({ snapshot, arrived }) {
 }
 
 // ==========================================
-// EXISTING DELIVERY OTP DIALOG
-// ==========================================
-
-function DeliveryOtpDialog({
-    open,
-    confirmation,
-    orderId,
-    onClose,
-    onVerified,
-}) {
-
-    const dialogRef = useRef(null);
-
-    const requestRef = useRef(null);
-
-    const [otp, setOtp] = useState("");
-
-    const [busy, setBusy] = useState(false);
-
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-
-        const dialog = dialogRef.current;
-
-        if (!dialog) return;
-
-        if (open && !dialog.open) {
-
-            setOtp("");
-
-            setError("");
-
-            dialog.showModal();
-
-        } else if (!open && dialog.open) {
-
-            dialog.close();
-        }
-
-    }, [open]);
-
-    useEffect(() => {
-
-        return () => requestRef.current?.abort();
-
-    }, []);
-
-    async function handleVerify(event) {
-
-        event.preventDefault();
-
-        if (
-            otp.length !== 6 ||
-            busy ||
-            !confirmation?.otp
-        ) return;
-
-        const controller = new AbortController();
-
-        requestRef.current = controller;
-
-        setBusy(true);
-
-        setError("");
-
-        try {
-
-            const response = await verifyDeliveryOtp(
-                orderId,
-                otp,
-                controller.signal
-            );
-
-            if (
-                response?.verified &&
-                response?.status === "DELIVERED"
-            ) {
-
-                onVerified(response);
-
-                onClose();
-
-            } else {
-
-                setError(
-                    "Delivery could not be confirmed. Try again."
-                );
-            }
-
-        } catch (exception) {
-
-            if (!controller.signal.aborted) {
-
-                setError(getApiError(exception));
-
-                setOtp("");
-            }
-
-        } finally {
-
-            if (!controller.signal.aborted) {
-
-                setBusy(false);
-            }
-        }
-    }
-
-    return (
-        <dialog
-            ref={dialogRef}
-            className="delivery-otp-dialog"
-            aria-labelledby="delivery-otp-title"
-            onCancel={event => {
-
-                event.preventDefault();
-
-                if (!busy) onClose();
-            }}
-            onClick={event => {
-
-                if (
-                    event.target === dialogRef.current &&
-                    !busy
-                ) onClose();
-            }}
-        >
-
-            <div className="delivery-otp-content">
-
-                <div className="delivery-otp-hero">
-
-                    <button
-                        type="button"
-                        className="delivery-otp-close"
-                        aria-label="Close verification"
-                        disabled={busy}
-                        onClick={onClose}
-                    >
-                        <X size={21} />
-                    </button>
-
-                    <div className="delivery-otp-symbol">
-
-                        <PackageCheck size={37} strokeWidth={1.7} />
-
-                        <span>
-                            <ShieldCheck size={17} />
-                        </span>
-
-                    </div>
-
-                    <div className="delivery-otp-arrived">
-                        <span />
-                        Rider has arrived
-                    </div>
-
-                    <h2 id="delivery-otp-title">
-                        Your food is here!
-                    </h2>
-
-                    <p>
-                        Confirm that you have received your parcel.
-                    </p>
-
-                </div>
-
-                <form
-                    className="delivery-otp-body"
-                    onSubmit={handleVerify}
-                >
-
-                    <div className="delivery-otp-description">
-
-                        <div className="delivery-otp-lock">
-                            <LockKeyhole size={22} />
-                        </div>
-
-                        <div>
-
-                            <h3>Delivery verification</h3>
-
-                            <p>
-                                Enter the six-digit delivery code.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div className="delivery-demo-code">
-
-                        <span>Your demo delivery code</span>
-
-                        {confirmation?.otp ? (
-
-                            <strong>
-                                {confirmation.otp}
-                            </strong>
-
-                        ) : (
-
-                            <div className="delivery-code-loading">
-
-                                <LoaderCircle
-                                    size={18}
-                                    className="tracking-spin"
-                                />
-
-                                Loading code...
-
-                            </div>
-
-                        )}
-
-                        <small>
-                            Order #{orderId.slice(0, 8).toUpperCase()}
-                        </small>
-
-                    </div>
-
-                    <label
-                        className="delivery-otp-label"
-                        htmlFor="delivery-otp-input"
-                    >
-                        Enter verification code
-                    </label>
-
-                    <div className="delivery-otp-field">
-
-                        <div
-                            className="delivery-otp-boxes"
-                            aria-hidden="true"
-                        >
-
-                            {Array.from(
-                                { length: 6 },
-                                (_, index) => (
-
-                                    <span
-                                        key={index}
-                                        className={[
-                                            "delivery-otp-digit",
-                                            otp[index] ? "filled" : "",
-                                            index === otp.length
-                                                ? "active"
-                                                : "",
-                                        ].join(" ")}
-                                    >
-
-                                        {otp[index] || "·"}
-
-                                    </span>
-
-                                )
-                            )}
-
-                        </div>
-
-                        <input
-                            id="delivery-otp-input"
-                            className="delivery-otp-input"
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="one-time-code"
-                            maxLength={6}
-                            value={otp}
-                            disabled={busy}
-                            pattern="[0-9]{6}"
-                            aria-invalid={Boolean(error)}
-                            onChange={event => {
-
-                                setOtp(
-                                    event.target.value
-                                        .replace(/\D/g, "")
-                                        .slice(0, 6)
-                                );
-
-                                setError("");
-                            }}
-                            required
-                        />
-
-                    </div>
-
-                    {error && (
-
-                        <div
-                            className="delivery-otp-error"
-                            role="alert"
-                        >
-                            <XCircle size={18} />
-                            {error}
-                        </div>
-
-                    )}
-
-                    <button
-                        type="submit"
-                        className="delivery-otp-submit"
-                        disabled={
-                            otp.length !== 6 ||
-                            busy ||
-                            !confirmation?.otp
-                        }
-                    >
-
-                        {busy
-
-                            ? <LoaderCircle
-                                size={19}
-                                className="tracking-spin"
-                            />
-
-                            : <ShieldCheck size={19} />
-                        }
-
-                        {busy
-                            ? "Verifying..."
-                            : "Verify and confirm delivery"}
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        </dialog>
-    );
-}
-
-// ==========================================
 // MAIN LIVE TRACKING DETAILS
 // ==========================================
 
@@ -783,7 +457,9 @@ export default function TrackingDetails({ orderId }) {
         );
 
     const cancelled =
-        snapshot?.status === "CANCELLED";
+        snapshot?.status === "CANCELLED" || confirmation?.status === "CANCELLED";
+
+    const confirmationRemaining = useDeliveryConfirmationCountdown(confirmation);
 
     const terminal =
         delivered || cancelled;
@@ -845,7 +521,7 @@ export default function TrackingDetails({ orderId }) {
 
     useEffect(() => {
 
-        if (!assigned || terminal) return;
+        if (!assigned || delivered) return;
 
         const controller = new AbortController();
 
@@ -866,6 +542,7 @@ export default function TrackingDetails({ orderId }) {
                 setConfirmation(previous => {
 
                     if (previous?.verified) return previous;
+                    if (response?.status === "CANCELLED") return response;
 
                     if (
                         previous?.arrived &&
@@ -875,10 +552,8 @@ export default function TrackingDetails({ orderId }) {
                     return response;
                 });
 
-                if (
-                    response?.verified &&
-                    response?.status === "DELIVERED"
-                ) return;
+                if (cancelled || response?.status === "CANCELLED" ||
+                    (response?.verified && response?.status === "DELIVERED")) return;
 
             } catch (exception) {
 
@@ -907,7 +582,12 @@ export default function TrackingDetails({ orderId }) {
             clearTimeout(timer);
         };
 
-    }, [orderId, assigned, terminal, delivering, arrived]);
+    }, [orderId, assigned, cancelled, delivered, delivering, arrived]);
+
+    useEffect(() => {
+        setConfirmation(null);
+        setOtpOpen(false);
+    }, [orderId]);
 
     useEffect(() => {
 
@@ -1032,7 +712,9 @@ export default function TrackingDetails({ orderId }) {
 
                 ? "DELIVERED"
 
-                : snapshot.status,
+                : cancelled ? "CANCELLED" : snapshot.status,
+
+            cancellation_reason: confirmation?.cancellationReason || snapshot.cancellation_reason,
 
             rider_location:
 
@@ -1180,6 +862,7 @@ export default function TrackingDetails({ orderId }) {
 
                             <ArrivalKpi
                                 onReceive={() => setOtpOpen(true)}
+                                remaining={confirmationRemaining}
                             />
 
                         ) : (

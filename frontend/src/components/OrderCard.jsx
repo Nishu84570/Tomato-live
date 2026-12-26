@@ -41,6 +41,8 @@ import {
 import { ReceiptDialog } from "../pages/CheckoutPage";
 
 import OrderReceiveAction from "./OrderReceiveAction";
+import { useDeliveryConfirmationCountdown, formatConfirmationTime } from "../hooks/useDeliveryConfirmationCountdown";
+import "../styles/pages/TrackingRefinement.css";
 
 import "../styles/components/OrderCard.css";
 
@@ -106,6 +108,9 @@ function OrderTimeline({
                 <div>
 
                     <strong>Order cancelled</strong>
+                    {order.cancellation_reason === "CUSTOMER_UNAVAILABLE" && (
+                        <span>Delivery confirmation timed out. No simulated payment refund was issued.</span>
+                    )}
 
                     {order.cancelled_at && (
 
@@ -647,6 +652,8 @@ export default function OrderCard({
         useState(false);
 
 
+    const remaining = useDeliveryConfirmationCountdown(confirmation);
+
     const arrived =
         order.status === "PICKED_UP" &&
 
@@ -800,7 +807,13 @@ export default function OrderCard({
 
                     {arrived ? (
 
+                        <>
+                        <div className={`delivery-confirmation-countdown ${remaining !== null && remaining <= 60 ? "urgent" : ""}`}>
+                            <strong>{remaining === 0 ? "Confirmation expired" : formatConfirmationTime(remaining)}</strong>
+                            <span>No simulated refund if the deadline expires.</span>
+                        </div>
                         <OrderReceiveAction
+                            disabled={remaining === 0}
                             orderId={order.id}
                             onReceived={result => {
 
@@ -811,6 +824,7 @@ export default function OrderCard({
 
                             }}
                         />
+                        </>
 
                     ) : (
 

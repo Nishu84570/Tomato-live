@@ -27,6 +27,16 @@ multi-restaurant fulfillment, and data-grounded customer support.
 
 <!-- LIVE_DEPLOYMENT_START -->
 
+<!-- VISIBLE_LIVE_URL -->
+
+<p align="center">
+  <strong>Live Application:</strong>
+  <a href="https://tomato-live-yljp.onrender.com">
+    https://tomato-live-yljp.onrender.com
+  </a>
+</p>
+
+
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Application-22C55E?style=for-the-badge&logo=render&logoColor=white)](https://tomato-live-yljp.onrender.com)
 [![API Documentation](https://img.shields.io/badge/API_Docs-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://tomato-live-yljp.onrender.com/docs)
 [![Health Check](https://img.shields.io/badge/Backend-Health_Check-0EA5E9?style=for-the-badge&logo=springboot&logoColor=white)](https://tomato-live-yljp.onrender.com/actuator/health)
@@ -49,7 +59,7 @@ multi-restaurant fulfillment, and data-grounded customer support.
 
 <br/>
 
-![Backend Tests](https://img.shields.io/badge/Backend_Tests-613_Passed-22C55E?style=flat-square)
+![Backend Tests](https://img.shields.io/badge/Backend_Tests-612_Passed-22C55E?style=flat-square)
 ![Frontend Tests](https://img.shields.io/badge/Frontend_Tests-70_Passed-22C55E?style=flat-square)
 ![Stress Test](https://img.shields.io/badge/Stress_Test-300%2F300_Orders-22C55E?style=flat-square)
 ![Concurrency](https://img.shields.io/badge/Observed_Duplicate_Assignments-0-22C55E?style=flat-square)
@@ -1884,3 +1894,32 @@ through a complete, independently testable backend system.
 [Back to Top](#)
 
 </div>
+
+## Delivery Confirmation Timeout
+
+Tomato Live prevents simulated riders from remaining indefinitely
+occupied when customers do not confirm an arrived delivery.
+
+- A 10-minute OTP confirmation window begins when the rider arrives.
+- The tracking page, order history and OTP dialog display a countdown.
+- Successful OTP verification completes the delivery.
+- Unconfirmed deliveries are automatically cancelled with the reason
+  `CUSTOMER_UNAVAILABLE`.
+- The simulated payment remains `SUCCEEDED`; no refund is issued.
+- Rider capacity is released transactionally.
+- Standard cancellation and evaluation workflows remain separate.
+
+### Verification Results
+
+| Verification | Result |
+|---|---|
+| Backend regression tests | 612 passed, 1 skipped |
+| Frontend regression tests | 70 passed |
+| Automatic delivery timeout | Passed |
+| Timeout database audit | 8/8 passed |
+| Normal OTP confirmation | Passed |
+| Rider capacity release | Passed |
+| No simulated payment refund | Passed |
+
+The timeout feature was verified locally using a full
+10-minute confirmation window.

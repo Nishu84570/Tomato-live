@@ -116,6 +116,9 @@ public class Order {
     @Column(name = "cancelled_at")
     private Instant cancelledAt;
 
+    @Column(name = "cancellation_reason", length = 50)
+    private String cancellationReason;
+
     @Column(name = "hidden_at")
     private Instant hiddenAt;
 
@@ -219,6 +222,32 @@ public class Order {
 
         this.status = nextStatus;
         this.updatedAt = now;
+    }
+
+
+    // Internal timeout transition.
+    // Ordinary API state transitions remain unchanged.
+    void cancelUnconfirmedDemoDelivery() {
+
+        if (!autoManaged
+                || status != OrderStatus.PICKED_UP
+                || paymentStatus != PaymentStatus.SUCCEEDED
+                || riderId == null) {
+
+            throw new IllegalStateException(
+                    "Order is not eligible for delivery timeout cancellation"
+            );
+        }
+
+        Instant now = Instant.now();
+
+        this.status = OrderStatus.CANCELLED;
+        this.cancellationReason = "CUSTOMER_UNAVAILABLE";
+        this.cancelledAt = now;
+        this.updatedAt = now;
+
+        // Payment remains SUCCEEDED.
+        // No simulated payment refund is issued.
     }
 
 

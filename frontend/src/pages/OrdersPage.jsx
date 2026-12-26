@@ -455,6 +455,11 @@ export default function OrdersPage() {
 
                                     status:
                                         confirmation?.status,
+                                    expiresAt: confirmation?.expiresAt,
+                                    expiredAt: confirmation?.expiredAt,
+                                    deadlinePassed: confirmation?.deadlinePassed,
+                                    serverNow: confirmation?.serverNow,
+                                    cancellationReason: confirmation?.cancellationReason,
                                 },
 
                             ];
@@ -486,6 +491,14 @@ export default function OrdersPage() {
                         const confirmation =
                             latestConfirmations[order.id];
 
+
+                        if (confirmation?.status === "CANCELLED") {
+                            return {
+                                ...order,
+                                status: "CANCELLED",
+                                cancellation_reason: confirmation.cancellationReason || order.cancellation_reason,
+                            };
+                        }
 
                         if (
                             confirmation?.verified === true &&

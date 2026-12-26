@@ -510,6 +510,72 @@ public class OrderService {
     }
 
     // =====================================================
+    // EXPIRE UNCONFIRMED DEMO DELIVERY
+
+    @Transactional
+    public boolean expireUnconfirmedDelivery(UUID orderId) {
+
+        Order order = orderRepository.findByIdForUpdate(orderId)
+                .orElse(null);
+
+        if (order == null
+                || !order.isAutoManaged()
+                || order.getStatus() != OrderStatus.PICKED_UP
+                || order.getPaymentStatus() != PaymentStatus.SUCCEEDED
+                || order.getRiderId() == null) {
+            return false;
+        }
+
+        // Same order lock as OTP verification.
+        // Only one terminal outcome can succeed.
+        int expired = jdbcTemplate.update(
+                """
+                UPDATE delivery_confirmations dc
+                SET expired_at = clock_timestamp()
+                FROM users rider, users restaurant
+                WHERE dc.order_id = ?
+                  AND dc.rider_id = ?
+                  AND dc.verified_at IS NULL
+                  AND dc.expired_at IS NULL
+                  AND dc.expires_at <= clock_timestamp()
+                  AND rider.id = dc.rider_id
+                  AND rider.role = 'RIDER'
+                  AND rider.email LIKE 'demo-rider-%@tomato.invalid'
+                  AND restaurant.id = ?
+                  AND restaurant.role = 'RESTAURANT'
+                  AND restaurant.email LIKE 'demo-restaurant-%@tomato.invalid'
+                """,
+                order.getId(),
+                order.getRiderId(),
+                order.getRestaurantId()
+        );
+
+        if (expired != 1) {
+            return false;
+        }
+
+        order.cancelUnconfirmedDemoDelivery();
+
+        releaseRiderCapacity(order);
+
+        Order saved = orderRepository.saveAndFlush(order);
+
+        // Intentionally do not invoke refundCancelledOrder.
+        // The simulated payment remains SUCCEEDED.
+
+        notificationService.createNotification(
+                saved.getCustomerId(),
+                NotificationType.ORDER_CANCELLED,
+                "Delivery confirmation expired",
+                "Order cancelled because delivery was not confirmed within 10 minutes. No simulated payment refund was issued.",
+                saved.getId(),
+                "ORDER_CANCELLED:" + saved.getId()
+        );
+
+        return true;
+    }
+
+    // =====================================================
     // DEMO DELIVERY OTP GUARD
     // =====================================================
 

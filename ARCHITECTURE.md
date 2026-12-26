@@ -2294,3 +2294,53 @@ conditions.
 [Return to Project README](./README.md)
 
 </div>
+
+## Transactional Delivery Confirmation Timeout
+
+### Delivery Lifecycle
+
+```mermaid
+flowchart TD
+    A[PICKED_UP] --> B[Rider arrives]
+    B --> C[Generate OTP and persist deadline]
+    C --> D{OTP verified before deadline?}
+    D -->|Yes| E[DELIVERED]
+    D -->|Deadline expires| F[Background expiry worker]
+    F --> G[Lock order and recheck eligibility]
+    G --> H[Record expiry and CANCELLED status]
+    H --> I[Preserve SUCCEEDED payment]
+    I --> J[Release rider capacity]
+    E --> K[Release rider capacity]
+```
+
+### Backend Design
+
+| Component | Responsibility |
+|---|---|
+| DeliveryConfirmationService | OTP generation, persisted deadline and verification |
+| DeliveryConfirmationTimeoutWorker | Background processing of expired confirmations |
+| OrderService | Transactional cancellation and rider capacity release |
+| Order entity | Cancellation reason and lifecycle state |
+| PostgreSQL | Persistent timestamps, row locks and integrity constraints |
+| Flyway V313 | Additive schema migration and transition validation |
+| React | Countdown, expiry warning and terminal-state rendering |
+
+### Consistency Guarantees
+
+- The confirmation deadline is enforced by the backend.
+- Repeated arrival events for the same rider do not reset the deadline.
+- Order-level locking serializes confirmation and timeout processing.
+- Expiry processing rechecks the order state and confirmation deadline.
+- Cancellation and rider capacity release execute in one transaction.
+- Reprocessing a terminal order must not release capacity again.
+- Timeout cancellation does not invoke the normal refund workflow.
+- Ordinary evaluation deliveries retain their existing lifecycle.
+
+### Operational Behavior
+
+The expiry worker checks pending deadlines every five seconds by
+default while the backend runs. If the service is unavailable,
+expired confirmations can be processed after it resumes.
+
+The no-refund behavior applies to simulated payments for eligible
+customer-unavailable deliveries, not to every cancellation.

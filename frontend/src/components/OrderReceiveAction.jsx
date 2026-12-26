@@ -42,6 +42,7 @@ function errorMessage(error) {
 export default function OrderReceiveAction({
     orderId,
     onReceived,
+    disabled = false,
 }) {
 
     const [open, setOpen] =
@@ -145,6 +146,10 @@ export default function OrderReceiveAction({
             }
 
 
+            if (result?.deadlinePassed || result?.expiredAt || result?.status === "CANCELLED") {
+                throw new Error("Delivery confirmation has expired.");
+            }
+
             // Do not open the OTP popup before arrival.
 
             if (result?.arrived !== true) {
@@ -238,7 +243,7 @@ export default function OrderReceiveAction({
             <button
                 type="button"
                 className="order-receive-action"
-                disabled={loading || open}
+                disabled={disabled || loading || open}
                 onClick={openReceiveDialog}
             >
 

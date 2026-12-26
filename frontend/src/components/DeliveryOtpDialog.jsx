@@ -22,6 +22,8 @@ import {
     getApiError,
 } from "../api/client";
 
+import { useDeliveryConfirmationCountdown, formatConfirmationTime } from "../hooks/useDeliveryConfirmationCountdown";
+
 
 // =====================================================
 // DELIVERY OTP DIALOG
@@ -91,13 +93,16 @@ export default function DeliveryOtpDialog({
     // VERIFY DELIVERY OTP
     // =================================================
 
+    const remaining = useDeliveryConfirmationCountdown(confirmation);
+    const expired = remaining === 0;
+
     async function handleVerify(event) {
 
         event.preventDefault();
 
         if (
             otp.length !== 6 ||
-            busy ||
+            busy || expired ||
             !confirmation?.otp
         ) {
 
@@ -169,7 +174,7 @@ export default function DeliveryOtpDialog({
 
 
     const otpAvailable =
-        Boolean(confirmation?.otp);
+        !expired && Boolean(confirmation?.otp);
 
 
     // =================================================
@@ -309,6 +314,11 @@ export default function DeliveryOtpDialog({
                     </div>
 
 
+                    <div className={`delivery-confirmation-countdown ${remaining !== null && remaining <= 60 ? "urgent" : ""}`}>
+                        <strong>{expired ? "Confirmation time expired" : formatConfirmationTime(remaining)}</strong>
+                        <span>Confirm within 10 minutes of arrival. If the deadline expires, the order is cancelled and the simulated payment is not refunded.</span>
+                    </div>
+
                     <div className="delivery-demo-code">
 
                         <span>
@@ -326,6 +336,8 @@ export default function DeliveryOtpDialog({
 
                             </strong>
 
+                        ) : expired ? (
+                            <strong>Expired</strong>
                         ) : (
 
                             <div className="delivery-code-loading">
@@ -432,7 +444,7 @@ export default function DeliveryOtpDialog({
 
                             value={otp}
 
-                            disabled={busy}
+                            disabled={busy || expired}
 
                             aria-invalid={Boolean(error)}
 
@@ -547,7 +559,7 @@ export default function DeliveryOtpDialog({
 
                             ? "Verifying delivery..."
 
-                            : "Verify & Receive Parcel"}
+                            : expired ? "Confirmation expired" : "Verify & Receive Parcel"}
 
 
                         {!busy && (

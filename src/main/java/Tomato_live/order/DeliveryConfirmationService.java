@@ -113,10 +113,12 @@ public class DeliveryConfirmationService {
                 DO UPDATE SET
                     rider_id = EXCLUDED.rider_id,
                     otp = EXCLUDED.otp,
-                    arrived_at = EXCLUDED.arrived_at
+                    arrived_at = EXCLUDED.arrived_at,
+                    expires_at = EXCLUDED.expires_at
                 WHERE delivery_confirmations.rider_id
                       <> EXCLUDED.rider_id
                   AND delivery_confirmations.verified_at IS NULL
+                  AND delivery_confirmations.expired_at IS NULL
                 """,
                 orderId,
                 riderId,
@@ -176,6 +178,15 @@ public class DeliveryConfirmationService {
                 && order.getStatus() == OrderStatus.DELIVERED) {
 
             return confirmation;
+        }
+
+        if (!confirmation.verified()
+                && (confirmation.deadlinePassed()
+                    || confirmation.expiredAt() != null)) {
+
+            throw conflict(
+                    "Delivery confirmation expired. No simulated payment refund applies."
+            );
         }
 
         if (!confirmation.arrived()
@@ -238,6 +249,8 @@ public class DeliveryConfirmationService {
                   AND rider_id = ?
                   AND otp = ?
                   AND verified_at IS NULL
+                  AND expired_at IS NULL
+                  AND expires_at > clock_timestamp()
                 """,
                 orderId,
                 order.getRiderId(),
@@ -307,33 +320,16 @@ public class DeliveryConfirmationService {
     // READ CONFIRMATION AND RIDER NAME
     // =====================================================
 
-    private ConfirmationResponse readConfirmation(
-            Order order
-    ) {
+    private ConfirmationResponse readConfirmation(Order order) {
 
-        String riderName =
-                order.getRiderId() == null
-
-                        ? null
-
-                        : userRepository
-                                .findById(order.getRiderId())
-                                .map(User::getName)
-                                .orElse(null);
+        String riderName = order.getRiderId() == null
+                ? null
+                : userRepository.findById(order.getRiderId())
+                    .map(User::getName)
+                    .orElse(null);
 
         if (order.getRiderId() == null) {
-
-            return new ConfirmationResponse(
-                    order.getId(),
-                    false,
-                    false,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    order.getStatus()
-            );
+            return emptyConfirmation(order, riderName);
         }
 
         return jdbc.query(
@@ -341,36 +337,42 @@ public class DeliveryConfirmationService {
                 SELECT
                     otp,
                     arrived_at,
-                    verified_at
+                    verified_at,
+                    expires_at,
+                    expired_at,
+                    expires_at <= clock_timestamp() AS deadline_passed,
+                    clock_timestamp() AS server_now
                 FROM delivery_confirmations
                 WHERE order_id = ?
                   AND rider_id = ?
                 """,
                 (rs, rowNum) -> {
 
-                    OffsetDateTime arrivedAt =
-                            rs.getObject(
-                                    "arrived_at",
-                                    OffsetDateTime.class
-                            );
+                    OffsetDateTime arrivedAt = rs.getObject(
+                            "arrived_at", OffsetDateTime.class);
 
-                    OffsetDateTime verifiedAt =
-                            rs.getObject(
-                                    "verified_at",
-                                    OffsetDateTime.class
-                            );
+                    OffsetDateTime verifiedAt = rs.getObject(
+                            "verified_at", OffsetDateTime.class);
 
-                    boolean verified =
-                            verifiedAt != null;
+                    OffsetDateTime expiresAt = rs.getObject(
+                            "expires_at", OffsetDateTime.class);
 
-                    String visibleOtp =
-                            !verified
-                                    && order.getStatus()
-                                    == OrderStatus.PICKED_UP
+                    OffsetDateTime expiredAt = rs.getObject(
+                            "expired_at", OffsetDateTime.class);
 
-                                    ? rs.getString("otp")
+                    OffsetDateTime serverNow = rs.getObject(
+                            "server_now", OffsetDateTime.class);
 
-                                    : null;
+                    boolean verified = verifiedAt != null;
+                    boolean deadlinePassed = !verified
+                            && rs.getBoolean("deadline_passed");
+
+                    String visibleOtp = !verified
+                            && !deadlinePassed
+                            && expiredAt == null
+                            && order.getStatus() == OrderStatus.PICKED_UP
+                            ? rs.getString("otp")
+                            : null;
 
                     return new ConfirmationResponse(
                             order.getId(),
@@ -381,23 +383,39 @@ public class DeliveryConfirmationService {
                             verifiedAt,
                             order.getRiderId(),
                             riderName,
-                            order.getStatus()
+                            order.getStatus(),
+                            expiresAt,
+                            expiredAt,
+                            deadlinePassed,
+                            serverNow,
+                            order.getCancellationReason()
                     );
                 },
                 order.getId(),
                 order.getRiderId()
         ).stream().findFirst().orElseGet(
-                () -> new ConfirmationResponse(
-                        order.getId(),
-                        false,
-                        false,
-                        null,
-                        null,
-                        null,
-                        order.getRiderId(),
-                        riderName,
-                        order.getStatus()
-                )
+                () -> emptyConfirmation(order, riderName)
+        );
+    }
+
+    private ConfirmationResponse emptyConfirmation(
+            Order order, String riderName) {
+
+        return new ConfirmationResponse(
+                order.getId(),
+                false,
+                false,
+                null,
+                null,
+                null,
+                order.getRiderId(),
+                riderName,
+                order.getStatus(),
+                null,
+                null,
+                false,
+                OffsetDateTime.now(),
+                order.getCancellationReason()
         );
     }
 
@@ -460,7 +478,12 @@ public class DeliveryConfirmationService {
             OffsetDateTime verifiedAt,
             UUID riderId,
             String riderName,
-            OrderStatus status
+            OrderStatus status,
+            OffsetDateTime expiresAt,
+            OffsetDateTime expiredAt,
+            boolean deadlinePassed,
+            OffsetDateTime serverNow,
+            String cancellationReason
     ) {
     }
 }

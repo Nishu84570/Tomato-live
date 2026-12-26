@@ -59,7 +59,7 @@ const TABS = [
 
 function getCategory(order, confirmation) {
 
-    if (order.status === "CANCELLED") {
+    if (order.status === "CANCELLED" || confirmation?.status === "CANCELLED") {
 
         return null;
 
