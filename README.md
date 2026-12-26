@@ -179,6 +179,51 @@ xychart-beta
 
 ---
 
+### 50,000-Order Cumulative Volume Validation
+
+**Test date:** December 26, 2026
+
+The backend successfully processed 50,000 simulated orders
+using 50 sequential batches of 1,000 orders in an isolated
+local PostgreSQL and Redis test environment.
+
+| Metric | Verified Result |
+|---|---:|
+| Total orders | 50,000 |
+| Successful payments | 50,000 |
+| Delivered orders | 50,000 |
+| Delivery success rate | 100% |
+| Completed dispatch jobs | 50,000 |
+| Accepted rider offers | 50,000 |
+| Successful batches | 50/50 |
+| Duplicate accepted assignments | 0 |
+| Overlapping rider assignments | 0 |
+| Pending rider offers | 0 |
+| Unfinished dispatch jobs | 0 |
+| Remaining occupied rider slots | 0 |
+| Invalid lifecycle timestamps | 0 |
+| Orders accepted before payment | 0 |
+| Independent cumulative database audit | 15/15 passed |
+
+#### 1,000-Order Stress Benchmark
+
+| Metric | Result |
+|---|---:|
+| Delivered orders | 1,000/1,000 |
+| Duration | 47.11 seconds |
+| Delivery throughput | 21.23 orders/sec |
+| P95 READY-to-assignment latency | 27.534 seconds |
+| Maximum READY-to-assignment latency | 28.430 seconds |
+| Provisioned riders | 100 |
+| Observed rider capacity violations | 0 |
+
+The final 45,000 orders were processed in 50.17 minutes of
+additional wall-clock time, including batch execution and audits.
+
+These results demonstrate local cumulative workload processing
+and transactional correctness. They do not represent 50,000
+simultaneous orders or a sustained 24-hour production load test.
+
 ## Features
 
 <table>
@@ -1971,4 +2016,3 @@ the project.
 AI-generated suggestions and code were reviewed, integrated,
 tested, and refined during development. Reported performance
 metrics are based on executed tests rather than AI estimates.
-

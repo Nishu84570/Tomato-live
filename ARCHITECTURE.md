@@ -1873,6 +1873,39 @@ These checks passed for the verified local stress workload.
 
 ---
 
+### Cumulative Volume and Transactional Integrity Validation
+
+The system was validated against 50,000 simulated orders
+across 50 sequential batches of 1,000 orders.
+
+Each batch exercised order creation, payment verification,
+restaurant acceptance, asynchronous dispatch, rider offer
+acceptance, pickup, delivery, and database integrity checks.
+
+An independent cumulative PostgreSQL audit confirmed:
+
+- 50,000 unique orders and successful payments.
+- 50,000 delivered orders and completed dispatch jobs.
+- 50,000 accepted rider offers.
+- Zero duplicate accepted assignments.
+- Zero overlapping historical rider assignments.
+- Zero pending rider offers or unfinished dispatch jobs.
+- Zero remaining occupied rider slots.
+- Zero invalid lifecycle timestamps.
+- Zero orders accepted before payment.
+- All 15 cumulative audit checks passed.
+
+A separate 1,000-order stress benchmark achieved 21.23
+simulated deliveries per second, with P95 READY-to-assignment
+latency of 27.534 seconds.
+
+The tests provide evidence of cumulative workload handling
+and concurrency correctness under local test conditions.
+
+Production readiness at 50,000 orders per day would require
+additional sustained load testing, peak-demand modeling,
+resource monitoring, and infrastructure capacity validation.
+
 ## 19. Deployment Design
 
 ### Runtime Components
