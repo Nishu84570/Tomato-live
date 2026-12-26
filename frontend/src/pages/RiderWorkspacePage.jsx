@@ -42,6 +42,7 @@ import {
 } from "../components/PickupRoutePanels";
 
 import "../styles/pages/ActorDashboard.css";
+import "../styles/pages/ActorWorkspacePremium.css";
 
 // ==========================================
 // INCOMING OFFER CARD
@@ -596,7 +597,7 @@ function RiderWorkspace({ riderId }) {
     // ======================================
 
     return (
-        <main className="actor-dashboard">
+        <main className="actor-dashboard actor-workspace-premium actor-workspace-rider">
 
             <header className="actor-page-header">
 
@@ -681,7 +682,7 @@ function RiderWorkspace({ riderId }) {
 
                     <section className="actor-kpi-grid">
 
-                        <article className="actor-kpi">
+                        <article className="actor-kpi" data-workspace-status={data.online ? "positive" : "negative"}>
 
                             <Bike size={28} />
 
@@ -723,7 +724,7 @@ function RiderWorkspace({ riderId }) {
 
                         </article>
 
-                        <article className="actor-kpi">
+                        <article className="actor-kpi" data-workspace-status={data.availableSlots > 0 ? "positive" : "warning"}>
 
                             <Package size={28} />
 

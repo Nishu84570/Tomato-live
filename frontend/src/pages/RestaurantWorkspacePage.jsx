@@ -31,6 +31,7 @@ import {
 } from "../components/PickupRoutePanels";
 
 import "../styles/pages/ActorDashboard.css";
+import "../styles/pages/ActorWorkspacePremium.css";
 
 // ==========================================
 // SINGLE RESTAURANT ORDER CARD
@@ -271,7 +272,7 @@ export default function RestaurantWorkspacePage() {
     }
 
     return (
-        <main className="actor-dashboard">
+        <main className="actor-dashboard actor-workspace-premium actor-workspace-kitchen">
 
             <header className="actor-page-header">
 
@@ -346,7 +347,7 @@ export default function RestaurantWorkspacePage() {
 
                     <div className="actor-profile-summary">
 
-                        <div>
+                        <div data-workspace-status={data.acceptingOrders ? "positive" : "negative"}>
 
                             <ChefHat size={23} />
 
@@ -392,7 +393,7 @@ export default function RestaurantWorkspacePage() {
 
                     {/* Restaurant workspace categories */}
 
-                    <div className="actor-section-header">
+                    <div className="actor-section-header actor-workspace-tabs">
 
                         <div className="actor-filters">
 
