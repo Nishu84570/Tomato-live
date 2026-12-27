@@ -1,6 +1,7 @@
 package Tomato_live.rider;
 
 import Tomato_live.rider.dto.LocationRequest;
+import Tomato_live.simulation.SimulatedRiderRepository.IdleTickBatch;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -217,6 +218,37 @@ public class RiderLocationService {
         }
 
         locations.forEach(this::publishValidatedLocation);
+    }
+
+    /**
+     * Internal idle simulation path.
+     * Rider accounts and profiles were validated by the repository
+     * in the same SQL operation that refreshed their heartbeat.
+     */
+    public void publishAuthorizedSimulationBatch(
+            IdleTickBatch batch
+    ) {
+        for (var heartbeat : batch.heartbeats()) {
+
+            validateLocationRequest(
+                    heartbeat.riderId(),
+                    new LocationRequest(
+                            heartbeat.lat(),
+                            heartbeat.lng()
+                    )
+            );
+        }
+
+        for (var heartbeat : batch.heartbeats()) {
+
+            publishValidatedLocation(
+                    heartbeat.riderId(),
+                    new LocationRequest(
+                            heartbeat.lat(),
+                            heartbeat.lng()
+                    )
+            );
+        }
     }
 
     private void validateLocationRequest(

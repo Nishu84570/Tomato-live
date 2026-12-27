@@ -31,6 +31,13 @@ public class MultiRestaurantKitchenWorker {
             new AtomicBoolean(false);
 
 
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.kitchen.idle-prefilter-enabled:true}"
+    )
+    private boolean idlePrefilterEnabled = true;
+
+    private volatile boolean idlePrefilterHealthy = true;
+
     public MultiRestaurantKitchenWorker(
 
             MultiRestaurantKitchenService kitchenService
@@ -65,6 +72,20 @@ public class MultiRestaurantKitchenWorker {
         }
 
         try {
+
+            if (idlePrefilterEnabled && idlePrefilterHealthy) {
+                try {
+                    if (!kitchenService.hasDueKitchenWork()) {
+                        return;
+                    }
+                } catch (Exception exception) {
+                    idlePrefilterHealthy = false;
+                    log.warn(
+                            "Multi-restaurant idle prefilter failed; using original processing",
+                            exception
+                    );
+                }
+            }
 
             int processed =
 

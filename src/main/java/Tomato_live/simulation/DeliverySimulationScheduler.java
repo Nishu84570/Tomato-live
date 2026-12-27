@@ -150,29 +150,63 @@ public class DeliverySimulationScheduler {
         );
 
 
-        List<UUID> riderIds =
-
-                repository.findEnabledRiderIds(
-
-                        batchSize
-                );
-
-
+        List<UUID> riderIds = null;
         Set<UUID> processedIdle = Set.of();
 
         if (properties.isIdleBatchEnabled()
-                && !riderIds.isEmpty()) {
+                && properties.isIdleSingleQueryEnabled()) {
 
             try {
-                processedIdle =
-                        idleBatchService.processIdleTicks(riderIds);
+                var result =
+                        idleBatchService.processCombinedIdleTicks(
+                                batchSize
+                        );
+
+                Set<UUID> refreshed = result.heartbeats()
+                        .stream()
+                        .map(heartbeat -> heartbeat.riderId())
+                        .collect(
+                                java.util.stream.Collectors
+                                        .toUnmodifiableSet()
+                        );
+
+                riderIds = result.riderIds();
+                processedIdle = refreshed;
 
             } catch (Exception exception) {
 
+                riderIds = null;
+                processedIdle = Set.of();
+
                 log.warn(
-                        "Idle simulation batch failed; using individual ticks",
+                        "Combined idle batch failed; using phase-1 batch",
                         exception
                 );
+            }
+        }
+
+        if (riderIds == null) {
+
+            riderIds = repository.findEnabledRiderIds(
+                    batchSize
+            );
+
+            if (properties.isIdleBatchEnabled()
+                    && !riderIds.isEmpty()) {
+
+                try {
+                    processedIdle =
+                            idleBatchService.processIdleTicks(
+                                    riderIds
+                            );
+
+                } catch (Exception exception) {
+
+                    log.warn(
+                            "Idle simulation batch failed; using individual ticks",
+                            exception
+                    );
+                }
             }
         }
 

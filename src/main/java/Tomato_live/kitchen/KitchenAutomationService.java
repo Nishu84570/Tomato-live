@@ -39,6 +39,34 @@ public class KitchenAutomationService {
     // ACCEPT SINGLE-RESTAURANT PAID ORDERS
     // ==========================================
 
+    /**
+     * Conservative lightweight check before opening kitchen transactions.
+     */
+    public boolean hasDueKitchenWork() {
+
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM orders o
+                    WHERE o.payment_status = 'SUCCEEDED'
+                      AND o.auto_managed = TRUE
+                      AND (
+                          o.status = 'PLACED'
+                          OR (
+                              o.status = 'ACCEPTED'
+                              AND o.preparation_due_at
+                                  <= clock_timestamp()
+                          )
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1
+                          FROM order_pickup_stops s
+                          WHERE s.order_id = o.id
+                      )
+                )
+                """, Boolean.class));
+    }
+
     @Transactional
     public int acceptPaidOrders(
 

@@ -50,7 +50,7 @@ public class DispatchQueueService {
 
 
     // Fetch jobs for asynchronous workers.
-    @Transactional(readOnly = true)
+    // Read-only ID polling does not require an explicit service transaction.
     public List<UUID> getDueOrderIds(int batchSize) {
 
         if (batchSize <= 0 || batchSize > 500) {

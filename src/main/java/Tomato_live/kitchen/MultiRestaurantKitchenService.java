@@ -55,6 +55,36 @@ public class MultiRestaurantKitchenService {
     // PROCESS AUTOMATIC RESTAURANTS
     // ==========================================
 
+    /**
+     * Lightweight check for pending automatic restaurant-stop work.
+     */
+    public boolean hasDueKitchenWork() {
+
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM orders o
+                    WHERE o.status IN ('PLACED', 'ACCEPTED')
+                      AND o.payment_status = 'SUCCEEDED'
+                      AND EXISTS (
+                          SELECT 1
+                          FROM order_pickup_stops s
+                          WHERE s.order_id = o.id
+                            AND s.auto_managed = TRUE
+                            AND s.ready_at IS NULL
+                            AND (
+                                s.accepted_at IS NULL
+                                OR s.accepted_at
+                                   + (
+                                       s.preparation_seconds
+                                       * INTERVAL '1 second'
+                                   ) <= clock_timestamp()
+                            )
+                      )
+                )
+                """, Boolean.class));
+    }
+
     @Transactional
     public int processAutomaticOrders(
 

@@ -272,6 +272,152 @@ public class SimulatedRiderRepository {
     ) {}
 
 
+    /**
+     * Select eligible candidates and refresh genuinely idle riders
+     * in a single database operation.
+     */
+    public IdleTickBatch refreshIdleBatch(
+            int limit,
+            Instant cutoff
+    ) {
+        List<IdleTickCandidate> candidates = jdbc.query("""
+                WITH candidates AS MATERIALIZED (
+                    SELECT s.rider_id, s.last_tick_at
+                    FROM simulated_riders s
+                    JOIN users u ON u.id = s.rider_id
+                    WHERE s.enabled = TRUE
+                      AND u.enabled = TRUE
+                      AND u.role = 'RIDER'
+                      AND u.email LIKE 'demo-rider-%@tomato.invalid'
+                    ORDER BY s.last_tick_at ASC NULLS FIRST,
+                             s.rider_id
+                    LIMIT ?
+                ),
+                idle AS (
+                    SELECT s.rider_id
+                    FROM simulated_riders s
+                    JOIN candidates c ON c.rider_id = s.rider_id
+                    JOIN users u ON u.id = s.rider_id
+                    JOIN rider_profiles rp ON rp.user_id = s.rider_id
+                    WHERE s.enabled = TRUE
+                      AND u.enabled = TRUE
+                      AND u.role = 'RIDER'
+                      AND u.email LIKE 'demo-rider-%@tomato.invalid'
+                      AND s.simulation_state = 'IDLE'
+                      AND s.active_order_id IS NULL
+                      AND (
+                          s.last_tick_at IS NULL
+                          OR s.last_tick_at <= ?
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1 FROM orders o
+                          WHERE o.rider_id = s.rider_id
+                            AND o.status IN ('READY', 'PICKED_UP')
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1 FROM rider_offers ro
+                          WHERE ro.rider_id = s.rider_id
+                            AND ro.status = 'PENDING'
+                            AND ro.expires_at > clock_timestamp()
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1 FROM simulation_pickup_waits w
+                          WHERE w.rider_id = s.rider_id
+                      )
+                    ORDER BY s.rider_id
+                    FOR UPDATE OF s SKIP LOCKED
+                ),
+                refreshed AS (
+                    UPDATE simulated_riders s
+                    SET last_tick_at = clock_timestamp(),
+                        updated_at = clock_timestamp()
+                    FROM idle
+                    WHERE s.rider_id = idle.rider_id
+                    RETURNING s.rider_id,
+                              s.current_lat,
+                              s.current_lng
+                )
+                SELECT c.rider_id,
+                       r.rider_id AS refreshed_id,
+                       r.current_lat,
+                       r.current_lng
+                FROM candidates c
+                LEFT JOIN refreshed r
+                    ON r.rider_id = c.rider_id
+                ORDER BY c.last_tick_at ASC NULLS FIRST,
+                         c.rider_id
+                """,
+                (rs, rowNum) -> {
+
+                    UUID riderId =
+                            rs.getObject("rider_id", UUID.class);
+
+                    UUID refreshedId =
+                            rs.getObject("refreshed_id", UUID.class);
+
+                    IdleRiderHeartbeat heartbeat =
+                            refreshedId == null
+                            ? null
+                            : new IdleRiderHeartbeat(
+                                    riderId,
+                                    rs.getDouble("current_lat"),
+                                    rs.getDouble("current_lng")
+                            );
+
+                    return new IdleTickCandidate(
+                            riderId,
+                            heartbeat
+                    );
+                },
+                Math.max(1, Math.min(limit, 500)),
+                OffsetDateTime.ofInstant(
+                        cutoff,
+                        java.time.ZoneOffset.UTC
+                )
+        );
+
+        List<UUID> riderIds = new ArrayList<>();
+        List<IdleRiderHeartbeat> heartbeats = new ArrayList<>();
+
+        for (IdleTickCandidate candidate : candidates) {
+            riderIds.add(candidate.riderId());
+
+            if (candidate.heartbeat() != null) {
+                heartbeats.add(candidate.heartbeat());
+            }
+        }
+
+        return new IdleTickBatch(riderIds, heartbeats);
+    }
+
+    private record IdleTickCandidate(
+            UUID riderId,
+            IdleRiderHeartbeat heartbeat
+    ) {}
+
+    public static final class IdleTickBatch {
+
+        private final List<UUID> riderIds;
+        private final List<IdleRiderHeartbeat> heartbeats;
+
+        private IdleTickBatch(
+                List<UUID> riderIds,
+                List<IdleRiderHeartbeat> heartbeats
+        ) {
+            this.riderIds = List.copyOf(riderIds);
+            this.heartbeats = List.copyOf(heartbeats);
+        }
+
+        public List<UUID> riderIds() {
+            return riderIds;
+        }
+
+        public List<IdleRiderHeartbeat> heartbeats() {
+            return heartbeats;
+        }
+    }
+
+
     // =====================================================
     // LOCK SIMULATED RIDER
     // =====================================================

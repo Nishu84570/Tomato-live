@@ -20,6 +20,13 @@ public class KitchenAutomationWorker {
     private final KitchenAutomationService
             kitchenAutomationService;
 
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.kitchen.idle-prefilter-enabled:true}"
+    )
+    private boolean idlePrefilterEnabled = true;
+
+    private volatile boolean idlePrefilterHealthy = true;
+
     public KitchenAutomationWorker(
 
             KitchenAutomationService
@@ -32,6 +39,20 @@ public class KitchenAutomationWorker {
 
     @Scheduled(fixedDelay = 1000)
     public void processKitchenOrders() {
+
+        if (idlePrefilterEnabled && idlePrefilterHealthy) {
+            try {
+                if (!kitchenAutomationService.hasDueKitchenWork()) {
+                    return;
+                }
+            } catch (Exception exception) {
+                idlePrefilterHealthy = false;
+                log.warn(
+                        "Kitchen idle prefilter failed; using original processing",
+                        exception
+                );
+            }
+        }
 
         completePreparedOrders();
 

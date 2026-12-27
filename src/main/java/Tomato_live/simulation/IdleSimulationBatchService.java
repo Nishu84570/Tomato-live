@@ -66,4 +66,33 @@ public class IdleSimulationBatchService {
 
         return Set.copyOf(locations.keySet());
     }
+    /**
+     * Combined selection, profile validation and idle heartbeat refresh.
+     * Transactional failure is handled by the scheduler's fallback.
+     */
+    @Transactional
+    public SimulatedRiderRepository.IdleTickBatch
+    processCombinedIdleTicks(int batchSize) {
+
+        if (!properties.isEnabled()
+                || !properties.isIdleBatchEnabled()) {
+
+            throw new IllegalStateException(
+                    "Combined idle simulation is disabled"
+            );
+        }
+
+        Instant cutoff = Instant.now()
+                .minusMillis(properties.getTickMillis());
+
+        var result = repository.refreshIdleBatch(
+                batchSize,
+                cutoff
+        );
+
+        locationService.publishAuthorizedSimulationBatch(result);
+
+        return result;
+    }
+
 }
