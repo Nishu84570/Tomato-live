@@ -8,6 +8,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -30,6 +31,8 @@ public class DeliverySimulationScheduler {
 
     private final AutonomousRiderService riderService;
 
+    private final IdleSimulationBatchService idleBatchService;
+
 
     private final AtomicBoolean running =
 
@@ -47,7 +50,9 @@ public class DeliverySimulationScheduler {
 
             SimulatedRiderRepository repository,
 
-            AutonomousRiderService riderService
+            AutonomousRiderService riderService,
+
+            IdleSimulationBatchService idleBatchService
 
     ) {
 
@@ -56,6 +61,7 @@ public class DeliverySimulationScheduler {
         this.repository = repository;
 
         this.riderService = riderService;
+        this.idleBatchService = idleBatchService;
     }
 
 
@@ -152,7 +158,29 @@ public class DeliverySimulationScheduler {
                 );
 
 
+        Set<UUID> processedIdle = Set.of();
+
+        if (properties.isIdleBatchEnabled()
+                && !riderIds.isEmpty()) {
+
+            try {
+                processedIdle =
+                        idleBatchService.processIdleTicks(riderIds);
+
+            } catch (Exception exception) {
+
+                log.warn(
+                        "Idle simulation batch failed; using individual ticks",
+                        exception
+                );
+            }
+        }
+
         for (UUID riderId : riderIds) {
+
+            if (processedIdle.contains(riderId)) {
+                continue;
+            }
 
             try {
 

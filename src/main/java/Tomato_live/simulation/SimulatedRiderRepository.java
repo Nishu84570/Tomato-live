@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -184,6 +186,90 @@ public class SimulatedRiderRepository {
                 limit
         );
     }
+
+
+    /**
+     * Batch heartbeat refresh for genuinely idle simulated riders.
+     * Active orders, pending offers and pickup waits use the original path.
+     */
+    public List<IdleRiderHeartbeat> refreshIdleRiders(
+            List<UUID> riderIds,
+            Instant cutoff
+    ) {
+        if (riderIds.isEmpty()) {
+            return List.of();
+        }
+
+        String placeholders = String.join(
+                ", ",
+                Collections.nCopies(riderIds.size(), "?")
+        );
+
+        List<Object> args = new ArrayList<>(riderIds);
+
+        args.add(OffsetDateTime.ofInstant(
+                cutoff,
+                java.time.ZoneOffset.UTC
+        ));
+
+        return jdbc.query("""
+                WITH idle AS (
+                    SELECT s.rider_id
+                    FROM simulated_riders s
+                    JOIN users u ON u.id = s.rider_id
+                    JOIN rider_profiles rp ON rp.user_id = s.rider_id
+                    WHERE s.rider_id IN (%s)
+                      AND s.enabled = TRUE
+                      AND u.enabled = TRUE
+                      AND u.role = 'RIDER'
+                      AND u.email LIKE 'demo-rider-%%@tomato.invalid'
+                      AND s.simulation_state = 'IDLE'
+                      AND s.active_order_id IS NULL
+                      AND (
+                          s.last_tick_at IS NULL
+                          OR s.last_tick_at <= ?
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1 FROM orders o
+                          WHERE o.rider_id = s.rider_id
+                            AND o.status IN ('READY', 'PICKED_UP')
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1 FROM rider_offers ro
+                          WHERE ro.rider_id = s.rider_id
+                            AND ro.status = 'PENDING'
+                            AND ro.expires_at > clock_timestamp()
+                      )
+                      AND NOT EXISTS (
+                          SELECT 1 FROM simulation_pickup_waits w
+                          WHERE w.rider_id = s.rider_id
+                      )
+                    ORDER BY s.rider_id
+                    FOR UPDATE OF s SKIP LOCKED
+                )
+                UPDATE simulated_riders s
+                SET last_tick_at = clock_timestamp(),
+                    updated_at = clock_timestamp()
+                FROM idle
+                WHERE s.rider_id = idle.rider_id
+                RETURNING s.rider_id, s.current_lat, s.current_lng
+                """.formatted(placeholders),
+
+                (rs, rowNum) -> new IdleRiderHeartbeat(
+                        rs.getObject("rider_id", UUID.class),
+                        rs.getDouble("current_lat"),
+                        rs.getDouble("current_lng")
+                ),
+
+                args.toArray()
+        );
+    }
+
+    public record IdleRiderHeartbeat(
+            UUID riderId,
+            double lat,
+            double lng
+    ) {}
 
 
     // =====================================================

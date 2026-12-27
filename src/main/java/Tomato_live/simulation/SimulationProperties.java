@@ -12,6 +12,8 @@ public class SimulationProperties {
 
     private boolean enabled = false;
 
+    private boolean idleBatchEnabled = true;
+
     private long tickMillis = 5000;
 
     private double speedMultiplier = 5.0;
@@ -34,6 +36,14 @@ public class SimulationProperties {
         this.enabled = enabled;
     }
 
+
+    public boolean isIdleBatchEnabled() {
+        return idleBatchEnabled;
+    }
+
+    public void setIdleBatchEnabled(boolean idleBatchEnabled) {
+        this.idleBatchEnabled = idleBatchEnabled;
+    }
 
     public long getTickMillis() {
 

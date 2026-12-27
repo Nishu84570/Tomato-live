@@ -10,7 +10,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -174,6 +177,52 @@ public class RiderLocationService {
             UUID riderId,
             LocationRequest request
     ) {
+        validateLocationRequest(riderId, request);
+
+        if (!riderRepository.existsById(riderId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Rider not found"
+            );
+        }
+
+        return publishValidatedLocation(riderId, request);
+    }
+
+    /**
+     * Validate idle rider profiles in a single database read,
+     * while preserving the original Redis heartbeat operation.
+     */
+    public void updateLocations(
+            Map<UUID, LocationRequest> locations
+    ) {
+        if (locations.isEmpty()) {
+            return;
+        }
+
+        locations.forEach(this::validateLocationRequest);
+
+        Set<UUID> existing = new HashSet<>();
+
+        riderRepository.findAllById(locations.keySet())
+                .forEach(profile ->
+                        existing.add(profile.getUserId())
+                );
+
+        if (!existing.containsAll(locations.keySet())) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Rider not found"
+            );
+        }
+
+        locations.forEach(this::publishValidatedLocation);
+    }
+
+    private void validateLocationRequest(
+            UUID riderId,
+            LocationRequest request
+    ) {
         if (riderId == null
                 || request == null
                 || request.lat() == null
@@ -189,14 +238,12 @@ public class RiderLocationService {
                 request.lat(),
                 request.lng()
         );
+    }
 
-        if (!riderRepository.existsById(riderId)) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Rider not found"
-            );
-        }
+    private RiderLocation publishValidatedLocation(
+            UUID riderId,
+            LocationRequest request
+    ) {
 
         Long timestamp = redisTemplate.execute(
                 UPDATE_SCRIPT,
