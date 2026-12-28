@@ -38,6 +38,16 @@ public class MultiRestaurantKitchenWorker {
 
     private volatile boolean idlePrefilterHealthy = true;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private KitchenWorkPrefilter sharedPrefilter;
+
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.kitchen.shared-prefilter-enabled:false}"
+    )
+    private boolean sharedPrefilterEnabled = false;
+
+    private volatile boolean sharedPrefilterHealthy = true;
+
     public MultiRestaurantKitchenWorker(
 
             MultiRestaurantKitchenService kitchenService
@@ -75,7 +85,7 @@ public class MultiRestaurantKitchenWorker {
 
             if (idlePrefilterEnabled && idlePrefilterHealthy) {
                 try {
-                    if (!kitchenService.hasDueKitchenWork()) {
+                    if (!hasDueKitchenWork()) {
                         return;
                     }
                 } catch (Exception exception) {
@@ -117,5 +127,29 @@ public class MultiRestaurantKitchenWorker {
 
             running.set(false);
         }
+    }
+
+    private boolean hasDueKitchenWork() {
+
+        if (sharedPrefilterEnabled
+                && sharedPrefilterHealthy
+                && sharedPrefilter != null) {
+
+            try {
+
+                return sharedPrefilter.hasMultiRestaurantWork();
+
+            } catch (RuntimeException exception) {
+
+                sharedPrefilterHealthy = false;
+
+                log.warn(
+                        "Shared kitchen prefilter failed; using individual prefilter",
+                        exception
+                );
+            }
+        }
+
+        return kitchenService.hasDueKitchenWork();
     }
 }
