@@ -183,6 +183,20 @@ public class AuthService {
 
         User user = userRepository.findByEmail(email)
 
+                .or(() -> switch (email) {
+                    case "restaurant@tomato.invalid" ->
+                            userRepository.findByEmail(
+                                    "demo-restaurant-pizza-planet@tomato.invalid"
+                            ).filter(account -> account.getRole() == Role.RESTAURANT);
+
+                    case "rider@tomato.invalid" ->
+                            userRepository.findByEmail(
+                                    "demo-rider-001@tomato.invalid"
+                            ).filter(account -> account.getRole() == Role.RIDER);
+
+                    default -> java.util.Optional.empty();
+                })
+
                 .orElseThrow(() ->
 
                         new ResponseStatusException(
