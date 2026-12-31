@@ -348,17 +348,46 @@ function MapViewport({
     const map = useMap();
 
     const fitKeyRef = useRef(null);
+    const manualRef = useRef(false);
+    const automaticRef = useRef(false);
+
+    const [viewportRevision, setViewportRevision] =
+        useState(0);
+
+    useEffect(() => {
+        function markManual() {
+            if (!automaticRef.current) {
+                manualRef.current = true;
+            }
+        }
+
+        map.on("dragstart zoomstart", markManual);
+
+        return () => {
+            map.off("dragstart zoomstart", markManual);
+        };
+    }, [map]);
 
     useEffect(() => {
         if (typeof ResizeObserver === "undefined") {
             return;
         }
 
+        let previousSize = "";
+
         const observer = new ResizeObserver(() => {
             map.invalidateSize({
                 pan: false,
                 animate: false,
             });
+
+            const size = map.getSize();
+            const key = `${size.x}:${size.y}`;
+
+            if (key !== previousSize) {
+                previousSize = key;
+                setViewportRevision(value => value + 1);
+            }
         });
 
         observer.observe(map.getContainer());
@@ -366,84 +395,92 @@ function MapViewport({
         return () => observer.disconnect();
     }, [map]);
 
-    const restaurantKey =
-        mode === "all"
-            ? restaurants
-                .map(
-                    restaurant =>
-                        `${restaurant.id}:${restaurant.lat}:${restaurant.lng}`
-                )
-                .sort()
-                .join("|")
-            : "";
-
-    const stopsKey = stops
-        .map(
-            stop =>
-                `${stop.stop_no}:${stop.lat}:${stop.lng}`
-        )
-        .join("|");
-
     useEffect(() => {
-        const fitKey = [
-            mode,
-            fitVersion,
-            stopsKey,
-            delivery?.join(","),
-            Boolean(rider),
-            restaurantKey,
-        ].join(":");
 
-        if (fitKeyRef.current === fitKey) {
-            return;
-        }
+        // STEP 82E: Always prioritize the current delivery area.
 
-        const points = [
+        const activePoints = [
             ...stops.map(getPosition),
             delivery,
             rider,
         ].filter(Boolean);
 
-        if (mode === "all") {
-            restaurants.forEach(restaurant => {
-                const position = getPosition(restaurant);
-
-                if (position) {
-                    points.push(position);
-                }
-            });
-        }
+        const points = activePoints.length
+            ? activePoints
+            : restaurants.map(getPosition).filter(Boolean);
 
         if (!points.length) {
             return;
         }
 
-        if (points.length === 1) {
-            map.setView(points[0], 16, {
-                animate: false,
-            });
-        } else {
-            map.fitBounds(
-                L.latLngBounds(points),
-                {
-                    padding: [60, 65],
-                    maxZoom: 17,
-                    animate: false,
-                }
-            );
+        const size = map.getSize();
+
+        if (size.x < 100 || size.y < 100) {
+            return;
         }
 
-        fitKeyRef.current = fitKey;
+        const fitKey = [
+            mode,
+            fitVersion,
+            viewportRevision,
+            stops.map(stop => `${stop.lat}:${stop.lng}`).join("|"),
+            delivery?.join(","),
+            Boolean(rider),
+            activePoints.length
+                ? ""
+                : points.map(point => point.join(",")).join("|"),
+        ].join(":");
+
+        const needsFit = fitKeyRef.current !== fitKey;
+
+        if (needsFit) {
+            manualRef.current = false;
+        } else {
+            if (manualRef.current || !rider) {
+                return;
+            }
+
+            if (map.getBounds().pad(-0.08).contains(rider)) {
+                return;
+            }
+        }
+
+        automaticRef.current = true;
+
+        try {
+            if (points.length === 1) {
+                map.setView(points[0], 16, {
+                    animate: false,
+                });
+            } else {
+                map.fitBounds(
+                    L.latLngBounds(points),
+                    {
+                        padding: [
+                            Math.min(60, Math.max(18, size.x * 0.1)),
+                            Math.min(65, Math.max(20, size.y * 0.1)),
+                        ],
+                        maxZoom: 17,
+                        animate: false,
+                    }
+                );
+            }
+
+            fitKeyRef.current = fitKey;
+
+        } finally {
+            automaticRef.current = false;
+        }
+
     }, [
         map,
         stops,
-        stopsKey,
         delivery,
         rider,
         restaurants,
         mode,
         fitVersion,
-        restaurantKey,
+        viewportRevision,
     ]);
 
     return null;

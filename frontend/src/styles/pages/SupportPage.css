@@ -2449,3 +2449,76 @@ html[data-theme="dark"] .ta-page {
         font-size: 15px;
     }
 }
+
+
+/* STEP 82A - RESPONSIVE CHAT SCROLL FIX */
+
+.ta-page .ta-workspace {
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.ta-page .ta-chat {
+    min-height: 0;
+    min-width: 0;
+}
+
+.ta-page .ta-feed {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior-y: auto;
+    touch-action: pan-y pinch-zoom;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.ta-page .ta-feed > * {
+    flex-shrink: 0;
+}
+
+.ta-page .ta-feed > .ta-welcome {
+    flex: 1 0 auto;
+}
+
+.ta-page .ta-markdown pre,
+.ta-page .ta-markdown-table {
+    touch-action: pan-x pan-y pinch-zoom;
+}
+
+.ta-page .ta-composer {
+    flex-shrink: 0;
+}
+
+@media (max-width: 1024px), (max-height: 600px) {
+
+    .ta-page {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .ta-page .ta-workspace {
+        height: auto;
+        min-height: 0;
+        grid-template-rows: auto;
+    }
+
+    .ta-page .ta-chat {
+        height: max(500px, calc(100vh - 90px));
+        height: max(500px, calc(100svh - 90px));
+    }
+
+    .ta-page .ta-feed {
+        min-height: 160px;
+        overflow-y: auto;
+    }
+
+    .ta-page .ta-history-list {
+        min-height: 0;
+        overflow-y: auto;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+    }
+}
