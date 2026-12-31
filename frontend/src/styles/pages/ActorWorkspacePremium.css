@@ -552,3 +552,233 @@ html[data-theme="dark"] .actor-dashboard.actor-workspace-rider .actor-section-he
     }
 }
 
+
+/* PREMIUM RIDER NETWORK REDESIGN */
+
+.actor-workspace-rider .rider-compact-refresh {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.actor-workspace-rider .sim-overview {
+    padding: 22px;
+    border-radius: 22px;
+    border-color: color-mix(
+        in srgb, var(--ws-blue) 25%, var(--ws-border)
+    );
+    box-shadow: var(--ws-shadow);
+}
+
+.actor-workspace-rider .sim-overview-heading {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.actor-workspace-rider .sim-overview-title {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.actor-workspace-rider .sim-overview-title h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.7vw, 33px);
+    font-weight: 850;
+    background: linear-gradient(
+        100deg,
+        #67e8c5,
+        #60a5fa,
+        #c084fc,
+        #fb7185,
+        #67e8c5
+    );
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rider-color-flow 10s ease-in-out infinite;
+}
+
+.actor-workspace-rider .sim-live-badge {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+
+.actor-workspace-rider .sim-network-refresh {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+}
+
+.actor-workspace-rider .sim-metric {
+    --rider-tone: var(--ws-blue);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 126px;
+    text-align: center;
+    padding: 20px 12px;
+    border-radius: 16px;
+    border: 1px solid color-mix(
+        in srgb, var(--rider-tone) 30%, var(--ws-border)
+    );
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(in srgb, var(--rider-tone) 13%, transparent),
+        transparent 80%
+    ), var(--ws-surface);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: rider-card-enter .5s ease both;
+}
+
+.actor-workspace-rider .sim-metric.sim-purple {
+    --rider-tone: var(--ws-purple);
+}
+
+.actor-workspace-rider .sim-metric.sim-amber {
+    --rider-tone: var(--ws-gold);
+}
+
+.actor-workspace-rider .sim-metric.sim-green {
+    --rider-tone: var(--ws-green);
+}
+
+.actor-workspace-rider .sim-metric > span {
+    color: var(--rider-tone);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.actor-workspace-rider .sim-metric > strong {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 850;
+    color: var(--rider-tone);
+    font-variant-numeric: tabular-nums;
+}
+
+html .actor-workspace-premium.actor-workspace-rider .actor-kpi {
+    min-height: 165px;
+    text-align: center;
+    align-items: center;
+    border-radius: 20px;
+    animation: rider-card-enter .6s ease both;
+}
+
+.actor-workspace-rider .sim-metric::after,
+html .actor-workspace-premium.actor-workspace-rider .actor-kpi::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--rider-tone, var(--ws-tone)),
+        #a78bfa,
+        transparent
+    );
+    background-size: 200% 100%;
+    pointer-events: none;
+    animation: rider-color-flow 7s ease-in-out infinite;
+}
+
+html .actor-workspace-premium.actor-workspace-rider .actor-kpi h3 {
+    color: var(--ws-tone);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+html .actor-workspace-premium.actor-workspace-rider .actor-kpi > span {
+    color: color-mix(in srgb, var(--ws-tone) 55%, var(--ws-text));
+    font-weight: 550;
+    text-align: center;
+}
+
+.actor-workspace-rider .sim-metric:nth-child(2) {
+    animation-delay: .06s;
+}
+
+.actor-workspace-rider .sim-metric:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.actor-workspace-rider .sim-metric:nth-child(4) {
+    animation-delay: .18s;
+}
+
+.actor-workspace-rider .sim-metric:nth-child(5) {
+    animation-delay: .24s;
+}
+
+@keyframes rider-color-flow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes rider-card-enter {
+    from {
+        opacity: .4;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (hover: hover) {
+    .actor-workspace-rider .sim-metric:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px color-mix(
+            in srgb, var(--rider-tone) 14%, transparent
+        );
+    }
+}
+
+@media (max-width: 768px) {
+    .actor-workspace-rider .sim-overview-heading {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .actor-workspace-rider .sim-overview-title {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .actor-workspace-rider .sim-live-badge {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .actor-workspace-rider .sim-network-refresh {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .actor-workspace-rider .sim-overview-title h2,
+    .actor-workspace-rider .sim-metric,
+    .actor-workspace-rider .sim-metric::after,
+    html .actor-workspace-premium.actor-workspace-rider .actor-kpi,
+    html .actor-workspace-premium.actor-workspace-rider .actor-kpi::before {
+        animation: none;
+    }
+}

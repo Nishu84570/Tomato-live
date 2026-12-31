@@ -144,7 +144,8 @@ public class ActorDashboardController {
                 orders,
                 page,
                 hasNext,
-                Instant.now()
+                Instant.now(),
+                SimulationOverview.read(jdbcTemplate, restaurantId, simulationEnabled)
         );
     }
 
@@ -257,7 +258,8 @@ public class ActorDashboardController {
                 offers,
                 activeOrders,
                 hasMoreOrders,
-                Instant.now()
+                Instant.now(),
+                SimulationOverview.read(jdbcTemplate, riderId, simulationEnabled)
         );
     }
 
@@ -298,7 +300,8 @@ public class ActorDashboardController {
             List<KitchenOrder> orders,
             int page,
             boolean hasNext,
-            Instant observedAt
+            Instant observedAt,
+            SimulationOverview simulationOverview
     ) {}
 
     public record RiderWorkspace(
@@ -313,6 +316,7 @@ public class ActorDashboardController {
             List<OfferResponse.Details> offers,
             List<OrderResponse> activeOrders,
             boolean hasMoreOrders,
-            Instant observedAt
+            Instant observedAt,
+            SimulationOverview simulationOverview
     ) {}
 }

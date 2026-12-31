@@ -1,3 +1,5 @@
+import { ShoppingCart } from "lucide-react";
+import { useCart } from "../../context/CartContext";
 import {
     useEffect,
     useId,
@@ -112,7 +114,7 @@ const CUSTOMER_LINKS = [
 
     {
         to: "/orders",
-        label: "Orders & Cart",
+        label: "My orders",
         icon: ShoppingBag,
         tone: "blue",
     },
@@ -467,6 +469,33 @@ function AccountMenuLink({
 // =====================================================
 // AI SUPPORT BUTTON
 // =====================================================
+
+function NavbarCartButton({ location, onNavigate }) {
+    const { cartCount } = useCart();
+
+    const active = location.pathname === "/cart";
+
+    return (
+        <Link
+            to="/cart"
+            className={`tn-ai-support tn-cart-button ${active ? "tn-cart-active" : ""}`}
+            aria-label={`Shopping cart, ${cartCount} items`}
+            aria-current={active ? "page" : undefined}
+            title="My cart"
+            onClick={onNavigate}
+        >
+            <ShoppingCart size={20} strokeWidth={1.9} />
+
+            <span className="tn-cart-label">Cart</span>
+
+            {cartCount > 0 && (
+                <span className="tn-cart-badge">
+                    {cartCount > 99 ? "99+" : cartCount}
+                </span>
+            )}
+        </Link>
+    );
+}
 
 function AISupportButton({
     location,
@@ -1007,6 +1036,13 @@ export default function SiteHeader() {
 
                     </button>
 
+
+                    {customer && (
+                        <NavbarCartButton
+                            location={location}
+                            onNavigate={closeMenu}
+                        />
+                    )}
 
                     {/* AI SUPPORT - OUTSIDE DROPDOWN */}
 

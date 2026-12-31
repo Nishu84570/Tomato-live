@@ -18,6 +18,12 @@ import java.util.UUID;
 @Repository
 public class OperationsRepository {
 
+    private static OffsetDateTime utc(Instant instant) {
+        return OffsetDateTime.ofInstant(
+                instant, java.time.ZoneOffset.UTC
+        );
+    }
+
     private final JdbcTemplate jdbc;
 
 
@@ -31,8 +37,13 @@ public class OperationsRepository {
     // ORDER OVERVIEW
     // =====================================================
 
+    public OrderOverview getOrderOverview(Instant todayStart) {
+        return getOrderOverview(todayStart, Instant.EPOCH);
+    }
+
     public OrderOverview getOrderOverview(
-            Instant todayStart
+            Instant todayStart,
+            Instant periodStart
     ) {
 
         return jdbc.queryForObject(
@@ -119,6 +130,7 @@ public class OperationsRepository {
                     ) AS refunded_value
 
                 FROM orders
+                WHERE created_at >= ?
                 """,
 
                 (rs, rowNum) -> new OrderOverview(
@@ -152,12 +164,8 @@ public class OperationsRepository {
                         rs.getBigDecimal("refunded_value")
                 ),
 
-                OffsetDateTime.ofInstant(
-
-                        todayStart,
-
-                        java.time.ZoneOffset.UTC
-                )
+                utc(todayStart),
+                utc(periodStart)
         );
     }
 
@@ -167,6 +175,10 @@ public class OperationsRepository {
     // =====================================================
 
     public ActorOverview getActorOverview() {
+        return getActorOverview(Instant.EPOCH);
+    }
+
+    public ActorOverview getActorOverview(Instant periodStart) {
 
         return jdbc.queryForObject(
 
@@ -188,6 +200,7 @@ public class OperationsRepository {
                 FROM users
 
                 WHERE enabled = TRUE
+                  AND created_at >= ?
                 """,
 
                 (rs, rowNum) -> new ActorOverview(
@@ -197,7 +210,8 @@ public class OperationsRepository {
                         rs.getLong("restaurants"),
 
                         rs.getLong("riders")
-                )
+                ),
+                utc(periodStart)
         );
     }
 
@@ -207,6 +221,10 @@ public class OperationsRepository {
     // =====================================================
 
     public DispatchOverview getDispatchOverview() {
+        return getDispatchOverview(Instant.EPOCH);
+    }
+
+    public DispatchOverview getDispatchOverview(Instant periodStart) {
 
         return jdbc.queryForObject(
 
@@ -317,6 +335,7 @@ public class OperationsRepository {
                     ) AS active_assignments
 
                 FROM orders
+                WHERE created_at >= ?
                 """,
 
                 (rs, rowNum) -> new DispatchOverview(
@@ -336,7 +355,8 @@ public class OperationsRepository {
                         rs.getLong("riders_with_active_orders"),
 
                         rs.getLong("active_assignments")
-                )
+                ),
+                utc(periodStart)
         );
     }
 
@@ -444,6 +464,7 @@ public class OperationsRepository {
                 )
 
                   AND payment_status = 'SUCCEEDED'
+                  AND created_at >= ?
             )
 
             """;
@@ -454,6 +475,10 @@ public class OperationsRepository {
     // =====================================================
 
     public DelayTotals getDelayTotals() {
+        return getDelayTotals(Instant.EPOCH);
+    }
+
+    public DelayTotals getDelayTotals(Instant periodStart) {
 
         return jdbc.queryForObject(
 
@@ -477,7 +502,8 @@ public class OperationsRepository {
                         rs.getLong("monitored_orders"),
 
                         rs.getLong("delayed_orders")
-                )
+                ),
+                utc(periodStart)
         );
     }
 
@@ -488,6 +514,11 @@ public class OperationsRepository {
 
     public List<DelayAnalyticsResponse.ReasonSummary>
     getDelayReasons() {
+        return getDelayReasons(Instant.EPOCH);
+    }
+
+    public List<DelayAnalyticsResponse.ReasonSummary>
+    getDelayReasons(Instant periodStart) {
 
         return jdbc.query(
 
@@ -515,7 +546,8 @@ public class OperationsRepository {
                                 rs.getString("delay_reason"),
 
                                 rs.getLong("order_count")
-                        )
+                        ),
+                utc(periodStart)
         );
     }
 
@@ -526,6 +558,11 @@ public class OperationsRepository {
 
     public List<DelayAnalyticsResponse.DelayedOrder>
     getDelayedOrders(int limit) {
+        return getDelayedOrders(limit, Instant.EPOCH);
+    }
+
+    public List<DelayAnalyticsResponse.DelayedOrder>
+    getDelayedOrders(int limit, Instant periodStart) {
 
         return jdbc.query(
 
@@ -585,6 +622,7 @@ public class OperationsRepository {
                                 ).toInstant()
                         ),
 
+                utc(periodStart),
                 limit
         );
     }

@@ -1,0 +1,159 @@
+.sim-overview {
+    margin: 20px 0 28px;
+    padding: 22px;
+    border: 1px solid #354158;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 6% 0%, #22334b 0%, transparent 65%),
+        linear-gradient(145deg, #151d2b, #101621);
+    box-shadow: 0 14px 42px #00000024;
+    overflow: hidden;
+}
+
+.sim-overview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.sim-overview-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.sim-overview-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: #263a4b;
+    color: #8ce5df;
+}
+
+.sim-overview-title h2 {
+    font-size: 1.15rem;
+    margin: 0 0 5px;
+    color: #edf4ff;
+}
+
+.sim-overview-title p {
+    margin: 0;
+    color: #a3b1c5;
+    font-size: .78rem;
+}
+
+.sim-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 30px;
+    background: #173a37;
+    color: #83e8c3;
+    padding: 8px 13px;
+    font-size: .76rem;
+}
+
+.sim-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+}
+
+.sim-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff05;
+    border: 1px solid #ffffff10;
+    border-radius: 14px;
+    padding: 17px;
+}
+
+.sim-metric span {
+    color: #9eacc2;
+    font-size: .76rem;
+}
+
+.sim-metric strong {
+    font-size: 1.65rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim-amber strong { color: #ffd09a; }
+.sim-blue strong { color: #91bfff; }
+.sim-green strong { color: #80e2bb; }
+.sim-purple strong { color: #c1a8ff; }
+
+@media (max-width: 600px) {
+    .sim-overview {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .sim-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.sim-scene-frame {
+    margin-top: 18px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    background: #111c2b;
+}
+
+.sim-scene-viewport {
+    height: clamp(290px, 34vw, 440px);
+    width: 100%;
+}
+
+.sim-scene-viewport canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.sim-scene-caption {
+    display: block;
+    padding: 10px 15px;
+    text-align: center;
+    color: #a7bacd;
+    background: #152132;
+    font-size: .72rem;
+}
+
+.sim-scene-fallback {
+    margin-top: 16px;
+    padding: 28px;
+    background: #182434;
+    border-radius: 14px;
+    text-align: center;
+    color: #bdcad9;
+}
+
+
+.sim-personal-queue {
+    margin: 18px 0;
+    border: 1px solid var(--theme-border, #334155);
+    background: var(--theme-surface, #191e2a);
+    border-radius: 15px;
+    padding: 17px;
+}
+
+.sim-personal-queue summary {
+    cursor: pointer;
+    color: #81d8ca;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sim-personal-queue[open] summary {
+    margin-bottom: 20px;
+}

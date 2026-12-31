@@ -38,7 +38,7 @@ public class OperationsController {
     // ADMIN BUSINESS OVERVIEW
     // =====================================================
 
-    @GetMapping("/overview")
+    @GetMapping(value = "/overview", params = "!period")
     public OperationsOverviewResponse getOverview() {
 
         return operationsService.getOverview();
@@ -49,7 +49,7 @@ public class OperationsController {
     // DISPATCH METRICS
     // =====================================================
 
-    @GetMapping("/dispatch")
+    @GetMapping(value = "/dispatch", params = "!period")
     public DispatchMetricsResponse getDispatchMetrics() {
 
         return operationsService.getDispatchMetrics();
@@ -60,7 +60,7 @@ public class OperationsController {
     // ORDER DELAY ANALYTICS
     // =====================================================
 
-    @GetMapping("/delays")
+    @GetMapping(value = "/delays", params = "!period")
     public DelayAnalyticsResponse getDelayAnalytics(
 
             @RequestParam(defaultValue = "20")
@@ -80,5 +80,42 @@ public class OperationsController {
 
 
         return operationsService.getDelayAnalytics(limit);
+    }
+
+
+    @GetMapping(value = "/overview", params = "period")
+    public OperationsOverviewResponse getPeriodOverview(
+            @RequestParam String period
+    ) {
+        return operationsService.getOverview(
+                OperationsPeriods.start(period)
+        );
+    }
+
+    @GetMapping(value = "/dispatch", params = "period")
+    public DispatchMetricsResponse getPeriodDispatch(
+            @RequestParam String period
+    ) {
+        return operationsService.getDispatchMetrics(
+                OperationsPeriods.start(period)
+        );
+    }
+
+    @GetMapping(value = "/delays", params = "period")
+    public DelayAnalyticsResponse getPeriodDelays(
+            @RequestParam String period,
+            @RequestParam(defaultValue = "20") int limit
+    ) {
+        if (limit < 1 || limit > 100) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Limit must be between 1 and 100"
+            );
+        }
+
+        return operationsService.getDelayAnalytics(
+                limit,
+                OperationsPeriods.start(period)
+        );
     }
 }

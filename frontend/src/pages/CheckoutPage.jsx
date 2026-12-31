@@ -1,3 +1,4 @@
+import CartFoodImage from "../components/FoodImage";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -1386,17 +1387,11 @@ export function OrdersCart() {
                             key={item.id}
                         >
 
-                            {item.imageUrl && (
-
-                                <img
-                                    src={item.imageUrl}
-                                    alt={item.name}
-                                    onError={event => {
-                                        event.currentTarget.hidden = true;
-                                    }}
-                                />
-
-                            )}
+                            <CartFoodImage
+                                item={item}
+                                className="premium-cart-photo"
+                                showDiet={false}
+                            />
 
                             <div className="cs-cart-name">
 

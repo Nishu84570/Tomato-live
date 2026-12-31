@@ -1025,3 +1025,185 @@
         animation: none !important;
     }
 }
+
+/* PREMIUM DELIVERY MAP */
+
+.tracking-page .tomato-tracking-map-card
+.tomato-map-wrapper {
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #0f172a18;
+}
+
+.tracking-page .tomato-map-night {
+    background: #151c2c !important;
+}
+
+.tracking-page .tomato-map-night
+.tomato-leaflet-map {
+    background: #151c2c !important;
+}
+
+.tracking-page .tomato-map-night
+.tomato-leaflet-map .leaflet-tile-pane {
+    filter: invert(0.89)
+        hue-rotate(180deg)
+        saturate(0.75)
+        contrast(1.08)
+        brightness(0.94) !important;
+}
+
+.tracking-page .tomato-map-day
+.tomato-leaflet-map .leaflet-tile-pane {
+    filter: none !important;
+}
+
+.tracking-page .tomato-leaflet-map
+.tomato-premium-route {
+    stroke: #2563eb;
+    stroke-width: 5;
+    stroke-linejoin: round;
+    stroke-opacity: 1;
+    filter: drop-shadow(0 1px 2px #ffffff);
+}
+
+.tracking-page .tomato-map-night
+.tomato-premium-route {
+    stroke: #80b7ff;
+    filter: drop-shadow(0 0 3px #2563eb);
+}
+
+.tracking-page .tomato-leaflet-map
+.tomato-map-pin {
+    border-width: 2px;
+    box-shadow:
+        0 6px 15px #0f172a50,
+        inset 0 2px 4px #ffffff35,
+        0 0 0 3px #ffffff30;
+}
+
+.tracking-page .tomato-leaflet-map
+.tomato-map-pin.restaurant {
+    background: linear-gradient(
+        145deg, #ff8075, #dc2626
+    ) !important;
+}
+
+.tracking-page .tomato-leaflet-map
+.tomato-map-pin.delivery {
+    background: linear-gradient(
+        145deg, #34d399, #047857
+    ) !important;
+}
+
+.tracking-page .tomato-leaflet-map
+.tomato-map-pin.rider.moving {
+    background: linear-gradient(
+        145deg, #60a5fa, #4338ca
+    ) !important;
+}
+
+.tracking-page .tomato-leaflet-map
+.tracking-map-label {
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-weight: 750;
+    box-shadow: 0 5px 17px #0f172a25;
+}
+
+.tracking-page .tomato-map-night
+.tracking-map-label {
+    background: #172033;
+    color: #f1f5f9;
+    border-color: #52617a;
+}
+
+.tracking-page .tomato-map-night
+.tracking-map-label::before {
+    display: none;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-control-zoom {
+    border: 1px solid #475569;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px #00000045;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-control-zoom a {
+    color: #f1f5f9;
+    background: #172033;
+    border-bottom-color: #475569;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-control-zoom a:hover {
+    background: #334155;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-popup-content-wrapper,
+.tracking-page .tomato-map-night
+.leaflet-popup-tip {
+    background: #172033 !important;
+    color: #f1f5f9 !important;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-popup-content strong {
+    color: #f8fafc !important;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-popup-content p {
+    color: #cbd5e1 !important;
+}
+
+.tracking-page .tomato-map-night
+.leaflet-popup-close-button {
+    color: #cbd5e1;
+}
+
+.tracking-page .tomato-map-appearance {
+    border-radius: 10px;
+}
+
+.tracking-page .tomato-map-fit:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+
+.tomato-route-legend {
+    display: inline-block;
+    width: 24px;
+    border-top: 3px dashed #60a5fa;
+}
+
+@media (max-width: 600px) {
+    .tracking-page .tomato-tracking-map-card
+    .tomato-map-wrapper {
+        border-radius: 15px;
+    }
+
+    .tracking-page .tomato-leaflet-map
+    .tracking-map-label {
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+}
+/* MAP TRACKING 3D RIDER */
+
+.tomato-3d-rider-marker {
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.tomato-3d-rider-marker img {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    filter: drop-shadow(0 5px 4px #00000048);
+}

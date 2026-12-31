@@ -1,3 +1,5 @@
+import { lazy as lazyCartPage, Suspense as CartSuspense } from "react";
+import { useLocation } from "react-router-dom";
 import {
     lazy as lazyTomatoRoute,
     Suspense as TomatoRouteSuspense
@@ -86,6 +88,18 @@ function CustomerRoute({ children }) {
 // ==========================================
 
 
+const CartPage = lazyCartPage(() => import("./pages/CartPage"));
+
+function CustomerOrdersRoute() {
+    const location = useLocation();
+
+    if (new URLSearchParams(location.search).get("tab") === "cart") {
+        return <Navigate to="/cart" replace />;
+    }
+
+    return <OrdersPage />;
+}
+
 function AppRoutes() {
 
     const { user } = useAuth();
@@ -147,12 +161,23 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><OrdersPage /></TomatoRouteSuspense>
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><CustomerOrdersRoute /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
                     />
 
+
+                                        <Route
+                        path="/cart"
+                        element={
+                            <CustomerRoute>
+                                <CartSuspense fallback={<div role="status">Loading cart...</div>}>
+                                    <CartPage />
+                                </CartSuspense>
+                            </CustomerRoute>
+                        }
+                    />
 
                     {/* LIVE TRACKING */}
 

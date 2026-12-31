@@ -900,7 +900,7 @@ export default function StaffDirectoryDashboard({
         useSearchParams();
 
     const directoryActive =
-        searchParams.get("view") === "directory";
+        role === "RESTAURANT" || searchParams.get("view") === "directory";
 
     const isRider =
         role === "RIDER";
@@ -939,7 +939,7 @@ export default function StaffDirectoryDashboard({
                 aria-label="Staff workspace navigation"
             >
 
-                <button
+                {isRider && (<button
                     type="button"
                     className={
                         !directoryActive
@@ -956,7 +956,7 @@ export default function StaffDirectoryDashboard({
 
                     My workspace
 
-                </button>
+                </button>)}
 
                 <button
                     type="button"
@@ -990,11 +990,11 @@ export default function StaffDirectoryDashboard({
                 This also keeps rider GPS sharing
                 running when viewing the directory. */}
 
-            <div hidden={directoryActive}>
+            {isRider && (<div hidden={directoryActive}>
 
                 <Workspace />
 
-            </div>
+            </div>)}
 
 
             <div hidden={!directoryActive}>

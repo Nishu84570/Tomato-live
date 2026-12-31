@@ -105,7 +105,7 @@ export function OperationsKpis({
         },
         {
             icon: Bike,
-            label: "Online riders",
+            label: "Online riders (live)",
             value: formatNumber(
                 dispatch.onlineRiders
             ),
@@ -153,7 +153,7 @@ export function OperationsKpis({
         },
         {
             icon: Layers3,
-            label: "Available slots",
+            label: "Available slots (live)",
             value: formatNumber(
                 dispatch.availableDeliverySlots
             ),
@@ -191,7 +191,7 @@ export function OrderLifecycleChart({ overview }) {
                     <h2>Order lifecycle</h2>
 
                     <p>
-                        Current distribution across all statuses
+                        Current status of selected-period orders
                     </p>
                 </div>
 
@@ -334,7 +334,7 @@ export function DispatchMonitor({ dispatch }) {
                 <div>
                     <h2>Dispatch monitor</h2>
 
-                    <p>Rider allocation and live capacity</p>
+                    <p>Selected-period order queues and live network capacity</p>
                 </div>
 
                 <Activity size={22} />
@@ -455,7 +455,7 @@ export function DelayReasonChart({ delays }) {
                     <h2>Delay classification</h2>
 
                     <p>
-                        Detected operational delay reasons
+                        Current delays among selected-period orders
                     </p>
                 </div>
 
@@ -568,7 +568,7 @@ export function PaymentAnalytics({ overview }) {
                 <div>
                     <h2>Payment analytics</h2>
 
-                    <p>Simulated order payment values</p>
+                    <p>Payment state of selected-period virtual orders</p>
                 </div>
 
                 <Wallet size={22} />
@@ -640,31 +640,31 @@ export function PlatformActors({ overview }) {
         <div className="operations-actors-grid">
             <KpiCard
                 icon={Users}
-                label="Customers"
+                label="New customers"
                 value={formatNumber(
                     overview.totalCustomers
                 )}
-                description="Enabled customer accounts"
+                description="Enabled customers registered in period"
                 tone="purple"
             />
 
             <KpiCard
                 icon={ChefHat}
-                label="Restaurants"
+                label="New restaurants"
                 value={formatNumber(
                     overview.totalRestaurants
                 )}
-                description="Enabled restaurant accounts"
+                description="Enabled restaurants registered in period"
                 tone="orange"
             />
 
             <KpiCard
                 icon={Bike}
-                label="Registered riders"
+                label="New riders"
                 value={formatNumber(
                     overview.totalRiders
                 )}
-                description="Enabled rider accounts"
+                description="Enabled riders registered in period"
                 tone="green"
             />
         </div>

@@ -1,3 +1,4 @@
+import SimulationOverviewPanel from "../components/SimulationOverviewPanel";
 import {
     useEffect,
     useState,
@@ -599,36 +600,23 @@ function RiderWorkspace({ riderId }) {
     return (
         <main className="actor-dashboard actor-workspace-premium actor-workspace-rider">
 
-            <header className="actor-page-header">
-
-                <div>
-
-                    <h1>Rider workspace</h1>
-
-                    <p>
-                        Manage delivery offers, restaurant pickups
-                        and live location.
-                    </p>
-
-                </div>
-
-                <button
-                    type="button"
-                    className="actor-refresh-button"
-                    disabled={loading}
-                    onClick={refresh}
-                >
-
-                    <RefreshCw
-                        size={17}
-                        className={loading ? "actor-spin" : ""}
-                    />
-
-                    Refresh
-
-                </button>
-
-            </header>
+            {!data?.simulationOverview && (
+    <div className="rider-compact-refresh">
+        <button
+            type="button"
+            className="actor-refresh-button"
+            disabled={loading}
+            onClick={refresh}
+        >
+            <RefreshCw size={17} />
+            Refresh
+        </button>
+    </div>
+)}
+            <SimulationOverviewPanel
+                overview={data?.simulationOverview}
+                mode="rider" onRefresh={refresh} refreshing={loading}
+            />
 
             {error && (
 
@@ -744,7 +732,7 @@ function RiderWorkspace({ riderId }) {
 
                     {/* GPS LOCATION PANEL */}
 
-                    <section className="actor-location-panel">
+                    {/* RIDER_LOCATION_DISPLAY */}{!autonomous && (<section className="actor-location-panel">
 
                         <div className="actor-location-icon">
                             <LocateFixed size={26} />
@@ -829,7 +817,7 @@ function RiderWorkspace({ riderId }) {
 
                         )}
 
-                    </section>
+                    </section>)}
 
                     {!autonomous && (
 
@@ -844,7 +832,9 @@ function RiderWorkspace({ riderId }) {
 
                     )}
 
-                    {/* INCOMING DELIVERY OFFERS */}
+                    {/* SIMULATION_PERSONAL_OFFERS */}
+{(!data?.simulationOverview || offers.length > 0) && (<>
+{/* INCOMING DELIVERY OFFERS */}
 
                     <div className="actor-section-header">
 
@@ -897,21 +887,14 @@ function RiderWorkspace({ riderId }) {
                         </div>
 
                     )}
+</>)}
 
-                    {autonomous && (
 
-                        <div className="actor-automation-note">
 
-                            <ShieldCheck size={17} />
 
-                            Offers, restaurant pickups and delivery
-                            movements are managed by the simulation.
-
-                        </div>
-
-                    )}
-
-                    {/* ACTIVE MULTI-RESTAURANT DELIVERIES */}
+                    {/* SIMULATION_PERSONAL_DELIVERIES */}
+{(!data?.simulationOverview || deliveries.length > 0) && (<>
+{/* ACTIVE MULTI-RESTAURANT DELIVERIES */}
 
                     <div className="actor-section-header">
 
@@ -966,6 +949,8 @@ function RiderWorkspace({ riderId }) {
                         </section>
 
                     )}
+</>)}
+
 
                 </>
 

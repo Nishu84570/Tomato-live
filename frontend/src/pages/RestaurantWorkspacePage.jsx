@@ -1,3 +1,4 @@
+import SimulationOverviewPanel from "../components/SimulationOverviewPanel";
 import { useState } from "react";
 
 import {
@@ -299,6 +300,10 @@ export default function RestaurantWorkspacePage() {
                 </button>
 
             </header>
+            <SimulationOverviewPanel
+                overview={data?.simulationOverview}
+                mode="restaurant"
+            />
 
             {error && (
 
@@ -439,7 +444,16 @@ export default function RestaurantWorkspacePage() {
 
                     {workspaceTab === "PICKUPS" ? (
 
-                        <RestaurantPickupPanel now={now} />
+                        data?.simulationOverview ? (
+    <details className="sim-personal-queue">
+        <summary>
+            My restaurant pickup orders
+        </summary>
+        <RestaurantPickupPanel now={now} />
+    </details>
+) : (
+    <RestaurantPickupPanel now={now} />
+)
 
                     ) : (
 

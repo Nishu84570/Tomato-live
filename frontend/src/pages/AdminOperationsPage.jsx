@@ -1,3 +1,4 @@
+import FinanceAnalytics, { FinancePeriodSelector } from "../components/FinanceAnalytics";
 import {
     useEffect,
     useState,
@@ -473,6 +474,17 @@ function DelayedOrdersTable({ delays }) {
 }
 
 export default function AdminDashboard() {
+    const [period, setPeriod] = useState(() => {
+        try {
+            const saved = localStorage.getItem("tomato_admin_period");
+
+            return ["DAILY", "WEEKLY", "MONTHLY", "YEARLY"].includes(saved)
+                ? saved
+                : "MONTHLY";
+        } catch {
+            return "MONTHLY";
+        }
+    });
     const [dashboard, setDashboard] =
         useState(null);
 
@@ -505,7 +517,8 @@ export default function AdminDashboard() {
             try {
                 const result =
                     await getOperationsDashboard(
-                        controller.signal
+                        controller.signal,
+                        period
                     );
 
                 if (!controller.signal.aborted) {
@@ -539,7 +552,7 @@ export default function AdminDashboard() {
 
             clearTimeout(timer);
         };
-    }, [autoRefresh, refresh]);
+    }, [autoRefresh, refresh, period]);
 
     return (
         <main className="admin-dashboard admin-operations-responsive">
@@ -548,7 +561,7 @@ export default function AdminDashboard() {
                     <h1>Operations</h1>
 
                     <p>
-                        Monitor orders, dispatch and platform health.
+                        Order activity by selected calendar period. Network capacity remains live.
                     </p>
                 </div>
 
@@ -618,6 +631,29 @@ export default function AdminDashboard() {
                     </button>
                 </div>
             </header>
+
+            <FinancePeriodSelector
+                period={period}
+                onChange={next => {
+                    if (next !== period) {
+                        setDashboard(null);
+                        setLoading(true);
+                        setError("");
+                        try {
+                            localStorage.setItem("tomato_admin_period", next);
+                        } catch {
+                            // Storage unavailable.
+                        }
+
+                        setPeriod(next);
+                    }
+                }}
+            />
+
+            <FinanceAnalytics
+                refreshVersion={refresh}
+                period={period}
+            />
 
             {error && (
                 <div

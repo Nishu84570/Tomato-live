@@ -476,4 +476,30 @@ class RateLimitFilterCoverageTest {
 
         return request;
     }
+
+    @Test
+    void shouldSeparateAiHistoryFromChat() {
+
+        var history = request("POST", "/api/support/ask");
+        history.setParameter("mode", "history");
+
+        assertEquals("AI_HISTORY", policy.resolve(history).bucket());
+        assertEquals(60, policy.resolve(history).limit());
+        assertTrue(policy.resolve(history).failClosed());
+
+        var chat = request("POST", "/api/support/ask");
+        chat.setParameter("mode", "chat");
+
+        assertEquals("AI_SUPPORT", policy.resolve(chat).bucket());
+        assertEquals(10, policy.resolve(chat).limit());
+
+        var legacy = request("POST", "/api/support/ask");
+
+        assertEquals("AI_SUPPORT", policy.resolve(legacy).bucket());
+
+        var ambiguous = request("POST", "/api/support/ask");
+        ambiguous.setParameter("mode", "history", "chat");
+
+        assertEquals("AI_SUPPORT", policy.resolve(ambiguous).bucket());
+    }
 }

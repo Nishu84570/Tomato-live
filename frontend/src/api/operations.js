@@ -1,18 +1,18 @@
 import api from "./client";
 
-export async function getOperationsOverview(signal) {
+export async function getOperationsOverview(signal, period) {
     const { data } = await api.get(
         "/ops/overview",
-        { signal }
+        { signal, ...(period ? { params: { period } } : {}) }
     );
 
     return data;
 }
 
-export async function getDispatchMetrics(signal) {
+export async function getDispatchMetrics(signal, period) {
     const { data } = await api.get(
         "/ops/dispatch",
-        { signal }
+        { signal, ...(period ? { params: { period } } : {}) }
     );
 
     return data;
@@ -20,12 +20,14 @@ export async function getDispatchMetrics(signal) {
 
 export async function getDelayAnalytics(
     limit = 30,
-    signal
+    signal,
+    period
 ) {
     const { data } = await api.get(
         "/ops/delays",
         {
             params: {
+                ...(period ? { period } : {}),
                 limit: Math.max(
                     1,
                     Math.min(100, limit)
@@ -50,14 +52,14 @@ export async function getOrderDelay(
     return data;
 }
 
-export async function getOperationsDashboard(signal) {
+export async function getOperationsDashboard(signal, period) {
     const [overview, dispatch, delays] =
         await Promise.all([
-            getOperationsOverview(signal),
+            getOperationsOverview(signal, period),
 
-            getDispatchMetrics(signal),
+            getDispatchMetrics(signal, period),
 
-            getDelayAnalytics(30, signal),
+            getDelayAnalytics(30, signal, period),
         ]);
 
     return {

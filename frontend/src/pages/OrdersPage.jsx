@@ -46,7 +46,7 @@ import { useCart } from "../context/CartContext";
 
 import OrderCard from "../components/OrderCard";
 
-import OrdersCartTab from "../components/OrdersCartTab";
+
 
 import OrdersHistoryTabs, {
     useOrdersHistoryTab,
@@ -295,7 +295,6 @@ function DashboardKpi({
 export default function OrdersPage() {
 
     const {
-        cartCount,
         pendingCheckout,
         clearCheckout,
         completeCheckout,
@@ -342,8 +341,7 @@ export default function OrdersPage() {
         data?.page === page;
 
 
-    const isCartTab =
-        filter === "cart";
+
 
 
     // =================================================
@@ -663,11 +661,7 @@ export default function OrdersPage() {
             search.trim().toLowerCase();
 
 
-        if (filter === "cart") {
 
-            return [];
-
-        }
 
 
         return orders.filter(order => {
@@ -1194,11 +1188,10 @@ export default function OrdersPage() {
                     </section>
 
 
-                    {/* FIVE PERSISTENT TABS */}
+                    {/* ORDER HISTORY TABS */}
 
                     <OrdersHistoryTabs
                         filter={filter}
-                        cartCount={cartCount}
                         onChange={value => {
 
                             setSearch("");
@@ -1209,15 +1202,7 @@ export default function OrdersPage() {
                     />
 
 
-                    {/* SEPARATE CART TAB */}
 
-                    {isCartTab ? (
-
-                        <OrdersCartTab />
-
-                    ) : (
-
-                        <>
 
 
                             {/* SEARCH BAR */}
@@ -1495,11 +1480,7 @@ export default function OrdersPage() {
 
                             )}
 
-                        </>
-
-                    )}
-
-                </div>
+                        </div>
 
             </div>
 

@@ -720,3 +720,54 @@ html[data-theme] .tn-header
         transition: none !important;
     }
 }
+/* PREMIUM NAVBAR CART */
+
+html[data-theme] .tn-header .tn-cart-button {
+    position: relative;
+    color: #8b5cf6;
+    border-color: #8b5cf640;
+    background: #8b5cf610;
+    overflow: visible;
+}
+
+html[data-theme="dark"] .tn-header .tn-cart-button {
+    color: #c4b5fd;
+    background: #8b5cf615;
+}
+
+html[data-theme] .tn-header .tn-cart-button:hover,
+html[data-theme] .tn-header .tn-cart-active {
+    color: #ffffff;
+    background: linear-gradient(125deg, #7c3aed, #4f46e5);
+    border-color: #818cf8;
+    box-shadow: 0 4px 15px #7c3aed25;
+}
+
+.tn-cart-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #ec4899;
+    color: white;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+@media (max-width: 950px) {
+    .tn-header .tn-cart-label {
+        display: none;
+    }
+
+    .tn-cart-badge {
+        position: absolute;
+        right: -3px;
+        top: -4px;
+        min-width: 16px;
+        height: 16px;
+        font-size: 9px;
+    }
+}

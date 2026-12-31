@@ -57,6 +57,11 @@ public class OperationsService {
             isolation = Isolation.REPEATABLE_READ
     )
     public OperationsOverviewResponse getOverview() {
+        return getOverview(Instant.EPOCH);
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public OperationsOverviewResponse getOverview(Instant periodStart) {
 
         Instant todayStart = LocalDate.now(BUSINESS_ZONE)
 
@@ -66,10 +71,10 @@ public class OperationsService {
 
 
         var orders = repository.getOrderOverview(
-                todayStart
+                todayStart, periodStart
         );
 
-        var actors = repository.getActorOverview();
+        var actors = repository.getActorOverview(periodStart);
 
 
         long terminalOrders =
@@ -141,8 +146,13 @@ public class OperationsService {
             isolation = Isolation.REPEATABLE_READ
     )
     public DispatchMetricsResponse getDispatchMetrics() {
+        return getDispatchMetrics(Instant.EPOCH);
+    }
 
-        var dispatch = repository.getDispatchOverview();
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public DispatchMetricsResponse getDispatchMetrics(Instant periodStart) {
+
+        var dispatch = repository.getDispatchOverview(periodStart);
 
         var actors = repository.getActorOverview();
 
@@ -246,8 +256,14 @@ public class OperationsService {
 
             isolation = Isolation.REPEATABLE_READ
     )
+    public DelayAnalyticsResponse getDelayAnalytics(int limit) {
+        return getDelayAnalytics(limit, Instant.EPOCH);
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public DelayAnalyticsResponse getDelayAnalytics(
-            int limit
+            int limit,
+            Instant periodStart
     ) {
 
         int safeLimit = Math.max(
@@ -258,13 +274,13 @@ public class OperationsService {
         );
 
 
-        var totals = repository.getDelayTotals();
+        var totals = repository.getDelayTotals(periodStart);
 
-        var reasons = repository.getDelayReasons();
+        var reasons = repository.getDelayReasons(periodStart);
 
         var delayedOrders =
 
-                repository.getDelayedOrders(safeLimit);
+                repository.getDelayedOrders(safeLimit, periodStart);
 
 
         double delayPercentage = percentage(

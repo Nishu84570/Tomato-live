@@ -3,7 +3,6 @@ import {
     Bike,
     CheckCircle2,
     XCircle,
-    ShoppingCart,
 } from "lucide-react";
 
 import { useSearchParams } from "react-router-dom";
@@ -29,11 +28,6 @@ const TABS = [
         value: "cancelled",
         label: "Cancelled Orders",
         Icon: XCircle,
-    },
-    {
-        value: "cart",
-        label: "My Cart",
-        Icon: ShoppingCart,
     },
 ];
 
@@ -97,7 +91,6 @@ export function useOrdersHistoryTab() {
 export default function OrdersHistoryTabs({
     filter,
     onChange,
-    cartCount = 0,
 }) {
 
     return (
@@ -133,16 +126,7 @@ export default function OrdersHistoryTabs({
                     <span>{label}</span>
 
 
-                    {value === "cart" &&
-                        cartCount > 0 && (
 
-                        <span className="orders-cart-count">
-
-                            {cartCount}
-
-                        </span>
-
-                    )}
 
                 </button>
 

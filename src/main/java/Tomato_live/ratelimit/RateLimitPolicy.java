@@ -100,6 +100,20 @@ public class RateLimitPolicy {
 
         if (post && path.equals("/api/support/ask")) {
 
+            String[] modes = request.getParameterValues("mode");
+
+            if (modes != null
+                    && modes.length == 1
+                    && "history".equals(modes[0])) {
+
+                return new Policy(
+                        "AI_HISTORY",
+                        Math.min(60, properties.getGeneralLimit()),
+                        false,
+                        true
+                );
+            }
+
             return new Policy(
                     "AI_SUPPORT",
                     properties.getAiLimit(),

@@ -1,3 +1,5 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
     useCallback,
     useEffect,
@@ -243,11 +245,37 @@ function ChatMessage({
                 </div>
 
 
-                <div className="ta-message-text">
+                <div className={`ta-message-text ${assistant ? "ta-markdown" : ""}`}>
 
-                    {message.text}
+    {assistant ? (
 
-                </div>
+        <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            skipHtml
+            disallowedElements={["img"]}
+            components={{
+                a: ({ href, children }) => (
+                    <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {children}
+                    </a>
+                ),
+                table: ({ children }) => (
+                    <div className="ta-markdown-table">
+                        <table>{children}</table>
+                    </div>
+                ),
+            }}
+        >
+            {message.text}
+        </ReactMarkdown>
+
+    ) : message.text}
+
+</div>
 
 
                 {assistant && (
@@ -851,6 +879,9 @@ function AssistantWorkspace({ user }) {
     const [hasMoreMessages, setHasMoreMessages] =
         useState(false);
 
+
+    const [desktopHistoryHidden, setDesktopHistoryHidden] =
+        useState(false);
 
     const [sidebarVisible, setSidebarVisible] =
         useState(false);
@@ -1574,7 +1605,7 @@ function AssistantWorkspace({ user }) {
 
         <main className="ta-page">
 
-            <div className="ta-workspace">
+            <div className={`ta-workspace ${desktopHistoryHidden ? "ta-history-collapsed" : ""}`}>
 
                 {sidebarVisible && (
 
@@ -1663,7 +1694,18 @@ function AssistantWorkspace({ user }) {
                             </button>
 
 
-                            <div className="ta-header-brand">
+                            <button
+    type="button"
+    className="ta-desktop-history-toggle"
+    title={desktopHistoryHidden ? "Show history" : "Hide history"}
+    aria-label={desktopHistoryHidden ? "Show chat history" : "Hide chat history"}
+    aria-expanded={!desktopHistoryHidden}
+    onClick={() => setDesktopHistoryHidden(previous => !previous)}
+>
+    <PanelLeft size={19} />
+</button>
+
+<div className="ta-header-brand">
 
                                 <Sparkles size={23} />
 
@@ -1685,25 +1727,7 @@ function AssistantWorkspace({ user }) {
                         </div>
 
 
-                        <button
 
-                            type="button"
-
-                            className="ta-header-new"
-
-                            aria-label="New chat"
-
-                            title="New chat"
-
-                            disabled={busy}
-
-                            onClick={newChat}
-
-                        >
-
-                            <Plus size={22} />
-
-                        </button>
 
                     </header>
 

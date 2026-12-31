@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import L from "leaflet";
+import { Moon, Sun } from "lucide-react";
 
 import {
     MapContainer,
@@ -463,6 +464,25 @@ function AnimatedRiderMarker({
 }) {
     const markerRef = useRef(null);
 
+    const [sprites, setSprites] = useState(null);
+    const [heading, setHeading] = useState(0);
+
+    useEffect(() => {
+        let active = true;
+
+        import("./TrackingRiderModel")
+            .then(module => module.getTrackingRiderSprites())
+            .then(result => {
+                if (active) setSprites(result);
+            })
+            .catch(() => {
+                // Keep the original marker if WebGL is unavailable.
+            });
+
+        return () => { active = false; };
+    }, []);
+
+
     const initialPositionRef = useRef([
         location.lat,
         location.lng,
@@ -497,6 +517,22 @@ function AnimatedRiderMarker({
         const current = marker.getLatLng();
 
         const distance = current.distanceTo(target);
+
+        if (distance > .08 && online && !stale &&
+            !stationary && !arrived && !assignmentPending) {
+
+            const east = (
+                (target.lng - current.lng + 540) % 360 - 180
+            ) * Math.cos(current.lat * Math.PI / 180);
+
+            const north = target.lat - current.lat;
+
+            const angle = Math.atan2(north, east);
+
+            setHeading(
+                (Math.round(angle / (Math.PI / 4)) + 8) % 8
+            );
+        }
 
         const reducedMotion = window.matchMedia?.(
             "(prefers-reduced-motion: reduce)"
@@ -599,6 +635,23 @@ function AnimatedRiderMarker({
         !arrived &&
         !assignmentPending;
 
+    const riderModelIcon = useMemo(() => {
+        if (!sprites) return null;
+
+        const image = stationary || arrived
+            ? sprites.parked[heading]
+            : sprites.riding[heading];
+
+        return L.divIcon({
+            className: "tomato-map-marker tomato-3d-rider-marker",
+            html: `<img src="${image}" alt="" draggable="false" />`,
+            iconSize: [88, 88],
+            iconAnchor: [44, 61],
+            popupAnchor: [0, -48],
+            tooltipAnchor: [0, -35]
+        });
+    }, [sprites, heading, stationary, arrived]);
+
     let label = "Rider";
 
     let description =
@@ -633,11 +686,7 @@ function AnimatedRiderMarker({
         <Marker
             ref={markerRef}
             position={initialPositionRef.current}
-            icon={
-                moving
-                    ? liveRiderIcon
-                    : stoppedRiderIcon
-            }
+            icon={riderModelIcon || (moving ? liveRiderIcon : stoppedRiderIcon)}
             zIndexOffset={1500}
         >
             <Tooltip
@@ -676,6 +725,33 @@ export default function TrackingMap({
 
     const [mode, setMode] =
         useState(readMapMode);
+
+    const [nightMap, setNightMap] = useState(() => {
+    try {
+        const saved = localStorage.getItem(
+            "tomato_tracking_map_theme"
+        );
+
+        if (saved === "dark") return true;
+        if (saved === "light") return false;
+    } catch {
+        // Storage unavailable.
+    }
+
+    return typeof document !== "undefined"
+        && document.documentElement.dataset.theme === "dark";
+});
+
+useEffect(() => {
+    try {
+        localStorage.setItem(
+            "tomato_tracking_map_theme",
+            nightMap ? "dark" : "light"
+        );
+    } catch {
+        // Storage unavailable.
+    }
+}, [nightMap]);
 
     const restaurants = useMapRestaurants();
 
@@ -894,18 +970,7 @@ export default function TrackingMap({
      * first restaurant, not the pre-pickup GPS.
      */
 
-    if (assignmentPending) {
-        const restaurantPosition =
-            getPosition(firstStop) ||
-            pickup;
-
-        riderLocation = restaurantPosition
-            ? {
-                lat: restaurantPosition[0],
-                lng: restaurantPosition[1],
-            }
-            : null;
-    }
+    // Preserve actual backend rider coordinates before pickup.
 
     /*
      * Phase 2:
@@ -961,7 +1026,6 @@ export default function TrackingMap({
 
     const riderOnline =
         showRider &&
-        !assignmentPending &&
         Boolean(
             liveRiderStatus ??
             riderLocation?.online
@@ -1092,12 +1156,9 @@ export default function TrackingMap({
             "Your food is on the way";
 
     } else if (assignmentPending) {
-        mapDescription =
-            `Rider assigned · Pickup pending at ${
-                firstStop?.restaurant_name ||
-                snapshot?.restaurant_name ||
-                "restaurant"
-            }`;
+        mapDescription = rider && riderOnline
+            ? "Rider heading to the pickup restaurant"
+            : "Waiting for live rider location";
     }
 
     // ======================================
@@ -1190,11 +1251,21 @@ export default function TrackingMap({
                         Focus delivery
                     </button>
 
+                    <button
+                        type="button"
+                        aria-pressed={nightMap}
+                        className="tomato-map-fit tomato-map-appearance"
+                        onClick={() => setNightMap(value => !value)}
+                    >
+                        {nightMap ? <Sun size={15} /> : <Moon size={15} />}
+                        {nightMap ? "Day map" : "Night map"}
+                    </button>
+
                 </div>
 
             </div>
 
-            <div className="tomato-map-wrapper">
+            <div className={`tomato-map-wrapper ${nightMap ? "tomato-map-night" : "tomato-map-day"}`}>
 
                 {(arrived || delivered) && (
                     <div className="tomato-map-arrival-status">
@@ -1248,10 +1319,11 @@ export default function TrackingMap({
                         <Polyline
                             positions={routePoints}
                             pathOptions={{
+                                className: "tomato-premium-route",
                                 color: "#2563eb",
                                 weight: 4,
                                 opacity: 0.85,
-                                dashArray: "7 9",
+                                dashArray: "9 7",
                                 lineCap: "round",
                             }}
                         />
@@ -1430,9 +1502,7 @@ export default function TrackingMap({
                             stale={stale}
                             stationary={collectingFood}
                             arrived={arrived}
-                            assignmentPending={
-                                assignmentPending
-                            }
+                            assignmentPending={false}
                             riderName={snapshot?.rider_name}
                         />
                     )}
@@ -1444,6 +1514,13 @@ export default function TrackingMap({
             {/* MAP LEGEND */}
 
             <div className="tomato-map-legend">
+
+                {routePoints.length >= 2 && (
+                    <div>
+                        <span className="tomato-route-legend" />
+                        Estimated delivery path
+                    </div>
+                )}
 
                 {mode === "all" && (
                     <div>
@@ -1483,8 +1560,7 @@ export default function TrackingMap({
 
                         {arrived
                             ? "Waiting for confirmation"
-                            : assignmentPending
-                                ? "Rider assigned"
+                            : assignmentPending ? (rider && riderOnline ? "Heading to pickup" : "Waiting for rider location")
                                 : collectingFood
                                     ? "Pickup in progress"
                                     : "Live rider"}
