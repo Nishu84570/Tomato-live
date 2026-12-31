@@ -1,0 +1,179 @@
+{
+    "properties":  [
+                       {
+                           "name":  "tomato.ai.api-key"
+                       },
+                       {
+                           "name":  "tomato.ai.enabled"
+                       },
+                       {
+                           "name":  "tomato.ai.max-concurrent-requests"
+                       },
+                       {
+                           "name":  "tomato.ai.model"
+                       },
+                       {
+                           "name":  "tomato.ai.timeout-seconds"
+                       },
+                       {
+                           "name":  "tomato.demo.auto-enable-riders"
+                       },
+                       {
+                           "name":  "tomato.demo.center-lat"
+                       },
+                       {
+                           "name":  "tomato.demo.center-lng"
+                       },
+                       {
+                           "name":  "tomato.demo.city"
+                       },
+                       {
+                           "name":  "tomato.demo.enabled"
+                       },
+                       {
+                           "name":  "tomato.demo.rider-count"
+                       },
+                       {
+                           "name":  "tomato.demo.rider-radius-km"
+                       },
+                       {
+                           "name":  "tomato.demo.rider-speed-kmh"
+                       },
+                       {
+                           "name":  "tomato.dispatch.offer-timeout-seconds"
+                       },
+                       {
+                           "name":  "tomato.dispatch.optimization.batching-enabled"
+                       },
+                       {
+                           "name":  "tomato.dispatch.optimization.default-radius-km"
+                       },
+                       {
+                           "name":  "tomato.dispatch.optimization.enabled"
+                       },
+                       {
+                           "name":  "tomato.dispatch.optimization.maximum-radius-km"
+                       },
+                       {
+                           "name":  "tomato.dispatch.optimization.surge-enabled"
+                       },
+                       {
+                           "name":  "tomato.dispatch.radius-km"
+                       },
+                       {
+                           "name":  "tomato.dispatch.rider-offline-seconds"
+                       },
+                       {
+                           "name":  "tomato.email.api-key"
+                       },
+                       {
+                           "name":  "tomato.email.app-base-url",
+                           "description":  "Legacy configuration entry. No direct Java reference was found during inspection."
+                       },
+                       {
+                           "name":  "tomato.email.daily-send-limit"
+                       },
+                       {
+                           "name":  "tomato.email.enabled"
+                       },
+                       {
+                           "name":  "tomato.email.max-attempts"
+                       },
+                       {
+                           "name":  "tomato.email.password-reset-daily-limit"
+                       },
+                       {
+                           "name":  "tomato.email.password-reset-enabled"
+                       },
+                       {
+                           "name":  "tomato.email.recovery-interval-ms"
+                       },
+                       {
+                           "name":  "tomato.email.sender-address"
+                       },
+                       {
+                           "name":  "tomato.email.sender-name"
+                       },
+                       {
+                           "name":  "tomato.email.verification-daily-limit"
+                       },
+                       {
+                           "name":  "tomato.email.verification-enabled"
+                       },
+                       {
+                           "name":  "tomato.email.verification-secret"
+                       },
+                       {
+                           "name":  "tomato.evaluation.enabled"
+                       },
+                       {
+                           "name":  "tomato.kitchen.idle-prefilter-enabled"
+                       },
+                       {
+                           "name":  "tomato.kitchen.shared-prefilter-enabled"
+                       },
+                       {
+                           "name":  "tomato.payment.webhook-secret"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.ai-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.auth-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.enabled"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.fail-open"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.general-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.order-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.quiz-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.rider-location-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.wallet-limit"
+                       },
+                       {
+                           "name":  "tomato.rate-limit.window-seconds"
+                       },
+                       {
+                           "name":  "tomato.realtime.channel"
+                       },
+                       {
+                           "name":  "tomato.realtime.enabled"
+                       },
+                       {
+                           "name":  "tomato.simulation.arrival-tolerance-meters"
+                       },
+                       {
+                           "name":  "tomato.simulation.batch-size"
+                       },
+                       {
+                           "name":  "tomato.simulation.enabled"
+                       },
+                       {
+                           "name":  "tomato.simulation.idle-batch-enabled"
+                       },
+                       {
+                           "name":  "tomato.simulation.idle-single-query-enabled"
+                       },
+                       {
+                           "name":  "tomato.simulation.offer-acceptance-delay-seconds"
+                       },
+                       {
+                           "name":  "tomato.simulation.speed-multiplier"
+                       },
+                       {
+                           "name":  "tomato.simulation.tick-millis"
+                       }
+                   ]
+}
