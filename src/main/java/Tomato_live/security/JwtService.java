@@ -21,6 +21,20 @@ public class JwtService {
 
     public String generateToken(User user) {
 
+        return generateToken(user, Tomato_live.user.AccountWorld.VIRTUAL);
+    }
+
+    public String generateToken(
+            User user,
+            Tomato_live.user.AccountWorld activeWorld
+    ) {
+
+        if (activeWorld == null) {
+            throw new IllegalArgumentException(
+                    "Active world is required"
+            );
+        }
+
         Instant now = Instant.now();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
@@ -30,6 +44,8 @@ public class JwtService {
                 .issuedAt(now)
                 .expiresAt(now.plusSeconds(EXPIRATION_SECONDS))
                 .claim("role", user.getRole().name())
+                .claim("world", Tomato_live.user.AccountWorld.VIRTUAL.name())
+                .claim("av", user.getAuthVersion())
 
                 .build();
 

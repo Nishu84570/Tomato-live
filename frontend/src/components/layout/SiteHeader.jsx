@@ -326,6 +326,11 @@ function isActiveRoute(location, target) {
         new URLSearchParams(search);
 
 
+    if (pathname === "/real") {
+        return (current.get("view") || "discover")
+            === (expected.get("view") || "discover");
+    }
+
     if (pathname === "/admin") {
 
         return (
@@ -625,7 +630,7 @@ function StaffProfile({
                 </span>
 
                 <strong>
-                    {user.name || "—"}
+                    {user.name || "â€”"}
                 </strong>
 
             </div>
@@ -638,7 +643,7 @@ function StaffProfile({
                 </span>
 
                 <strong>
-                    {user.email || "—"}
+                    {user.email || "â€”"}
                 </strong>
 
             </div>
@@ -680,6 +685,7 @@ function StaffProfile({
 // =====================================================
 // MAIN NAVIGATION HEADER
 // =====================================================
+
 
 export default function SiteHeader() {
 
@@ -738,8 +744,30 @@ export default function SiteHeader() {
         theme === "dark";
 
 
-    const accountLinks =
-        ROLE_LINKS[user?.role] || [];
+    const realWorld = false;
+
+    const accountLinks = realWorld
+        ? [
+            {
+                to: "/real?view=account",
+                label: "My profile",
+                icon: UserRound,
+                tone: "purple",
+            },
+            {
+                to: "/real?view=orders",
+                label: "My orders",
+                icon: ShoppingBag,
+                tone: "blue",
+            },
+            {
+                to: "/real",
+                label: "Discover restaurants",
+                icon: Utensils,
+                tone: "orange",
+            },
+        ]
+        : ROLE_LINKS[user?.role] || [];
 
 
     // =================================================
@@ -927,16 +955,16 @@ export default function SiteHeader() {
 
                 {/* QUICK SEARCH */}
 
-                <NavbarQuickSearch
-
-                    role={user?.role}
-
-                />
+                {!realWorld && (
+                    <NavbarQuickSearch role={user?.role} />
+                )}
 
 
                 {/* RIGHT SIDE ACTIONS */}
 
                 <div className="tn-header-actions">
+
+
 
 
                     {/* THEME TOGGLE */}
@@ -982,8 +1010,7 @@ export default function SiteHeader() {
 
                     {/* AI SUPPORT - OUTSIDE DROPDOWN */}
 
-                    {customer && (
-
+                    {customer && !realWorld && (
                         <AISupportButton
 
                             location={location}
@@ -997,8 +1024,7 @@ export default function SiteHeader() {
 
                     {/* NOTIFICATION CENTER */}
 
-                    {customer && (
-
+                    {customer && !realWorld && (
                         <NotificationCenter
 
                             key={user.id}

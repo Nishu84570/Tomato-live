@@ -24,6 +24,7 @@ public class NotificationRepository {
     private static final String VISIBLE_TYPES = """
             (
                 'ACCOUNT_SIGNED_IN',
+                'PASSWORD_CHANGED',
                 'PAYMENT_SUCCEEDED',
                 'ORDER_ARRIVED',
                 'ORDER_DELIVERED',

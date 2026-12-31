@@ -1,4 +1,14 @@
 import {
+    lazy as lazyTomatoRoute,
+    Suspense as TomatoRouteSuspense
+} from "react";
+
+import {
+    ApplicationLoading as TomatoRouteLoading
+} from "./components/layout/SiteLayout";
+
+import { lazy, Suspense } from "react";
+import {
     BrowserRouter,
     Navigate,
     Route,
@@ -26,12 +36,12 @@ import SiteLayout, {
 import AuthPage from "./pages/AuthPage";
 import HomePage from "./pages/HomePage";
 import CheckoutPage from "./pages/CheckoutPage";
-import OrdersPage from "./pages/OrdersPage";
-import TrackingPage from "./pages/TrackingPage";
-import WalletPage from "./pages/WalletPage";
-import ArenaPage from "./pages/ArenaPage";
-import SupportPage from "./pages/SupportPage";
-import WorkspacePage from "./pages/WorkspacePage";
+const OrdersPage = lazyTomatoRoute(() => import("./pages/OrdersPage"));
+const TrackingPage = lazyTomatoRoute(() => import("./pages/TrackingPage"));
+const WalletPage = lazyTomatoRoute(() => import("./pages/WalletPage"));
+const ArenaPage = lazyTomatoRoute(() => import("./pages/ArenaPage"));
+const SupportPage = lazyTomatoRoute(() => import("./pages/SupportPage"));
+const WorkspacePage = lazyTomatoRoute(() => import("./pages/WorkspacePage"));
 
 
 
@@ -39,14 +49,11 @@ import WorkspacePage from "./pages/WorkspacePage";
 // STAFF DASHBOARDS
 // ==========================================
 
-import AdminDashboard
-    from "./pages/AdminDashboard";
+const AdminDashboard = lazyTomatoRoute(() => import("./pages/AdminDashboard"));
 
-import RestaurantDashboard
-    from "./pages/RestaurantDashboard";
+const RestaurantDashboard = lazyTomatoRoute(() => import("./pages/RestaurantDashboard"));
 
-import RiderDashboard
-    from "./pages/RiderDashboard";
+const RiderDashboard = lazyTomatoRoute(() => import("./pages/RiderDashboard"));
 
 
 // ==========================================
@@ -78,13 +85,18 @@ function CustomerRoute({ children }) {
 // APPLICATION ROUTES
 // ==========================================
 
+
 function AppRoutes() {
 
     const { user } = useAuth();
 
+
+
     return (
 
         <CartProvider key={user?.id || "guest"}>
+
+
 
             <Routes>
 
@@ -135,7 +147,7 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <OrdersPage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><OrdersPage /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
@@ -149,7 +161,7 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <TrackingPage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><TrackingPage /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
@@ -160,7 +172,7 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <TrackingPage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><TrackingPage /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
@@ -174,7 +186,7 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <WalletPage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><WalletPage /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
@@ -188,7 +200,7 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <ArenaPage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><ArenaPage /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
@@ -202,7 +214,7 @@ function AppRoutes() {
                         element={
                             <CustomerRoute>
 
-                                <SupportPage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><SupportPage /></TomatoRouteSuspense>
 
                             </CustomerRoute>
                         }
@@ -216,7 +228,7 @@ function AppRoutes() {
                         element={
                             <ProtectedRoute>
 
-                                <WorkspacePage />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><WorkspacePage /></TomatoRouteSuspense>
 
                             </ProtectedRoute>
                         }
@@ -230,7 +242,7 @@ function AppRoutes() {
                         element={
                             <ProtectedRoute roles={["ADMIN"]}>
 
-                                <AdminDashboard />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><AdminDashboard /></TomatoRouteSuspense>
 
                             </ProtectedRoute>
                         }
@@ -244,7 +256,7 @@ function AppRoutes() {
                         element={
                             <ProtectedRoute roles={["RESTAURANT"]}>
 
-                                <RestaurantDashboard />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><RestaurantDashboard /></TomatoRouteSuspense>
 
                             </ProtectedRoute>
                         }
@@ -258,7 +270,7 @@ function AppRoutes() {
                         element={
                             <ProtectedRoute roles={["RIDER"]}>
 
-                                <RiderDashboard />
+                                <TomatoRouteSuspense fallback={<TomatoRouteLoading />}><RiderDashboard /></TomatoRouteSuspense>
 
                             </ProtectedRoute>
                         }

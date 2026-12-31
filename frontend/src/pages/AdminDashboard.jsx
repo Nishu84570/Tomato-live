@@ -44,6 +44,7 @@ const ADMIN_TABS = [
 ];
 
 
+
 export default function AdminDashboard() {
 
     const [searchParams, setSearchParams] =
@@ -158,7 +159,7 @@ export default function AdminDashboard() {
 
             ) : (
 
-                <AdminManagement
+<AdminManagement
 
                     key={active}
 

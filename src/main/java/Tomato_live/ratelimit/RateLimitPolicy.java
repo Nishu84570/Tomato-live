@@ -49,6 +49,18 @@ public class RateLimitPolicy {
         }
 
 
+                // Password recovery fails closed if rate limiting is unavailable.
+
+        if (post && path.startsWith("/api/auth/password-reset/")) {
+
+            return new Policy(
+                    "PASSWORD_RESET",
+                    properties.getAuthLimit(),
+                    true,
+                    true
+            );
+        }
+
         // Authentication requests use IP-based limits.
 
         if (post && (
@@ -64,6 +76,16 @@ public class RateLimitPolicy {
             );
         }
 
+
+        if (post && path.startsWith("/api/auth/email/")) {
+
+            return new Policy(
+                    "AUTH_EMAIL_VERIFICATION",
+                    properties.getAuthLimit(),
+                    true,
+                    true
+            );
+        }
 
         if (post && path.equals("/api/orders")) {
 

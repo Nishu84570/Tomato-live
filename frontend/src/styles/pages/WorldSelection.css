@@ -1,0 +1,371 @@
+.tw-world-dialog {
+    width: min(880px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    margin: auto;
+    color: #f8fafc;
+    background: #111521;
+    border: 1px solid #ffffff20;
+    border-radius: 26px;
+    box-shadow: 0 40px 130px #00000099;
+    overflow: auto;
+}
+
+.tw-world-dialog::backdrop {
+    background: #080a12b8;
+    backdrop-filter: blur(10px);
+}
+
+.tw-world-content {
+    position: relative;
+    padding: 30px;
+}
+
+.tw-world-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: #cbd5e1;
+    background: #ffffff09;
+    border: 1px solid #ffffff15;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.tw-world-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.tw-world-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #ef4444, #9333ea);
+    border-radius: 18px;
+}
+
+.tw-world-heading h2 {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #f8fafc;
+}
+
+.tw-world-heading p {
+    margin: 9px 0 0;
+    font-size: 14px;
+    color: #a7adc0;
+}
+
+.tw-world-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tw-world-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 23px;
+    text-align: left;
+    color: #f8fafc;
+    border: 1px solid var(--tw-border);
+    border-radius: 22px;
+    background: var(--tw-background);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tw-world-virtual {
+    --tw-accent: #c4b5fd;
+    --tw-border: #8b5cf66b;
+    --tw-background: linear-gradient(150deg, #33214a, #17182a 75%);
+    --tw-button: linear-gradient(120deg, #6d28d9, #8b5cf6);
+}
+
+.tw-world-real {
+    --tw-accent: #fda4af;
+    --tw-border: #f43f5e6b;
+    --tw-background: linear-gradient(150deg, #49232b, #21181f 75%);
+    --tw-button: linear-gradient(120deg, #dc2626, #f43f5e);
+}
+
+.tw-world-card:not(:disabled):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #00000044;
+}
+
+.tw-world-card:focus-visible,
+.tw-world-close:focus-visible {
+    outline: 3px solid #f8fafc;
+    outline-offset: 3px;
+}
+
+.tw-world-card:disabled {
+    cursor: not-allowed;
+    opacity: .79;
+}
+
+.tw-world-symbol {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 17px;
+    color: var(--tw-accent);
+    background: #ffffff0c;
+    border: 1px solid var(--tw-border);
+    border-radius: 18px;
+}
+
+.tw-world-name {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--tw-accent);
+    letter-spacing: -.5px;
+}
+
+.tw-world-subtitle {
+    display: block;
+    margin-top: 8px;
+    color: #c3c0d2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.tw-world-features {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    margin: 22px 0;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff12;
+}
+
+.tw-world-features > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tw-world-features svg {
+    flex-shrink: 0;
+    color: var(--tw-accent);
+}
+
+.tw-world-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px;
+    background: var(--tw-button);
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+}
+
+.tw-world-footer {
+    margin: 22px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: #a7adc0;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .tw-world-content {
+        padding: 23px 17px;
+    }
+
+    .tw-world-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .tw-world-card {
+        padding: 19px;
+    }
+
+    .tw-world-heading {
+        margin-top: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tw-world-card {
+        transition: none;
+    }
+}
+
+/* Animated world previews */
+
+.tw-world-scene {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 155px;
+    margin-bottom: 19px;
+    border-radius: 16px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.tw-scene-virtual {
+    background:
+        radial-gradient(circle at 30% 35%, #7c3aed99, transparent 48%),
+        radial-gradient(circle at 75% 70%, #2563eb55, transparent 50%),
+        linear-gradient(145deg, #0d0926, #251440);
+}
+
+.tw-scene-virtual > span,
+.tw-scene-real > span:not(.tw-scene-overlay) {
+    position: absolute;
+    display: block;
+    filter: drop-shadow(0 8px 10px #0007);
+}
+
+.tw-planet {
+    left: 12%;
+    top: 20%;
+    font-size: 66px;
+    animation: tw-world-float 3.5s ease-in-out infinite;
+}
+
+.tw-robot {
+    right: 12%;
+    top: 12%;
+    font-size: 58px;
+    animation: tw-world-float 3s ease-in-out infinite alternate;
+}
+
+.tw-coin {
+    right: 45%;
+    bottom: 14%;
+    font-size: 40px;
+    animation: tw-world-float 2s ease-in-out infinite;
+}
+
+.tw-console {
+    right: 7%;
+    bottom: 6%;
+    font-size: 38px;
+    animation: tw-world-float 4s ease-in-out infinite;
+}
+
+.tw-stars {
+    left: 44%;
+    top: 8%;
+    color: #ddd6fe;
+    font-size: 29px;
+    animation: tw-world-glow 2s ease-in-out infinite;
+}
+
+.tw-scene-real img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tw-scene-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #16090944, #170608aa);
+}
+
+.tw-food {
+    top: 8%;
+    left: 7%;
+    font-size: 46px;
+    animation: tw-world-float 3s ease-in-out infinite;
+}
+
+.tw-rider {
+    bottom: 5%;
+    right: 12%;
+    font-size: 65px;
+    animation: tw-world-ride 4s ease-in-out infinite;
+}
+
+.tw-payment {
+    top: 10%;
+    right: 8%;
+    font-size: 36px;
+    animation: tw-world-float 3.5s ease-in-out infinite;
+}
+
+.tw-switch-control {
+    position: relative;
+}
+
+.tw-switch-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--theme-border);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tw-switch-virtual {
+    background: var(--theme-purple-soft);
+    color: var(--theme-purple);
+}
+
+.tw-switch-real {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary);
+}
+
+.tw-switch-error {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 240px;
+    padding: 12px;
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    z-index: 200;
+}
+
+@keyframes tw-world-float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes tw-world-glow {
+    0%, 100% { opacity: .5; transform: scale(.9); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes tw-world-ride {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-22px) translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tw-world-scene span {
+        animation: none !important;
+    }
+}

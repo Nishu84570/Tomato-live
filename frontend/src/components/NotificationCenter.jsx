@@ -120,6 +120,12 @@ const POLLING_INTERVAL = 5000;
 
 const EVENT_CONFIG = {
 
+    PASSWORD_CHANGED: {
+        icon: UserRound,
+        color: "green",
+        category: "Account security",
+    },
+
     ACCOUNT_SIGNED_IN: {
 
         icon: UserRound,
@@ -1378,7 +1384,9 @@ export default function NotificationCenter() {
 
                     result.notifications.filter(
 
-                        isSupportedNotification
+                        notification =>
+                            notification.type === "PASSWORD_CHANGED" ||
+                            isSupportedNotification(notification)
                     )
                 );
 

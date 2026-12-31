@@ -36,8 +36,25 @@ public class User {
     @Column(nullable = false, length = 20)
     private Role role;
 
+    @Enumerated(EnumType.STRING)
+    @Column(
+            name = "account_world",
+            nullable = false,
+            length = 16,
+            updatable = false
+    )
+    private AccountWorld accountWorld = AccountWorld.VIRTUAL;
+
     @Column(nullable = false)
     private boolean enabled = true;
+
+    @Column(
+        name = "auth_version",
+        nullable = false,
+        insertable = false,
+        updatable = false
+    )
+    private long authVersion;
 
     @Column(
             name = "created_at",

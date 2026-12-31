@@ -78,6 +78,10 @@ public abstract class IntegrationTestConfiguration {
 
     // Create isolated test users.
 
+    protected String fixtureAccountWorld(String role) {
+        return "VIRTUAL";
+    }
+
     protected UUID createUser(String role) {
 
         UUID id = UUID.randomUUID();
@@ -85,15 +89,16 @@ public abstract class IntegrationTestConfiguration {
         jdbc.update(
                 """
                 INSERT INTO users (
-                    id, name, email, password, role, enabled
+                    id, name, email, password, role, enabled, account_world
                 )
-                VALUES (?, ?, ?, ?, ?, TRUE)
+                VALUES (?, ?, ?, ?, ?, TRUE, ?)
                 """,
                 id,
                 "Integration Test " + role,
                 "integration-" + id + "@tomato.invalid",
                 "not-a-login-password",
-                role
+                role,
+                fixtureAccountWorld(role)
         );
 
         return id;

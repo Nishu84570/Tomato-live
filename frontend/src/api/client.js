@@ -291,7 +291,7 @@ function expireSession() {
 // AUTOMATIC SESSION RENEWAL
 // ==========================================
 
-export function refreshSession() {
+export function refreshSession(targetWorld = null) {
 
     if (wasManuallyLoggedOut()) {
 
@@ -306,12 +306,24 @@ export function refreshSession() {
 
     if (refreshPromise) {
 
-        return refreshPromise;
+        return targetWorld === null
+            ? refreshPromise
+            : refreshPromise.then(
+                () => refreshSession(targetWorld)
+            );
     }
 
 
-    const previous =
-        readSession();
+    const previous = readSession();
+
+    if (targetWorld !== null &&
+            (!previous?.id ||
+                !["REAL", "VIRTUAL"].includes(targetWorld))) {
+
+        return Promise.reject(
+            new Error("Invalid world switch request")
+        );
+    }
 
 
     refreshPromise = (
@@ -322,7 +334,12 @@ export function refreshSession() {
 
                 "/auth/login",
 
-                {},
+                targetWorld === null
+                    ? {}
+                    : {
+                        world: targetWorld,
+                        accountId: previous.id,
+                    },
 
                 {
 
@@ -390,6 +407,10 @@ export function refreshSession() {
                 );
             }
 
+
+            if (targetWorld !== null && session.world !== targetWorld) {
+                throw new Error("World switch was not confirmed");
+            }
 
             saveSession(session);
 

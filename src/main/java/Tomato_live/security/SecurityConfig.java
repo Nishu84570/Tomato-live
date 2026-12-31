@@ -84,6 +84,56 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> {
 
+                    // Real World delivery partner APIs
+                    auth.requestMatchers(
+                            HttpMethod.GET,
+                            "/api/real/rider/applications"
+                    ).hasRole("CUSTOMER");
+
+                    auth.requestMatchers(
+                            HttpMethod.POST,
+                            "/api/real/rider/applications",
+                            "/api/real/rider/availability"
+                    ).hasRole("CUSTOMER");
+
+
+                    auth.requestMatchers(
+                        HttpMethod.GET,
+                        "/api/real/partner/restaurants/*/orders"
+                    ).hasRole("CUSTOMER");
+
+                    auth.requestMatchers(
+                        HttpMethod.POST,
+                        "/api/real/partner/restaurants/*/orders/*/action"
+                    ).hasRole("CUSTOMER");
+
+
+                    // Real World restaurant partner endpoints.
+                    auth.requestMatchers(
+                        HttpMethod.GET,
+                        "/api/real/partner/applications",
+                        "/api/real/partner/restaurants",
+                        "/api/real/partner/restaurants/*/menu"
+                    ).hasRole("CUSTOMER");
+
+                    auth.requestMatchers(
+                        HttpMethod.POST,
+                        "/api/real/partner/applications",
+                        "/api/real/partner/restaurants/*/menu",
+                        "/api/real/partner/restaurants/*/publish"
+                    ).hasRole("CUSTOMER");
+
+                    auth.requestMatchers(
+                        HttpMethod.GET,
+                        "/api/admin/real-partners/applications"
+                    ).hasRole("ADMIN");
+
+                    auth.requestMatchers(
+                        HttpMethod.POST,
+                        "/api/admin/real-partners/applications/*/review"
+                    ).hasRole("ADMIN");
+
+
                     // ASYNC AND ERROR DISPATCH
 
                     auth.dispatcherTypeMatchers(
@@ -120,6 +170,20 @@ public class SecurityConfig {
                             "/actuator/health/**"
                     ).permitAll();
 
+                    // PASSWORD RECOVERY
+
+                    auth.requestMatchers(
+                            HttpMethod.GET,
+                            "/api/auth/password-reset/status"
+                    ).permitAll();
+
+                    auth.requestMatchers(
+                            HttpMethod.POST,
+                            "/api/auth/password-reset/request",
+                            "/api/auth/password-reset/verify",
+                            "/api/auth/password-reset/confirm"
+                    ).permitAll();
+
                     // AUTHENTICATION
 
                     auth.requestMatchers(
@@ -132,6 +196,10 @@ public class SecurityConfig {
                             HttpMethod.GET,
                             "/api/auth/me"
                     ).authenticated();
+
+                    auth.requestMatchers(
+                            "/api/auth/email/**"
+                    ).hasRole("CUSTOMER");
 
                     // EVALUATION ACTORS
 
@@ -308,6 +376,24 @@ public class SecurityConfig {
 
                     // DENY ALL UNKNOWN ENDPOINTS
 
+                    auth.requestMatchers(
+                            HttpMethod.GET,
+                            "/api/real/catalog/restaurants",
+                            "/api/real/catalog/restaurants/*/menu",
+                            "/api/real/orders"
+                    ).hasRole("CUSTOMER");
+
+                    auth.requestMatchers(
+                            HttpMethod.POST,
+                            "/api/real/orders"
+                    ).hasRole("CUSTOMER");
+
+                    auth.requestMatchers(
+                            HttpMethod.POST,
+                            "/api/real/payments/razorpay/orders/*/checkout",
+                            "/api/real/payments/razorpay/orders/*/verify"
+                    ).hasRole("CUSTOMER");
+
                     auth.anyRequest().denyAll();
 
                 })
@@ -336,6 +422,12 @@ public class SecurityConfig {
         http.addFilterAfter(
                 rateLimitFilter,
                 BearerTokenAuthenticationFilter.class
+        );
+
+        http.addFilterBefore(
+                new AccountWorldFilter(),
+                org.springframework.security.web.access.intercept
+                        .AuthorizationFilter.class
         );
 
         return http.build();

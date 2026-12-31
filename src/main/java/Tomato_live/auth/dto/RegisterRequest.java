@@ -1,5 +1,6 @@
 package Tomato_live.auth.dto;
 
+import Tomato_live.user.AccountWorld;
 import jakarta.validation.constraints.*;
 
 public record RegisterRequest(
@@ -14,9 +15,33 @@ public record RegisterRequest(
         String email,
 
         @NotBlank(message = "Password is required")
-        @Size(min = 8, max = 72,
-                message = "Password must contain 8 to 72 characters")
-        String password
+        @Size(
+                min = 8,
+                max = 72,
+                message = "Password must contain 8 to 72 characters"
+        )
+        String password,
+
+        AccountWorld world
 
 ) {
+
+    public RegisterRequest {
+        if (world == null) {
+            world = AccountWorld.VIRTUAL;
+        }
+    }
+
+    public RegisterRequest(
+            String name,
+            String email,
+            String password
+    ) {
+        this(
+                name,
+                email,
+                password,
+                AccountWorld.VIRTUAL
+        );
+    }
 }

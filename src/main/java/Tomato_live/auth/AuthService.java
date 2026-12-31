@@ -1,6 +1,9 @@
 package Tomato_live.auth;
 
 import Tomato_live.auth.dto.AuthResponse;
+
+import Tomato_live.email.EmailVerificationService;
+import Tomato_live.email.TransactionalEmailService;
 import Tomato_live.auth.dto.LoginRequest;
 import Tomato_live.auth.dto.RegisterRequest;
 
@@ -37,8 +40,20 @@ public class AuthService {
 
     private final NotificationService notificationService;
 
+    private final EmailVerificationService emailVerificationService;
 
-    public AuthService(
+
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.real-world.registration-enabled:false}"
+    )
+    private boolean realWorldRegistrationEnabled;
+
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.email.enabled:false}"
+    )
+    private boolean externalEmailEnabled;
+
+public AuthService(
 
             UserRepository userRepository,
 
@@ -46,7 +61,9 @@ public class AuthService {
 
             JwtService jwtService,
 
-            NotificationService notificationService
+            NotificationService notificationService,
+
+            EmailVerificationService emailVerificationService
 
     ) {
 
@@ -57,6 +74,8 @@ public class AuthService {
         this.jwtService = jwtService;
 
         this.notificationService = notificationService;
+
+        this.emailVerificationService = emailVerificationService;
     }
 
 
@@ -67,11 +86,19 @@ public class AuthService {
     @Transactional
     public AuthResponse register(RegisterRequest request) {
 
+        if (request.world() == Tomato_live.user.AccountWorld.REAL) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Real World registration is disabled"
+            );
+        }
+
+
         String email =
                 normalizeEmail(request.email());
 
 
-        validateRegistrationEmail(email);
+        validateRegistrationEmail(email, request.world());
 
         validatePasswordLength(request.password());
 
@@ -105,6 +132,8 @@ public class AuthService {
 
         user.setRole(Role.CUSTOMER);
 
+        user.setAccountWorld(Tomato_live.user.AccountWorld.VIRTUAL);
+
         user.setEnabled(true);
 
 
@@ -135,6 +164,12 @@ public class AuthService {
         // during successful account registration.
 
         notifyNewAccount(savedUser);
+
+        emailVerificationService.enqueueRegistrationWelcome(
+                savedUser.getId(),
+                savedUser.getEmail(),
+                savedUser.getName()
+        );
 
 
         return response;
@@ -244,7 +279,20 @@ public class AuthService {
     // VALIDATE REGISTRATION EMAIL
     // ==========================================
 
-    private void validateRegistrationEmail(String email) {
+    private void validateRegistrationEmail(
+            String email,
+            Tomato_live.user.AccountWorld world
+    ) {
+
+        if (world == Tomato_live.user.AccountWorld.REAL
+                && emailVerificationService.isEnabled()
+                && !TransactionalEmailService.isSupportedRecipient(email)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "A valid personal email address is required"
+            );
+        }
 
         if (email.endsWith(RESERVED_EMAIL_DOMAIN)) {
 
@@ -278,7 +326,8 @@ public class AuthService {
 
                 user.getRole(),
 
-                token
+                token,
+                Tomato_live.user.AccountWorld.VIRTUAL
         );
     }
 

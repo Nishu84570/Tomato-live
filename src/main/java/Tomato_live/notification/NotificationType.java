@@ -4,6 +4,8 @@ public enum NotificationType {
 
     ACCOUNT_SIGNED_IN,
 
+    PASSWORD_CHANGED,
+
     ORDER_PLACED,
 
     PAYMENT_SUCCEEDED,
@@ -47,6 +49,7 @@ public enum NotificationType {
         return switch (this) {
 
             case ACCOUNT_SIGNED_IN,
+                 PASSWORD_CHANGED,
 
                  PAYMENT_SUCCEEDED,
 

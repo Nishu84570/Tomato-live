@@ -53,6 +53,8 @@ function publicUser(session) {
 
         role: session.role,
 
+        world: session.world ?? "VIRTUAL",
+
     };
 }
 
@@ -326,6 +328,10 @@ export function AuthProvider({ children }) {
                     id: response.data.id,
 
                     role: response.data.role,
+
+                    world: response.data.world
+                        ?? latest.world
+                        ?? "VIRTUAL",
 
                 };
 
@@ -677,13 +683,10 @@ export function AuthProvider({ children }) {
     // ==========================================
 
     async function register(
-
         name,
-
         email,
-
-        password
-
+        password,
+        world = "VIRTUAL"
     ) {
 
         const data = await authenticate(
@@ -697,6 +700,8 @@ export function AuthProvider({ children }) {
                 email: email.trim(),
 
                 password,
+
+                world,
 
             }
         );
@@ -789,6 +794,7 @@ export function AuthProvider({ children }) {
     // ==========================================
     // LOGOUT
     // ==========================================
+
 
     async function logout() {
 

@@ -65,6 +65,22 @@ public class RefreshSessionService {
 
     private final JwtService jwtService;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private Tomato_live.email.EmailVerificationService
+            worldEmailVerification;
+
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.real-world.registration-enabled:false}"
+    )
+    private boolean worldEnrollmentEnabled;
+
+    @org.springframework.beans.factory.annotation.Value(
+            "${tomato.email.enabled:false}"
+    )
+    private boolean worldExternalEmailEnabled;
+
+    private final org.springframework.security.oauth2.jwt.JwtDecoder jwtDecoder;
+
 
     public RefreshSessionService(
 
@@ -72,7 +88,9 @@ public class RefreshSessionService {
 
             UserRepository userRepository,
 
-            JwtService jwtService
+            JwtService jwtService,
+
+            org.springframework.security.oauth2.jwt.JwtDecoder jwtDecoder
 
     ) {
 
@@ -81,6 +99,7 @@ public class RefreshSessionService {
         this.userRepository = userRepository;
 
         this.jwtService = jwtService;
+        this.jwtDecoder = jwtDecoder;
     }
 
 
@@ -90,10 +109,50 @@ public class RefreshSessionService {
 
     @Transactional
     public RefreshCredential create(
-
-            UUID userId
-
+            UUID userId,
+            String issuedAccessToken
     ) {
+
+        org.springframework.security.oauth2.jwt.Jwt issued;
+
+        try {
+
+            issued = jwtDecoder.decode(issuedAccessToken);
+
+        } catch (
+                org.springframework.security.oauth2.jwt.JwtException exception
+        ) {
+
+            throw unauthorized();
+        }
+
+        if (!userId.toString().equals(issued.getSubject())) {
+            throw unauthorized();
+        }
+
+        Object claim = issued.getClaims().get("av");
+
+        if (!(claim instanceof Number version)) {
+            throw unauthorized();
+        }
+
+        long expectedVersion = version.longValue();
+
+        // Serialize refresh session creation against password resets.
+        Long lockedVersion = jdbc.query("""
+                SELECT auth_version
+                FROM users
+                WHERE id = ?
+                  AND enabled = TRUE
+                FOR UPDATE
+                """,
+                (rs, row) -> rs.getLong("auth_version"),
+                userId
+        ).stream().findFirst().orElseThrow(this::unauthorized);
+
+        if (lockedVersion.longValue() != expectedVersion) {
+            throw unauthorized();
+        }
 
         User user = userRepository.findById(userId)
 
@@ -145,11 +204,13 @@ public class RefreshSessionService {
 
                     expires_at,
 
-                    absolute_expires_at
+                    absolute_expires_at,
+
+                    auth_version
 
                 )
 
-                VALUES (?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?)
                 """,
 
                 userId,
@@ -158,7 +219,8 @@ public class RefreshSessionService {
 
                 toTimestamp(expiresAt),
 
-                toTimestamp(absoluteExpiry)
+                toTimestamp(absoluteExpiry),
+                expectedVersion
         );
 
 
@@ -178,6 +240,16 @@ public class RefreshSessionService {
     @Transactional
     public RefreshResult refresh(String rawToken) {
 
+        return refresh(rawToken, null, null);
+    }
+
+    @Transactional
+    public RefreshResult refresh(
+            String rawToken,
+            Tomato_live.user.AccountWorld requestedWorld,
+            UUID expectedUserId
+    ) {
+
         validateToken(rawToken);
 
 
@@ -192,7 +264,9 @@ public class RefreshSessionService {
 
                     expires_at,
 
-                    absolute_expires_at
+                    absolute_expires_at,
+
+                    auth_version
 
                 FROM auth_refresh_sessions
 
@@ -223,7 +297,8 @@ public class RefreshSessionService {
 
                                 OffsetDateTime.class
 
-                        ).toInstant()
+                        ).toInstant(),
+                        rs.getLong("auth_version")
                 ),
 
                 hash(rawToken)
@@ -260,7 +335,8 @@ public class RefreshSessionService {
                 .orElseThrow(this::unauthorized);
 
 
-        if (!user.isEnabled()) {
+        if (!user.isEnabled()
+                || user.getAuthVersion() != session.authVersion()) {
 
             throw unauthorized();
         }
@@ -300,9 +376,41 @@ public class RefreshSessionService {
         );
 
 
-        String accessToken =
+        Tomato_live.user.AccountWorld activeWorld =
+                Tomato_live.user.AccountWorld.VIRTUAL;
 
-                jwtService.generateToken(user);
+        if (requestedWorld != null) {
+
+            if (expectedUserId == null
+                    || !expectedUserId.equals(user.getId())
+                    || user.getRole() != Role.CUSTOMER) {
+                throw unauthorized();
+            }
+
+            if (requestedWorld == Tomato_live.user.AccountWorld.REAL) {
+                throw unauthorized();
+            }
+
+            int changed = jdbc.update(
+                    """
+                    UPDATE auth_refresh_sessions
+                    SET active_world = ?
+                    WHERE id = ?
+                      AND revoked_at IS NULL
+                    """,
+                    requestedWorld.name(),
+                    session.id()
+            );
+
+            if (changed != 1) {
+                throw unauthorized();
+            }
+
+            activeWorld = requestedWorld;
+        }
+
+        String accessToken =
+                jwtService.generateToken(user, activeWorld);
 
 
         AuthResponse response = new AuthResponse(
@@ -315,7 +423,7 @@ public class RefreshSessionService {
 
                 user.getRole(),
 
-                accessToken
+                accessToken, activeWorld
         );
 
 
@@ -374,6 +482,104 @@ public class RefreshSessionService {
     // ==========================================
     // SESSION DURATIONS
     // ==========================================
+
+    private void ensureRealWorldEnrollment(User user) {
+
+        if (user.getAccountWorld()
+                == Tomato_live.user.AccountWorld.REAL) {
+            return;
+        }
+
+        Boolean enrolled = jdbc.queryForObject(
+                """
+                SELECT real_world_enrolled_at IS NOT NULL
+                FROM users
+                WHERE id = ?
+                """,
+                Boolean.class,
+                user.getId()
+        );
+
+        if (Boolean.TRUE.equals(enrolled)) {
+            return;
+        }
+
+        if (!worldEnrollmentEnabled
+                || !worldExternalEmailEnabled
+                || worldEmailVerification == null
+                || !worldEmailVerification.isEnabled()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Real World enrollment is unavailable"
+            );
+        }
+
+        if (!Tomato_live.email.TransactionalEmailService
+                .isSupportedRecipient(user.getEmail())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "A valid personal email is required for Real World"
+            );
+        }
+
+        int changed = jdbc.update(
+                """
+                UPDATE users
+                SET real_world_enrolled_at = clock_timestamp(),
+                    email_verified_at = NULL
+                WHERE id = ?
+                  AND role = 'CUSTOMER'
+                  AND enabled = TRUE
+                  AND account_world = 'VIRTUAL'
+                  AND real_world_enrolled_at IS NULL
+                """,
+                user.getId()
+        );
+
+        if (changed == 0) {
+
+            Boolean alreadyEnrolled = jdbc.queryForObject(
+                    """
+                    SELECT real_world_enrolled_at IS NOT NULL
+                    FROM users
+                    WHERE id = ?
+                      AND enabled = TRUE
+                    """,
+                    Boolean.class,
+                    user.getId()
+            );
+
+            if (!Boolean.TRUE.equals(alreadyEnrolled)) {
+                throw unauthorized();
+            }
+
+            return;
+        }
+
+        jdbc.update(
+                """
+                UPDATE password_reset_challenges
+                SET invalidated_at = clock_timestamp()
+                WHERE user_id = ?
+                  AND consumed_at IS NULL
+                  AND invalidated_at IS NULL
+                """,
+                user.getId()
+        );
+
+        var result =
+                worldEmailVerification.requestCode(user.getId());
+
+        if (result != Tomato_live.email.EmailVerificationService.Result.QUEUED) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Unable to start Real World verification"
+            );
+        }
+    }
 
     private Duration idleDuration(Role role) {
 
@@ -557,7 +763,9 @@ public class RefreshSessionService {
 
             Instant expiresAt,
 
-            Instant absoluteExpiresAt
+            Instant absoluteExpiresAt,
+
+            long authVersion
 
     ) {
     }

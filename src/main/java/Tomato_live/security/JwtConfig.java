@@ -48,18 +48,29 @@ public class JwtConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(SecretKey secretKey) {
+    public JwtDecoder jwtDecoder(
+            SecretKey secretKey,
+            AccountAuthVersionValidator authVersionValidator
+    ) {
 
         NimbusJwtDecoder decoder = NimbusJwtDecoder
                 .withSecretKey(secretKey)
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
 
-        decoder.setJwtValidator(
-                JwtValidators.createDefaultWithIssuer(
-                        "tomato-ai"
-                )
-        );
+        var standardValidator =
+                JwtValidators.createDefaultWithIssuer("tomato-ai");
+
+        decoder.setJwtValidator(token -> {
+
+            var standardResult = standardValidator.validate(token);
+
+            if (standardResult.hasErrors()) {
+                return standardResult;
+            }
+
+            return authVersionValidator.validate(token);
+        });
 
         return decoder;
     }

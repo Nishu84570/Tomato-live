@@ -92,7 +92,7 @@ public class AuthController {
 
         var credential =
 
-                refreshService.create(response.id());
+                refreshService.create(response.id(), response.token());
 
 
         return ResponseEntity
@@ -157,7 +157,7 @@ public class AuthController {
 
         var credential =
 
-                refreshService.create(response.id());
+                refreshService.create(response.id(), response.token());
 
 
         return ResponseEntity.ok()
@@ -213,7 +213,7 @@ public class AuthController {
 
         var result =
 
-                refreshService.refresh(refreshToken);
+                refreshSessionForWorld(refreshToken, ignored);
 
 
         return ResponseEntity.ok()
@@ -325,7 +325,12 @@ public class AuthController {
 
                                 "role",
 
-                                jwt.getClaimAsString("role")
+                                jwt.getClaimAsString("role"),
+
+                                "world",
+
+                                Tomato_live.security.AccountWorldFilter
+                                        .resolve(jwt).name()
                         )
                 );
     }
@@ -334,6 +339,47 @@ public class AuthController {
     // ==========================================
     // HTTP-ONLY REFRESH COOKIE
     // ==========================================
+
+    private RefreshSessionService.RefreshResult refreshSessionForWorld(
+            String refreshToken,
+            Map<String, Object> request
+    ) {
+
+        Object requested = request.get("world");
+
+        if (requested == null) {
+            return refreshService.refresh(refreshToken);
+        }
+
+        Tomato_live.user.AccountWorld world;
+        java.util.UUID accountId;
+
+        try {
+
+            if (!(requested instanceof String value)) {
+                throw new IllegalArgumentException();
+            }
+
+            world = Tomato_live.user.AccountWorld.valueOf(value);
+
+            accountId = java.util.UUID.fromString(
+                    String.valueOf(request.get("accountId"))
+            );
+
+        } catch (IllegalArgumentException exception) {
+
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid world switch request"
+            );
+        }
+
+        return refreshService.refresh(
+                refreshToken,
+                world,
+                accountId
+        );
+    }
 
     private ResponseCookie buildCookie(
 

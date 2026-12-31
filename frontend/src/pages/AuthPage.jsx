@@ -1,3 +1,5 @@
+
+import PasswordRecovery from "../components/PasswordRecovery";
 import {
     useRef,
     useState,
@@ -213,6 +215,8 @@ function AuthForm({
     const requestRef = useRef(false);
 
 
+
+
     // ======================================
     // LIVE PASSWORD VALIDATION
     // ======================================
@@ -326,7 +330,9 @@ function AuthForm({
 
     async function handleSubmit(event) {
 
-        event.preventDefault();
+        const selectedWorld = "VIRTUAL";
+
+        event?.preventDefault();
 
         if (requestRef.current) {
             return;
@@ -342,6 +348,8 @@ function AuthForm({
             return;
         }
 
+
+
         requestRef.current = true;
 
         setSubmitting(true);
@@ -353,13 +361,10 @@ function AuthForm({
             if (isRegister) {
 
                 await register(
-
                     form.name.trim(),
-
                     form.email.trim(),
-
-                    form.password
-
+                    form.password,
+                    selectedWorld ?? "VIRTUAL"
                 );
 
             } else {
@@ -410,6 +415,7 @@ function AuthForm({
     return (
 
         <section className="ta-auth-card">
+
 
             <header className="ta-auth-heading">
 
@@ -860,6 +866,22 @@ function AuthForm({
 
             </form>
 
+            {!isRegister && (
+                <PasswordRecovery
+                    initialEmail={form.email}
+                    disabled={submitting}
+                    onReset={() => {
+                        setForm(previous => ({
+                            ...previous,
+                            password: "",
+                            confirmPassword: ""
+                        }));
+
+                        setError("");
+                    }}
+                />
+            )}
+
 
             {/* SWITCH ACCOUNT MODE */}
 
@@ -1021,7 +1043,7 @@ export default function AuthPage({
 
             <footer className="ta-auth-footer">
 
-                © {new Date().getFullYear()} Tomato AI
+                Â© {new Date().getFullYear()} Tomato AI
 
             </footer>
 
