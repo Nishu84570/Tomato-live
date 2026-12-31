@@ -65,20 +65,6 @@ public class RefreshSessionService {
 
     private final JwtService jwtService;
 
-    @org.springframework.beans.factory.annotation.Autowired
-    private Tomato_live.email.EmailVerificationService
-            worldEmailVerification;
-
-    @org.springframework.beans.factory.annotation.Value(
-            "${tomato.real-world.registration-enabled:false}"
-    )
-    private boolean worldEnrollmentEnabled;
-
-    @org.springframework.beans.factory.annotation.Value(
-            "${tomato.email.enabled:false}"
-    )
-    private boolean worldExternalEmailEnabled;
-
     private final org.springframework.security.oauth2.jwt.JwtDecoder jwtDecoder;
 
 
@@ -482,104 +468,6 @@ public class RefreshSessionService {
     // ==========================================
     // SESSION DURATIONS
     // ==========================================
-
-    private void ensureRealWorldEnrollment(User user) {
-
-        if (user.getAccountWorld()
-                == Tomato_live.user.AccountWorld.REAL) {
-            return;
-        }
-
-        Boolean enrolled = jdbc.queryForObject(
-                """
-                SELECT real_world_enrolled_at IS NOT NULL
-                FROM users
-                WHERE id = ?
-                """,
-                Boolean.class,
-                user.getId()
-        );
-
-        if (Boolean.TRUE.equals(enrolled)) {
-            return;
-        }
-
-        if (!worldEnrollmentEnabled
-                || !worldExternalEmailEnabled
-                || worldEmailVerification == null
-                || !worldEmailVerification.isEnabled()) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.SERVICE_UNAVAILABLE,
-                    "Real World enrollment is unavailable"
-            );
-        }
-
-        if (!Tomato_live.email.TransactionalEmailService
-                .isSupportedRecipient(user.getEmail())) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "A valid personal email is required for Real World"
-            );
-        }
-
-        int changed = jdbc.update(
-                """
-                UPDATE users
-                SET real_world_enrolled_at = clock_timestamp(),
-                    email_verified_at = NULL
-                WHERE id = ?
-                  AND role = 'CUSTOMER'
-                  AND enabled = TRUE
-                  AND account_world = 'VIRTUAL'
-                  AND real_world_enrolled_at IS NULL
-                """,
-                user.getId()
-        );
-
-        if (changed == 0) {
-
-            Boolean alreadyEnrolled = jdbc.queryForObject(
-                    """
-                    SELECT real_world_enrolled_at IS NOT NULL
-                    FROM users
-                    WHERE id = ?
-                      AND enabled = TRUE
-                    """,
-                    Boolean.class,
-                    user.getId()
-            );
-
-            if (!Boolean.TRUE.equals(alreadyEnrolled)) {
-                throw unauthorized();
-            }
-
-            return;
-        }
-
-        jdbc.update(
-                """
-                UPDATE password_reset_challenges
-                SET invalidated_at = clock_timestamp()
-                WHERE user_id = ?
-                  AND consumed_at IS NULL
-                  AND invalidated_at IS NULL
-                """,
-                user.getId()
-        );
-
-        var result =
-                worldEmailVerification.requestCode(user.getId());
-
-        if (result != Tomato_live.email.EmailVerificationService.Result.QUEUED) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.SERVICE_UNAVAILABLE,
-                    "Unable to start Real World verification"
-            );
-        }
-    }
 
     private Duration idleDuration(Role role) {
 

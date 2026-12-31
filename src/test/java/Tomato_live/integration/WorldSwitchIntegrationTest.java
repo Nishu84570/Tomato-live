@@ -1,7 +1,6 @@
 package Tomato_live.integration;
 
 import Tomato_live.auth.RefreshSessionService;
-import Tomato_live.email.EmailVerificationService;
 import Tomato_live.security.JwtService;
 import Tomato_live.user.AccountWorld;
 import Tomato_live.user.Role;
@@ -33,14 +32,12 @@ class WorldSwitchIntegrationTest
             User user,
             RefreshSessionService service,
             JwtDecoder decoder,
-            String refreshToken,
-            EmailVerificationService verification
+            String refreshToken
     ) {}
 
     private Fixture createFixture(
             AccountWorld homeWorld,
-            Role role,
-            boolean enrollmentEnabled
+            Role role
     ) {
 
         UUID userId = UUID.randomUUID();
@@ -115,34 +112,6 @@ class WorldSwitchIntegrationTest
                         decoder
                 );
 
-        EmailVerificationService verification =
-                mock(EmailVerificationService.class);
-
-        when(verification.isEnabled()).thenReturn(true);
-
-        when(verification.requestCode(userId))
-                .thenReturn(
-                        EmailVerificationService.Result.QUEUED
-                );
-
-        ReflectionTestUtils.setField(
-                service,
-                "worldEmailVerification",
-                verification
-        );
-
-        ReflectionTestUtils.setField(
-                service,
-                "worldExternalEmailEnabled",
-                enrollmentEnabled
-        );
-
-        ReflectionTestUtils.setField(
-                service,
-                "worldEnrollmentEnabled",
-                enrollmentEnabled
-        );
-
         var credential = service.create(
                 userId,
                 jwtService.generateToken(user)
@@ -152,9 +121,32 @@ class WorldSwitchIntegrationTest
                 user,
                 service,
                 decoder,
-                credential.token(),
-                verification
+                credential.token()
         );
+    }
+
+
+    private void assertNoEnrollmentMail(User user) {
+
+        assertEquals(0, jdbc.queryForObject(
+                """
+                SELECT COUNT(*)
+                FROM email_verification_challenges
+                WHERE user_id = ?
+                """,
+                Integer.class,
+                user.getId()
+        ));
+
+        assertEquals(0, jdbc.queryForObject(
+                """
+                SELECT COUNT(*)
+                FROM email_outbox
+                WHERE recipient_email = ?
+                """,
+                Integer.class,
+                user.getEmail()
+        ));
     }
 
     @Test
@@ -164,8 +156,7 @@ class WorldSwitchIntegrationTest
 
             Fixture f = createFixture(
                     AccountWorld.REAL,
-                    Role.CUSTOMER,
-                    false
+                    Role.CUSTOMER
             );
 
             var virtualSession = f.service().refresh(
@@ -218,7 +209,7 @@ class WorldSwitchIntegrationTest
                     )
             );
 
-            verifyNoInteractions(f.verification());
+            assertNoEnrollmentMail(f.user());
 
             status.setRollbackOnly();
         });
@@ -231,8 +222,7 @@ class WorldSwitchIntegrationTest
 
             Fixture f = createFixture(
                     AccountWorld.REAL,
-                    Role.CUSTOMER,
-                    true
+                    Role.CUSTOMER
             );
 
             var exception = assertThrows(
@@ -254,14 +244,13 @@ class WorldSwitchIntegrationTest
     }
 
     @Test
-    void realEnrollmentDeniedWhenEmailDisabled() {
+    void realEnrollmentIsAlwaysDenied() {
 
         transaction.executeWithoutResult(status -> {
 
             Fixture f = createFixture(
                     AccountWorld.VIRTUAL,
-                    Role.CUSTOMER,
-                    false
+                    Role.CUSTOMER
             );
 
             var exception = assertThrows(
@@ -278,21 +267,20 @@ class WorldSwitchIntegrationTest
                     exception.getStatusCode()
             );
 
-            verifyNoInteractions(f.verification());
+            assertNoEnrollmentMail(f.user());
 
             status.setRollbackOnly();
         });
     }
 
     @Test
-    void realEnrollmentDeniedEvenWhenEmailEnabled() {
+    void deniedEnrollmentDoesNotChangeAccount() {
 
         transaction.executeWithoutResult(status -> {
 
             Fixture f = createFixture(
                     AccountWorld.VIRTUAL,
-                    Role.CUSTOMER,
-                    true
+                    Role.CUSTOMER
             );
 
             var exception = assertThrows(
@@ -319,7 +307,7 @@ class WorldSwitchIntegrationTest
                     f.user().getId()
             )));
 
-            verifyNoInteractions(f.verification());
+            assertNoEnrollmentMail(f.user());
 
             status.setRollbackOnly();
         });
@@ -332,8 +320,7 @@ class WorldSwitchIntegrationTest
 
             Fixture f = createFixture(
                     AccountWorld.VIRTUAL,
-                    Role.RIDER,
-                    true
+                    Role.RIDER
             );
 
             var exception = assertThrows(

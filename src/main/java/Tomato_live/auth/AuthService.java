@@ -3,7 +3,6 @@ package Tomato_live.auth;
 import Tomato_live.auth.dto.AuthResponse;
 
 import Tomato_live.email.EmailVerificationService;
-import Tomato_live.email.TransactionalEmailService;
 import Tomato_live.auth.dto.LoginRequest;
 import Tomato_live.auth.dto.RegisterRequest;
 
@@ -43,17 +42,7 @@ public class AuthService {
     private final EmailVerificationService emailVerificationService;
 
 
-    @org.springframework.beans.factory.annotation.Value(
-            "${tomato.real-world.registration-enabled:false}"
-    )
-    private boolean realWorldRegistrationEnabled;
-
-    @org.springframework.beans.factory.annotation.Value(
-            "${tomato.email.enabled:false}"
-    )
-    private boolean externalEmailEnabled;
-
-public AuthService(
+    public AuthService(
 
             UserRepository userRepository,
 
@@ -98,7 +87,7 @@ public AuthService(
                 normalizeEmail(request.email());
 
 
-        validateRegistrationEmail(email, request.world());
+        validateRegistrationEmail(email);
 
         validatePasswordLength(request.password());
 
@@ -280,19 +269,8 @@ public AuthService(
     // ==========================================
 
     private void validateRegistrationEmail(
-            String email,
-            Tomato_live.user.AccountWorld world
+            String email
     ) {
-
-        if (world == Tomato_live.user.AccountWorld.REAL
-                && emailVerificationService.isEnabled()
-                && !TransactionalEmailService.isSupportedRecipient(email)) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "A valid personal email address is required"
-            );
-        }
 
         if (email.endsWith(RESERVED_EMAIL_DOMAIN)) {
 
